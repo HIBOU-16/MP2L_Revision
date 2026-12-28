@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2. Cloud Computing et virtualisation — Examens corrigés MP2L</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-subject="cloud">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">MP2L · M2</span>
+        <span>Cloud &amp; Virtualisation</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a class="nav-link" href="index.html">← Accueil</a>
+        <a class="nav-link" href="qa.html">1. QA</a>
+        <a class="nav-link active" href="cloud.html">2. Cloud</a>
+        <a class="nav-link" href="dos.html">3. DOS</a>
+        <a class="nav-link" href="modelisation.html">4. Modélisation</a>
+        <a class="nav-link" href="android.html">5. Android</a>
+        <a class="nav-link" href="mldl.html">6. ML/DL</a>
+        <a class="nav-link" href="secu-app.html">7. Sécu App</a>
+        <a class="nav-link" href="secu-bd.html">8. Sécu BD</a>
+      </nav>
+      <button class="btn btn-sm" id="themeToggle" type="button">🌙 Sombre</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Priorité #2 · Jour 4 (Janvier 2027) · UE 12 · Coeff 2 · M. Wassim Youssef</span>
+      <h1>Cloud Computing et virtualisation</h1>
+      <p>Correction intégrale des <strong>5 examens distincts (2021 Rattrapage → 2026 Principale)</strong> couvrant les <strong>39 QCM de 2026</strong> et toutes les questions ouvertes, appuyée sur vos 16 PDF officiels (<code>Cloud 01–06</code>, <code>Docker*</code>, <code>NIST*</code>, <code>Hyperviseur*</code>).</p>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>5 examens</strong><span>6 fichiers (<code>2020.jpg</code> = doublon 2021)</span></div>
+        <div class="stat-box"><strong>38 fiches</strong><span>Ex1 + 39 QCM + 2021–2024</span></div>
+        <div class="stat-box"><strong>108 sous-q.</strong><span>100 % des questions traitées</span></div>
+        <div class="stat-box"><strong>Cloud 04 absent</strong><span>Notions hors PDF signalées</span></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title">
+        <span>🎯 Votre progression sur cette matière</span>
+        <span class="badge badge-blue" id="subjectProgressText">0 / 38 maîtrisées (0 %)</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="subjectProgressBar"></div></div>
+      <div class="warn-box" style="margin:0.75rem 0 0;">
+        <strong class="lbl">🔎 Doublon visuel détecté dans <code>Exams M2/Cloud ✅/</code></strong>
+        Le fichier <code>2020.jpg</code> est une photo smartphone du <strong>même sujet</strong> que <code>Cloud-Controle-2021.pdf</code> (<em>AU 2020-2021, Examen de Rattrapage, daté par coquille « 08 Janvier 2020 »</em>). Il est traité une seule fois sous <strong>2021 Rattrapage</strong> pour éviter tout doublon.
+      </div>
+    </section>
+
+    <!-- Synthèse des notions clés + Schémas 2D -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>🧠 Synthèse des notions clés &amp; architectures 2D</span>
+        <span class="badge badge-teal">Indispensables à l'examen</span>
+      </div>
+
+      <details class="summary-block" open>
+        <summary>1. Hyperviseur Type 1 vs Type 2 vs Conteneurs Docker (5/5 examens)</summary>
+        <div class="grid-2" style="align-items:center;">
+          <div class="inline-figure" style="margin:0;">
+            <svg viewBox="0 0 640 260" width="640" role="img" aria-label="Comparaison Type 1, Type 2 et Conteneurs">
+              <!-- Col 1: Type 1 -->
+              <g font-size="11" font-weight="700" text-anchor="middle">
+                <text x="105" y="20" font-size="13" fill="var(--text)">Type 1 (Bare-Metal)</text>
+                <rect x="20" y="34" width="80" height="44" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="60" y="53" fill="#1e3a8a">App A</text><text x="60" y="68" font-size="9.5" fill="#1e40af">OS Invité</text>
+                <rect x="110" y="34" width="80" height="44" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="150" y="53" fill="#1e3a8a">App B</text><text x="150" y="68" font-size="9.5" fill="#1e40af">OS Invité</text>
+                <rect x="20" y="84" width="170" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="105" y="108" fill="#92400e">Hyperviseur T1 (ESXi, Hyper-V)</text>
+                <rect x="20" y="130" width="170" height="44" rx="6" fill="#0f172a"/><text x="105" y="156" fill="#fff">Matériel physique</text>
+                <text x="105" y="196" font-size="10" fill="var(--ok)">✓ Production (perf. max)</text>
+              </g>
+              <!-- Col 2: Type 2 -->
+              <g font-size="11" font-weight="700" text-anchor="middle">
+                <text x="320" y="20" font-size="13" fill="var(--text)">Type 2 (Hébergé)</text>
+                <rect x="235" y="34" width="80" height="36" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="275" y="50" fill="#1e3a8a">App A</text><text x="275" y="63" font-size="9" fill="#1e40af">OS Invité</text>
+                <rect x="325" y="34" width="80" height="36" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="365" y="50" fill="#1e3a8a">App B</text><text x="365" y="63" font-size="9" fill="#1e40af">OS Invité</text>
+                <rect x="235" y="75" width="170" height="28" rx="6" fill="#ffedd5" stroke="#ea580c"/><text x="320" y="93" fill="#9a3412" font-size="10">Hyperviseur T2 (VirtualBox)</text>
+                <rect x="235" y="108" width="170" height="28" rx="6" fill="#e2e8f0" stroke="#64748b"/><text x="320" y="126" fill="#1e293b" font-size="10">OS Hôte (Windows/Linux)</text>
+                <rect x="235" y="141" width="170" height="33" rx="6" fill="#0f172a"/><text x="320" y="162" fill="#fff">Matériel physique</text>
+                <text x="320" y="196" font-size="10" fill="var(--primary)">✓ Développement / Test</text>
+              </g>
+              <!-- Col 3: Containers -->
+              <g font-size="11" font-weight="700" text-anchor="middle">
+                <text x="535" y="20" font-size="13" fill="var(--text)">Conteneurs (Docker)</text>
+                <rect x="450" y="34" width="80" height="44" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="490" y="53" fill="#14532d">App A</text><text x="490" y="68" font-size="9" fill="#166534">Bins/Libs</text>
+                <rect x="540" y="34" width="80" height="44" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="580" y="53" fill="#14532d">App B</text><text x="580" y="68" font-size="9" fill="#166534">Bins/Libs</text>
+                <rect x="450" y="84" width="170" height="28" rx="6" fill="#ccfbf1" stroke="#0f766e"/><text x="535" y="102" fill="#134e4a" font-size="10">Docker Engine (LXC/cgroups)</text>
+                <rect x="450" y="117" width="170" height="24" rx="6" fill="#e2e8f0" stroke="#64748b"/><text x="535" y="133" fill="#1e293b" font-size="10">OS Hôte (noyau partagé)</text>
+                <rect x="450" y="146" width="170" height="28" rx="6" fill="#0f172a"/><text x="535" y="164" fill="#fff">Matériel physique</text>
+                <text x="535" y="196" font-size="10" fill="var(--accent)">✓ Léger, démarrage rapide</text>
+              </g>
+              <text x="320" y="232" text-anchor="middle" font-size="10.5" fill="var(--muted)">Limite des conteneurs : noyau partagé → isolation moins forte qu'une VM &amp; dépendance à l'OS hôte.</text>
+            </svg>
+            <figcaption>Sources : <code>Cloud 01 - Virtualisation.pdf</code> (p. 13–16) &amp; <code>Cloud 03</code> (p. 10).</figcaption>
+          </div>
+          <figure class="inline-figure" style="margin:0;" data-lightbox data-caption="Slide du cours : Cloud 01 - Virtualisation.pdf, p. 13 (Hyperviseurs Type 1 et Type 2)">
+            <img src="assets/img/cloud/slide_hyperviseurs_t1_t2.png" alt="Slide hyperviseurs Type 1 et Type 2">
+            <figcaption><code>Cloud 01 - Virtualisation.pdf</code>, p. 13 (cliquez pour zoomer).</figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <details class="summary-block">
+        <summary>2. Modèle NIST (5 acteurs, 5 caractéristiques, IaaS / PaaS / SaaS) &amp; Maturité SaaS</summary>
+        <div class="grid-2">
+          <figure class="inline-figure" style="margin:0;" data-lightbox data-caption="Cloud 02 - NIST, p. 13 — Les 5 acteurs de référence">
+            <img src="assets/img/cloud/slide_nist_actors.png" alt="Acteurs NIST">
+            <figcaption><code>Cloud 02</code>, p. 13 : Consumer, Provider, Broker, Auditor, Carrier.</figcaption>
+          </figure>
+          <div class="inline-figure" style="margin:0;">
+            <svg viewBox="0 0 470 210" width="470" role="img" aria-label="Les 4 niveaux de maturité SaaS">
+              <g font-size="11" font-weight="700" text-anchor="middle">
+                <rect x="18" y="135" width="102" height="58" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+                <text x="69" y="156" fill="#991b1b">Niveau I</text>
+                <text x="69" y="172" font-size="9.5" fill="#7f1d1d">Ad Hoc / Custom</text>
+                <text x="69" y="185" font-size="8.5" fill="#7f1d1d">1 code / client</text>
+
+                <rect x="128" y="102" width="102" height="91" rx="8" fill="#fef3c7" stroke="#d97706"/>
+                <text x="179" y="128" fill="#92400e">Niveau II</text>
+                <text x="179" y="144" font-size="9.5" fill="#78350f">Configurable</text>
+                <text x="179" y="158" font-size="8.5" fill="#78350f">1 code, N instances</text>
+
+                <rect x="238" y="68" width="102" height="125" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+                <text x="289" y="102" fill="#075985">Niveau III</text>
+                <text x="289" y="118" font-size="9.5" fill="#0c4a6e">Multi-Tenant</text>
+                <text x="289" y="132" font-size="8.5" fill="#0c4a6e">1 instance partagée</text>
+
+                <rect x="348" y="34" width="102" height="159" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+                <text x="399" y="80" fill="#14532d">Niveau IV</text>
+                <text x="399" y="96" font-size="9.5" fill="#166534">Scalable</text>
+                <text x="399" y="110" font-size="8.5" fill="#166534">Multi-Tenant + ferme</text>
+                <text x="399" y="122" font-size="8.5" fill="#166534">d'instances scalables</text>
+              </g>
+            </svg>
+            <figcaption>4 niveaux de maturité SaaS — <code>Cloud 05 - Architectures applicatives 2p.pdf</code>, p. 6–8.</figcaption>
+          </div>
+        </div>
+      </details>
+
+      <details class="summary-block">
+        <summary>3. Architecture Docker &amp; Architecture Kubernetes (slides originales du cours)</summary>
+        <div class="grid-2">
+          <figure class="inline-figure" style="margin:0;" data-lightbox data-caption="Cloud 03 - Docker, p. 15 — Architecture Client/Serveur (docker CLI, REST API, dockerd)">
+            <img src="assets/img/cloud/slide_docker_archi.png" alt="Architecture Docker">
+            <figcaption><code>Cloud 03</code>, p. 15 : Client CLI ↔ API REST ↔ Daemon <code>dockerd</code>.</figcaption>
+          </figure>
+          <figure class="inline-figure" style="margin:0;" data-lightbox data-caption="Cloud 06 - Kubernetes, p. 9 — Composants du Master Node">
+            <img src="assets/img/cloud/slide_k8s_archi.png" alt="Architecture Kubernetes Master Node">
+            <figcaption><code>Cloud 06</code>, p. 9 : API Server, Scheduler, Controller Managers, <code>etcd</code>.</figcaption>
+          </figure>
+        </div>
+      </details>
+    </section>
+
+    <!-- Galerie photos examens -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>📷 Photos des sujets d'examen originaux (cliquez pour zoomer)</span>
+        <span class="badge badge-gray">14 scans / photos</span>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card" data-lightbox data-caption="Cloud 2026 Principale (16/01/2026) — Page 1/8"><img src="assets/img/cloud/exam_cloud_2026_p1.jpg" alt="Cloud 2026 p1"><figcaption>2026 · p. 1/8 (Ex 1)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Cloud 2026 Principale — Page 2/8 (QCM 1–6)"><img src="assets/img/cloud/exam_cloud_2026_p2.jpg" alt="Cloud 2026 p2"><figcaption>2026 · p. 2/8 (Q1–6)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Cloud 2026 Principale — Page 3/8 (QCM 7–12)"><img src="assets/img/cloud/exam_cloud_2026_p3.jpg" alt="Cloud 2026 p3"><figcaption>2026 · p. 3/8 (Q7–12)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Cloud 2026 Principale — Page 4/8 (QCM 13–18)"><img src="assets/img/cloud/exam_cloud_2026_p4.jpg" alt="Cloud 2026 p4"><figcaption>2026 · p. 4/8 (Q13–18)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Cloud 2026 Principale — Page 5/8 (QCM 19–24)"><img src="assets/img/cloud/exam_cloud_2026_p5.jpg" alt="Cloud 2026 p5"><figcaption>2026 · p. 5/8 (Q19–24)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Cloud 2026 Principale — Page 6/8 (QCM 25–30)"><img src="assets/img/cloud/exam_cloud_2026_p6.jpg" alt="Cloud 2026 p6"><figcaption>2026 · p. 6/8 (Q25–30)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Cloud 2026 Principale — Page 7/8 (QCM 31–36)"><img src="assets/img/cloud/exam_cloud_2026_p7.jpg" alt="Cloud 2026 p7"><figcaption>2026 · p. 7/8 (Q31–36)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Cloud 2026 Principale — Page 8/8 (QCM 37–39)"><img src="assets/img/cloud/exam_cloud_2026_p8.jpg" alt="Cloud 2026 p8"><figcaption>2026 · p. 8/8 (Q37–39)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Cloud 2024 Principale (11/01/2024)"><img src="assets/img/cloud/exam_cloud_2024.jpg" alt="Cloud 2024"><figcaption>2024 Principale (pivotée)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Cloud 2023 Principale (12/01/2023) — p. 1/2"><img src="assets/img/cloud/exam_cloud_2023_p1.jpg" alt="Cloud 2023 p1"><figcaption>2023 · p. 1/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Cloud 2023 Principale (12/01/2023) — p. 2/2"><img src="assets/img/cloud/exam_cloud_2023_p2.jpg" alt="Cloud 2023 p2"><figcaption>2023 · p. 2/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Cloud 2022 Principale (08/01/2022)"><img src="assets/img/cloud/exam_cloud_2022.jpg" alt="Cloud 2022"><figcaption>2022 Principale</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Cloud 2021 Rattrapage (PDF)"><img src="assets/img/cloud/exam_cloud_2021.jpg" alt="Cloud 2021"><figcaption>2021 Rattrapage (PDF)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="2020.jpg — Doublon visuel de Cloud-Controle-2021.pdf"><img src="assets/img/cloud/exam_cloud_2020_dup.jpg" alt="Cloud 2020 doublon"><figcaption>2020.jpg (doublon 2021)</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Barre de filtres -->
+    <div class="filter-bar" role="region" aria-label="Filtres des questions Cloud">
+      <div class="filter-row">
+        <input type="search" class="search-input" id="searchInput" placeholder="🔎 Rechercher (ex : Docker, Kubernetes, NIST, hyperviseur, SaaS, volume, etcd, SPoF, Compose...)">
+        <button class="btn btn-sm" id="hideAllBtn" type="button">🙈 Masquer réponses</button>
+        <button class="btn btn-sm btn-primary" id="showAllBtn" type="button">👁 Tout afficher</button>
+        <button class="btn btn-sm" id="resetFiltersBtn" type="button">↺ Réinitialiser</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Année :</strong>
+        <button class="chip active" data-filter-year="all" type="button">Toutes</button>
+        <button class="chip" data-filter-year="2026" type="button">2026</button>
+        <button class="chip" data-filter-year="2024" type="button">2024</button>
+        <button class="chip" data-filter-year="2023" type="button">2023</button>
+        <button class="chip" data-filter-year="2022" type="button">2022</button>
+        <button class="chip" data-filter-year="2021" type="button">2021 (R)</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Thème :</strong>
+        <button class="chip active" data-filter-theme="all" type="button">Tous</button>
+        <button class="chip" data-filter-theme="virt" type="button">Virtualisation</button>
+        <button class="chip" data-filter-theme="nist" type="button">NIST &amp; Modèles</button>
+        <button class="chip" data-filter-theme="docker" type="button">Docker / Compose</button>
+        <button class="chip" data-filter-theme="k8s" type="button">Kubernetes</button>
+        <button class="chip" data-filter-theme="saas" type="button">SaaS / Maturité</button>
+        <button class="chip" data-filter-theme="avance" type="button">Cloud Native / IaC / SRE</button>
+      </div>
+      <div class="filter-row" style="justify-content:space-between;">
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+          <strong style="font-size:0.8rem; color:var(--muted);">Statut :</strong>
+          <button class="chip active" data-filter-status="all" type="button">Toutes</button>
+          <button class="chip" data-filter-status="todo" type="button">À faire</button>
+          <button class="chip" data-filter-status="review" type="button">À revoir</button>
+          <button class="chip" data-filter-status="ok" type="button">Maîtrisées</button>
+        </div>
+        <span style="font-size:0.8rem; font-weight:700; color:var(--primary);" id="filterCount">38 / 38 fiche(s) affichée(s)</span>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState">Aucune question ne correspond à vos filtres.</div>
+
+    <!-- ==================== EXAMEN 2026 ==================== -->
+    <section class="exam-group" id="exam-2026">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 16 janvier 2026</h2>
+          <div class="sub">Source : <code>Exams M2/exams m2 25-26.pdf</code> (p. 5–12) · Durée 1h30 · Ex 1 (7 pts) + Ex 2 QCM 39 questions (13 pts)</div>
+        </div>
+        <span class="badge badge-blue">2026 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2026-ex1-q1" data-year="2026" data-theme="nist">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 1 · Q1 (2 pts)</span><span class="badge badge-teal">NIST / Modèles</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Expliquer la différence entre l'approche PaaS et celle de IaaS. Clarifier notamment l'intérêt d'utiliser l'approche PaaS puisque le IaaS existe.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ul>
+              <li><strong>IaaS (Infrastructure as a Service)</strong> : fournit des ressources brutes (VM, stockage, réseau). Le client gère l'OS, le middleware, les runtimes, les données et l'application (ex. AWS EC2).</li>
+              <li><strong>PaaS (Platform as a Service)</strong> : fournit en plus un environnement d'exécution complet (OS, serveur web, BD, SDK/runtime). Le client ne gère que son <strong>code applicatif et ses données</strong> (ex. Google App Engine).</li>
+              <li><strong>Intérêt du PaaS face à l'IaaS</strong> : réduction de la charge d'administration (mises à jour OS, patchs sécurité, scaling automatique), gain de temps de développement (<em>time-to-market</em>) et concentration exclusive sur la logique métier.</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>The NIST Definition of Cloud Computing.pdf</code>, p. 6–7 ; <code>Cloud 02</code>, p. 6–10.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex1-q2" data-year="2026" data-theme="docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 1 · Q2 (0,5 pt)</span><span class="badge badge-teal">Docker</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">2. Combien de conteneurs Docker peut être exécuté sur un Docker Host unique ?</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong><strong>Plusieurs (aucune limite logicielle fixe)</strong> : le nombre de conteneurs dépend uniquement des <strong>ressources matérielles disponibles</strong> (CPU, RAM, disque, réseau) sur le Docker Host et des limites configurées.</div>
+          <div class="source-line">📚 Source : <code>Cloud 03 - Docker</code>, p. 10–15.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex1-q3" data-year="2026" data-theme="k8s">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 1 · Q3 (1 pt)</span><span class="badge badge-teal">Kubernetes</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">3. Expliquer la relation et la différence entre un Pod Kubernetes et un Container Docker.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ul>
+              <li><strong>Relation</strong> : un Pod est la <strong>plus petite unité déployable</strong> dans Kubernetes et il encapsule <strong>un ou plusieurs conteneurs</strong> (souvent un conteneur principal + éventuels conteneurs <em>sidecar</em>).</li>
+              <li><strong>Différence</strong> : un conteneur isole une application/processus unique. Un Pod ajoute une enveloppe d'orchestration partagée : les conteneurs d'un même Pod partagent la même <strong>adresse IP</strong>, le même espace réseau (<code>localhost</code>) et les mêmes <strong>volumes</strong> de stockage, et sont planifiés ensemble sur un même Node.</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>Cloud 06 - Kubernetes</code>, p. 19 &amp; p. 22.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex1-q4" data-year="2026" data-theme="k8s">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 1 · Q4 (1,5 pt)</span><span class="badge badge-teal">Kubernetes</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">4. Donner et expliquer trois avantages apportés par l'utilisation de Kubernetes par rapport à l'utilisation de Docker seul.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue (3 parmi)</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Auto-guérison (<em>self-healing</em>)</strong> : redémarre ou recrée automatiquement les Pods défaillants sur un Node sain.</li>
+              <li><strong>Scalabilité automatique (<em>auto-scaling</em>)</strong> : ajuste dynamiquement le nombre de réplicas selon la charge.</li>
+              <li><strong>Haute disponibilité &amp; équilibrage de charge (<em>load balancing</em>)</strong> : répartit le trafic via un <code>Service</code> IP fixe et orchestre plusieurs Nodes (élimine le SPoF d'un hôte unique).</li>
+              <li><em>(Bonus)</em> <strong>Mises à jour progressives sans interruption (<em>rolling updates</em> / rollback)</strong> et gestion centralisée des configurations/secrets.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Cloud 06 - Kubernetes</code>, p. 2–5, p. 22.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex1-q5" data-year="2026" data-theme="k8s,docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 1 · Q5 (0,5 pt)</span><span class="badge badge-teal">K8s vs Compose</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">5. Donner et expliquer un avantage apporté par l'utilisation de Kubernetes par rapport à l'utilisation de Docker Compose.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong><strong>Orchestration multi-hôtes et haute disponibilité</strong> : Docker Compose est conçu pour un seul hôte (principalement dev/test) sans auto-guérison avancée ni cluster distribué. Kubernetes orchestre des conteneurs sur un <strong>cluster de plusieurs machines (Nodes)</strong> avec tolérance aux pannes, scaling automatique et équilibrage de charge.</div>
+          <div class="source-line">📚 Source : <code>Cloud 06 - Kubernetes</code>, p. 3–5 &amp; <code>Docker-compose.pdf</code>, p. 2–4.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex1-q6" data-year="2026" data-theme="k8s">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 1 · Q6 (1 pt)</span><span class="badge badge-teal">Kubernetes</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">6. Kubernetes adopte une approche impérative ou déclarative, expliquer votre réponse ?</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>Kubernetes privilégie une approche <strong>déclarative</strong> (même si des commandes impératives existent ponctuellement, ex. <code>kubectl run</code>) : on décrit l'<strong>état final souhaité</strong> dans des fichiers YAML/JSON (ex. <code>replicas: 3</code>) et on l'applique (<code>kubectl apply -f</code>). Les <em>controllers</em> de Kubernetes comparent en permanence l'état réel (<code>etcd</code>) à l'état désiré et agissent automatiquement pour converger.</div>
+          <div class="source-line">📚 Source : <code>Cloud 06 - Kubernetes</code>, p. 3 &amp; p. 25.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex1-q7" data-year="2026" data-theme="avance">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 1 · Q7 (0,5 pt)</span><span class="badge badge-teal">Disponibilité</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">7. Expliquer la notion de SPoF.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong><strong>SPoF (<em>Single Point of Failure</em> / Point unique de défaillance)</strong> : composant unique d'un système (serveur, BD, lien réseau, nœud maître) dont la panne entraîne l'arrêt complet du service. On l'élimine par la <strong>redondance</strong> et la haute disponibilité (clusters, load balancers, réplication).</div>
+          <div class="source-line">📚 Source : <em>Hors cours</em> (notion transversale évoquée dans les examens 2023 et 2026 ; non détaillée dans les PDF présents).</div>
+        </div>
+      </article>
+
+      <!-- QCM 2026 : 4 blocs complets (39/39 questions) -->
+      <article class="q-card" data-qid="2026-qcm-1-10" data-year="2026" data-theme="nist,docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 2 · QCM 1–10</span><span class="badge badge-teal">NIST &amp; Dockerfile</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          <strong>QCM 2026 — Questions 1 à 10</strong> (une unique bonne réponse par question) :
+          <ol class="sub-list">
+            <li>Modèle NIST : responsable gestion &amp; livraison des services cloud ? (a) Carrier (b) Auditor (c) Provider (d) Broker</li>
+            <li>Définir des variables d'environnement dans un Dockerfile ? (a) SET (b) ENV (c) VAR (d) EXPORT</li>
+            <li>Modèle pour développeurs sans gérer l'infrastructure sous-jacente ? (a) SaaS (b) PaaS (c) IaaS (d) CaaS</li>
+            <li>Avantage principal du cloud hybride ? (a) Utilisation réduite (b) Flexibilité public/privé (c) Coût fixe (d) Sécurité uniquement</li>
+            <li>Rôle du Cloud Broker ? (a) Fourniture (b) Audits sécurité (c) Médiation &amp; relations consommateur/fournisseur (d) Sécurisation données</li>
+            <li>Maximiser la réutilisation du cache Docker ? (a) Ajouter tous les fichiers après les installations (b) Uniquement ADD (c) Éviter RUN (d) CP</li>
+            <li>Responsable connectivité réseau et bande passante ? (a) Broker (b) Carrier (c) Auditor (d) Network</li>
+            <li>Tâches du fournisseur en SaaS ? (a) Gestion apps &amp; OS (b) Sécurité apps (c) Sécurité données (d) Toutes les réponses (a,b,c)</li>
+            <li>Infrastructure sous-jacente totalement gérée par le fournisseur ? (a) IaaS (b) SaaS (c) PaaS (d) Aucun</li>
+            <li>Mot-clé pour copier des fichiers locaux dans une image Docker ? (a) FROM (b) COPY (c) ADD (d) CP</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Corrigé Q1 → Q10</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;"><table><thead><tr><th>Q</th><th>Réponse</th><th>Justification rapide</th></tr></thead><tbody>
+              <tr><td>1</td><td><strong>c) Cloud Provider</strong></td><td>Entité qui met à disposition et gère les services cloud (<code>Cloud 02</code> p. 12–13).</td></tr>
+              <tr><td>2</td><td><strong>b) ENV</strong></td><td>Syntaxe Dockerfile : <code>ENV CLE=valeur</code>.</td></tr>
+              <tr><td>3</td><td><strong>b) PaaS</strong></td><td>Plateforme prête à l'emploi pour coder et déployer sans gérer l'OS/serveurs.</td></tr>
+              <tr><td>4</td><td><strong>b) Flexibilité</strong></td><td>Combine contrôle du privé et élasticité/coût du public.</td></tr>
+              <tr><td>5</td><td><strong>c) Médiation</strong></td><td>Intermédiaire gérant l'usage, la performance et la livraison entre Provider et Consumer.</td></tr>
+              <tr><td>6</td><td><strong>a) Après installations</strong></td><td>Copier le code source (souvent modifié) à la fin préserve le cache des couches d'installation.</td></tr>
+              <tr><td>7</td><td><strong>b) Cloud Carrier</strong></td><td>Assure la connectivité et le transport réseau.</td></tr>
+              <tr><td>8</td><td><strong>d) Toutes (a,b,c)</strong></td><td>En SaaS, le fournisseur gère l'app, l'OS et la sécurité technique de la plateforme/des données.</td></tr>
+              <tr><td>9</td><td><strong>b) SaaS*</strong></td><td><em>*Nuance :</em> l'infra physique est gérée par le fournisseur en IaaS, PaaS <strong>et</strong> SaaS ; en choix unique, <strong>SaaS</strong> est attendu car tout y est totalement géré.</td></tr>
+              <tr><td>10</td><td><strong>b) COPY*</strong></td><td><em>*Nuance :</em> <code>ADD</code> copie aussi (plus décompression tar/URL), mais la bonne pratique Docker recommande <strong><code>COPY</code></strong> pour les fichiers locaux.</td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="source-line">📚 Sources : <code>Cloud 02</code> (p. 12–13), <code>NIST Reference Architecture</code> (p. 5–11), <code>Docker development best practices.pdf</code> (p. 1).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-qcm-11-20" data-year="2026" data-theme="nist,virt,docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 2 · QCM 11–20</span><span class="badge badge-teal">Virtualisation &amp; Docker</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          <strong>QCM 2026 — Questions 11 à 20 :</strong>
+          <ol start="11" class="sub-list">
+            <li>Entité assurant la liaison réseau Provider ↔ Consumer (NIST) ? (a) Broker (b) Carrier (c) Auditor (d) Network</li>
+            <li>Meilleure pratique pour mettre à jour un Dockerfile en production ? (a) Remplacer image (b) Recréer une nouvelle image (c) Modifier conteneur (d) Changer à la volée</li>
+            <li>Principale fonction d'un hyperviseur ? (a) Héberger apps cloud (b) Virtualiser le matériel pour plusieurs VM (c) Gérer réseaux physiques (d) Perf. réseau</li>
+            <li>Exemple d'hyperviseur de type 2 ? (a) VMware ESXi (b) Citrix XenServer (c) Hyper-V (d) VMware Workstation</li>
+            <li>Raison d'utiliser des réseaux virtuels internes (VM) ? (a) Accès public (b) Sécurité &amp; isolation accrues (c) Perf. réseau (d) DNS</li>
+            <li>Exemple de modèle SaaS ? (a) Amazon EC2 (b) Google App Engine (c) Salesforce CRM (d) Docker</li>
+            <li>Éviter les temps d'arrêt lors des mises à jour de VM ? (a) Basculement vers une autre VM active (b) Limiter nb VM (c) Ne jamais maj (d) VM test</li>
+            <li>Supprimer un conteneur arrêté ? (a) docker stop (b) docker delete (c) docker remove (d) docker rm</li>
+            <li>Option de <code>docker run</code> mode background ? (a) -b (b) -i (c) -t (d) -d</li>
+            <li>Comment Docker assure l'isolation des conteneurs ? (a) VLANs (b) VM (c) namespaces et cgroups (d) hyperviseurs</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Corrigé Q11 → Q20</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;"><table><thead><tr><th>Q</th><th>Réponse</th><th>Justification rapide</th></tr></thead><tbody>
+              <tr><td>11</td><td><strong>b) Cloud Carrier</strong></td><td>Intermédiaire réseau Provider ↔ Consumer (<code>Cloud 02</code> p. 12–13).</td></tr>
+              <tr><td>12</td><td><strong>b) Recréer une nouvelle image</strong></td><td>Principe d'immuabilité des conteneurs : on reconstruit et redéploie une nouvelle image taguée.</td></tr>
+              <tr><td>13</td><td><strong>b) Virtualiser le matériel</strong></td><td>Abstrait CPU/RAM/disque pour exécuter plusieurs VM isolées.</td></tr>
+              <tr><td>14</td><td><strong>d) VMware Workstation</strong></td><td>ESXi, XenServer et Hyper-V sont des hyperviseurs de <strong>Type 1</strong> (bare-metal).</td></tr>
+              <tr><td>15</td><td><strong>b) Sécurité et isolation</strong></td><td>Segmente le trafic inter-VM sur un réseau privé non exposé directement.</td></tr>
+              <tr><td>16</td><td><strong>c) Salesforce CRM</strong></td><td>EC2 = IaaS, App Engine = PaaS, Docker = moteur de conteneurs.</td></tr>
+              <tr><td>17</td><td><strong>a) Basculement (failover)</strong></td><td>Redirige la charge (blue/green, rolling update, HA) vers une VM active.</td></tr>
+              <tr><td>18</td><td><strong>d) <code>docker rm</code></strong></td><td><code>docker stop</code> arrête ; <code>docker rm</code> supprime le conteneur arrêté.</td></tr>
+              <tr><td>19</td><td><strong>d) <code>-d</code></strong></td><td>Mode détaché (<em>detached</em> / arrière-plan).</td></tr>
+              <tr><td>20</td><td><strong>c) namespaces et cgroups</strong></td><td>Isolation (PID, NET, MNT...) + limitation des ressources CPU/RAM (<code>Cloud 03</code> p. 10).</td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="source-line">📚 Sources : <code>Cloud 01</code> (p. 13–16), <code>Cloud 02</code> (p. 12–13), <code>Cloud 03</code> (p. 10), <code>Hyperviseur type 2.pdf</code> (p. 1–3).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-qcm-21-30" data-year="2026" data-theme="docker,k8s,avance">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 2 · QCM 21–30</span><span class="badge badge-teal">Compose, Réseau &amp; K8s</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          <strong>QCM 2026 — Questions 21 à 30 :</strong>
+          <ol start="21" class="sub-list">
+            <li>Lier un port du conteneur à un port hôte ? (a) docker expose (b) docker map (c) docker port -p (d) docker run -p</li>
+            <li>Instruction Dockerfile pour exécuter plusieurs commandes lors de la création de l'image ? (a) CMD (b) EXPOSE (c) RUN (d) EXECUTE</li>
+            <li>Stopper un conteneur en cours d'exécution ? (a) docker start (b) docker terminate (c) docker stop (d) docker remove</li>
+            <li>Configurer des réseaux dans <code>docker-compose.yml</code> ? (a) clé <code>networks</code> (b) clé <code>services</code> (c) clé <code>expose</code> (d) ports</li>
+            <li>Afficher les journaux de tous les services Compose ? (a) inspect (b) logs (c) display (d) journals</li>
+            <li>Dans <code>docker-compose.yml</code>, que fait la clé <code>ports</code> ? (a) Définit ports (b) Emplacement (c) Expose les ports des conteneurs sur la machine hôte (d) Type réseau</li>
+            <li>Objectif principal de l'IaC ? (a) Automatiser config &amp; gestion infra via du code (b) Installer manuellement (c) Backups (d) N'existe pas</li>
+            <li>Composant Kubernetes stockant l'état du cluster (source de vérité) ? (a) Kubelet (b) Etcd (c) Scheduler (d) Controller Manager</li>
+            <li>Type de réseau Docker par défaut ? (a) bridge (b) overlay (c) none (d) host</li>
+            <li>Type de réseau idéal pour applications distribuées multi-machines ? (a) bridge (b) overlay (c) none (d) host</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Corrigé Q21 → Q30</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;"><table><thead><tr><th>Q</th><th>Réponse</th><th>Justification rapide</th></tr></thead><tbody>
+              <tr><td>21</td><td><strong>d) <code>docker run -p</code></strong></td><td><code>-p HOTE:CONTENEUR</code> publie le port.</td></tr>
+              <tr><td>22</td><td><strong>c) <code>RUN</code></strong></td><td>Exécutée au moment du <em>build</em> de l'image (crée une couche).</td></tr>
+              <tr><td>23</td><td><strong>c) <code>docker stop</code></strong></td><td>Envoie SIGTERM (puis SIGKILL) au processus principal.</td></tr>
+              <tr><td>24</td><td><strong>a) clé <code>networks</code></strong></td><td>Déclare et raccorde les réseaux virtuels Compose.</td></tr>
+              <tr><td>25</td><td><strong>b) <code>docker compose logs</code></strong></td><td>Agrège les sorties stdout/stderr des services.</td></tr>
+              <tr><td>26</td><td><strong>c) Expose sur l'hôte</strong></td><td>Équivalent de <code>-p</code> : mappe <code>HOTE:CONTENEUR</code>.</td></tr>
+              <tr><td>27</td><td><strong>a) Automatiser via du code</strong></td><td>Provisionnement reproductible et versionné (ex. Terraform, Ansible — <em>hors cours</em>).</td></tr>
+              <tr><td>28</td><td><strong>b) Etcd</strong></td><td>Base clé-valeur distribuée du control plane (<code>Cloud 06</code> p. 9).</td></tr>
+              <tr><td>29</td><td><strong>a) <code>bridge</code></strong></td><td>Réseau par défaut sur un hôte unique (<code>Docker Network.pdf</code> p. 3).</td></tr>
+              <tr><td>30</td><td><strong>b) <code>overlay</code></strong></td><td>Connecte plusieurs daemons Docker répartis sur plusieurs machines (Swarm).</td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="source-line">📚 Sources : <code>Cloud 03</code> (p. 42–51), <code>Docker Network.pdf</code> (p. 2–8), <code>Cloud 06</code> (p. 9), <code>Docker-compose.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-qcm-31-39" data-year="2026" data-theme="docker,virt,avance">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 2 · QCM 31–39</span><span class="badge badge-teal">Volumes, CLI &amp; Archi</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          <strong>QCM 2026 — Questions 31 à 39 :</strong>
+          <ol start="31" class="sub-list">
+            <li>Attacher un volume lors de la création ? (a) <code>docker run -v</code> (b) Modifier Dockerfile (c) <code>docker volume</code> (d) <code>docker create -v</code></li>
+            <li>Données d'un volume si le conteneur est supprimé ? (a) Supprimées (b) Sauvegardées auto (c) Restent intactes (d) Archivées</li>
+            <li>Type de volume pour partager des données entre conteneur et hôte ? (a) Volume nommé (b) Anonyme (c) Bind mount (d) Volume Bind</li>
+            <li>Exécuter une commande dans un conteneur en cours ? (a) docker exec (b) docker run (c) docker attach (d) docker command</li>
+            <li>Supprimer une image Docker ? (a) docker image remove (b) docker rmi (c) docker image delete (d) docker rm</li>
+            <li>Principe lié à la redondance ? (a) Perf. pics (b) Disponibilité continue (c) Éviter les SPoF (d) Répartir charge</li>
+            <li>Avantages financiers clés de la virtualisation ? (a) + invest. / - opex (b) - élec / + maint. (c) - invest. initial, - maint., - élec. &amp; refroid. (d) - maint / + invest.</li>
+            <li>Différence fondamentale entre <code>RUN</code> et <code>CMD</code> ? (a) CMD n'existe pas (b) CMD couches (c) RUN env (d) RUN au build, CMD au démarrage du conteneur</li>
+            <li>Composants principaux de l'architecture Docker ? (a) Moteur, Docker Hub, conteneurs (b) Daemon, API REST, images (c) Noyau, VM, conteneurs (d) Swarm, moteur, volumes</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Corrigé Q31 → Q39</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;"><table><thead><tr><th>Q</th><th>Réponse</th><th>Justification / Nuance</th></tr></thead><tbody>
+              <tr><td>31</td><td><strong>a) <code>docker run -v</code>*</strong></td><td><em>*Nuance :</em> <code>docker create -v</code> marche aussi pour créer sans lancer ; <code>docker run -v</code> est l'usage standard du cours.</td></tr>
+              <tr><td>32</td><td><strong>c) Restent intactes</strong></td><td>Les volumes ont un cycle de vie indépendant de celui du conteneur.</td></tr>
+              <tr><td>33</td><td><strong>c) Bind mount</strong></td><td>Monte un répertoire/fichier précis de l'hôte dans le conteneur (<code>Docker Volume.pdf</code>).</td></tr>
+              <tr><td>34</td><td><strong>a) <code>docker exec</code></strong></td><td>Exécute un nouveau processus dans un conteneur déjà actif.</td></tr>
+              <tr><td>35</td><td><strong>b) <code>docker rmi</code>*</strong></td><td><code>docker image rm</code> est un alias valide ; <code>docker rmi</code> est la commande historique de référence.</td></tr>
+              <tr><td>36</td><td><strong>b) / c)*</strong></td><td><em>*Légère ambiguïté :</em> éviter les SPoF (<strong>c</strong>) est le <em>moyen/principe</em> direct, garantir une disponibilité continue (<strong>b</strong>) en est l'<em>objectif</em>. On retient <strong>b)</strong> ou <strong>c)</strong> selon la grille prof (le cours insiste surtout sur la disponibilité continue).</td></tr>
+              <tr><td>37</td><td><strong>c) Réduction CAPEX &amp; OPEX</strong></td><td>Consolidation matérielle → moins de serveurs, moins d'électricité, refroidissement et maintenance.</td></tr>
+              <tr><td>38</td><td><strong>d) RUN = build, CMD = start</strong></td><td><code>RUN</code> crée des couches à la construction ; <code>CMD</code> définit la commande par défaut au lancement.</td></tr>
+              <tr><td>39</td><td><strong>b) Daemon, API REST, images*</strong></td><td>Correspond au cours <code>Cloud 03</code> p. 15 : Client CLI ↔ <strong>API REST</strong> ↔ <strong>Daemon <code>dockerd</code></strong> (+ objets images/conteneurs).</td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="source-line">📚 Sources : <code>Docker Volume.pdf</code>, <code>Cloud 03</code> (p. 15), <code>Cloud 01</code> (p. 5–9), <code>Dockerfile tutorial by example.pdf</code>.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2024 ==================== -->
+    <section class="exam-group" id="exam-2024">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 11 janvier 2024</h2>
+          <div class="sub">Source : <code>Exams M2/Cloud ✅/Cloud-Principale-2024.pdf</code> (1 p. pivotée) · Durée 1h30 · Ex1 (6) + Ex2 (5) + Ex3 (3) + Ex4 (6) = 20 pts</div>
+        </div>
+        <span class="badge badge-blue">2024 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2024-ex1-a" data-year="2024" data-theme="virt">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 1 · Q1–Q2 (1 pt)</span><span class="badge badge-teal">Virtualisation</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Expliquer la différence entre hyperviseur de type 1 et celui de type 2.<br>2. Quel est le type d'hyperviseur le plus approprié pour être utilisé dans une machine de développement ? Justifier.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Type 1 (<em>bare-metal</em>)</strong> : s'exécute <strong>directement sur le matériel</strong> (ex. VMware ESXi, Hyper-V, XenServer) → meilleures performances et sécurité pour les serveurs de production.<br><strong>Type 2 (hébergé)</strong> : s'exécute <strong>au-dessus d'un OS hôte</strong> (ex. VirtualBox, VMware Workstation) → couche OS supplémentaire mais très simple à installer.</li>
+              <li><strong>Type 2</strong> pour le développement : s'installe comme une simple application sur le poste de travail du développeur sans dédier de serveur matériel, permet de tester facilement plusieurs OS tout en gardant son environnement quotidien.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Cloud 01</code>, p. 13–16 ; <code>Hyperviseur type 1.pdf</code> &amp; <code>Hyperviseur type 2.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex1-b" data-year="2024" data-theme="docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 1 · Q3–Q7 (5 pts)</span><span class="badge badge-teal">Docker</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          3. Combien de conteneurs Docker peut être exécuté sur un Docker Host unique ? (0,5 pt)<br>
+          4. Donner deux avantages de l'utilisation d'un volume dans Docker. (1 pt)<br>
+          5. Quelle est la technologie utilisée par Docker pour limiter une application à un ensemble spécifique de ressources ? (0,5 pt)<br>
+          6. Donner et expliquer trois avantages des conteneurs Docker par rapport aux VM. (1,5 pt)<br>
+          7. Donner trois approches différentes permettant d'obtenir une image Docker. (1,5 pt)
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol start="3" style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li>Plusieurs (pas de limite logicielle fixe ; limité uniquement par le CPU/RAM/disque de l'hôte).</li>
+              <li><strong>Persistance</strong> des données au-delà du cycle de vie du conteneur ; <strong>partage</strong> facile entre conteneurs / avec l'hôte ; meilleures performances I/O (évite la couche modifiable UnionFS).</li>
+              <li>Les <strong><code>cgroups</code></strong> (<em>control groups</em> du noyau Linux).</li>
+              <li><strong>Légèreté</strong> (pas d'OS invité complet, noyau partagé) ; <strong>démarrage quasi instantané</strong> (secondes vs minutes) ; <strong>densité &amp; portabilité</strong> (plus de conteneurs par serveur, exécution identique dev/test/prod).</li>
+              <li>① <strong>Télécharger</strong> depuis un registre (<code>docker pull</code> depuis Docker Hub) ; ② <strong>Construire</strong> à partir d'un <code>Dockerfile</code> (<code>docker build</code>) ; ③ <strong>Créer par commit</strong> d'un conteneur modifié (<code>docker commit</code>) ou <code>docker load</code>/<code>import</code> d'une archive.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Sources : <code>Cloud 03</code> (p. 10, 16–29), <code>Docker Volume.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex2-a" data-year="2024" data-theme="docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 2 · Q1–Q3 (3 pts)</span><span class="badge badge-teal">Dockerfile</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          1. Quelle est l'architecture de Docker ? Existe-t-il une limite à cette architecture ? (0,5+0,5)<br>
+          2. Écrire le <code>Dockerfile</code> pour exécuter du code Java : base <code>alpine:3.11</code>, installer <code>openjdk11</code> via <code>apk update</code> + <code>apk add</code>, supprimer le cache <code>/var/cache/apk/</code>, copier <code>target/app.jar</code>, lancer <code>java -jar app.jar</code>. (2 pts)<br>
+          3. Ligne de commande pour construire l'image nommée <code>my-app</code>, version <code>1</code>. (0,5 pt)
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <p style="margin:0 0 0.4rem;"><strong>1. Architecture :</strong> Client/Serveur — Client CLI (<code>docker</code>) ↔ API REST ↔ Daemon (<code>dockerd</code>) + Registry (Docker Hub). <strong>Limite :</strong> architecture historiquement centralisée autour du démon <code>dockerd</code> (<strong>SPoF</strong> si le démon plante, privilèges <code>root</code> par défaut, dépendance au noyau Linux).</p>
+            <p style="margin:0 0 0.25rem;"><strong>2. Dockerfile optimisé :</strong></p>
+            <pre><code>FROM alpine:3.11
+RUN apk update &amp;&amp; apk add --no-cache openjdk11 &amp;&amp; rm -rf /var/cache/apk/*
+WORKDIR /app
+COPY target/app.jar /app/app.jar
+CMD ["java", "-jar", "app.jar"]</code></pre>
+            <p style="margin:0.35rem 0 0;"><strong>3. Commande de build :</strong> <code>docker build -t my-app:1 .</code></p>
+          </div>
+          <div class="explain-box"><strong class="lbl">Pourquoi tout chaîner dans un seul <code>RUN</code> ?</strong>
+            Si <code>rm -rf /var/cache/apk/*</code> était dans un 2<sup>e</sup> <code>RUN</code> séparé, le cache resterait présent dans la couche précédente et l'image resterait lourde. Le chaînage <code>&amp;&amp;</code> supprime le cache dans la <em>même couche</em>.</div>
+          <div class="source-line">📚 Sources : <code>Cloud 03</code> (p. 15, 19–28), <code>Dockerfile tutorial by example.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex2-b" data-year="2024" data-theme="docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 2 · Q4 (1,5 pt)</span><span class="badge badge-teal">Docker Volume</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          Soit :
+          <pre><code>cd /home/isi/mywork
+docker run --name my-nginx -v "$PWD":/usr/share/nginx/html -d nginx</code></pre>
+          a. Expliquer les deux commandes. (1 pt)<br>
+          b. Dans quel répertoire, sur la machine Docker host, faut-il déposer les fichiers à servir par le serveur web ? Expliquer. (0,5 pt)
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ul>
+              <li><strong>a.</strong> <code>cd /home/isi/mywork</code> change le répertoire courant vers <code>/home/isi/mywork</code>. Ensuite <code>docker run</code> crée et démarre un conteneur Nginx nommé <code>my-nginx</code> en arrière-plan (<code>-d</code>) avec un <strong>bind mount</strong> (<code>-v "$PWD":/usr/share/nginx/html</code>) montant le dossier courant (<code>$PWD</code>) sur le dossier web par défaut d'Nginx.</li>
+              <li><strong>b.</strong> Il faut déposer les fichiers dans <strong><code>/home/isi/mywork</code></strong>, car c'est la valeur de <code>$PWD</code> au moment du lancement et il est monté dans <code>/usr/share/nginx/html</code>.</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>Docker Volume.pdf</code> (p. 1–10) &amp; <code>Cloud 03</code> (p. 30–39).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex3" data-year="2024" data-theme="docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 3 · 3 pts</span><span class="badge badge-teal">Docker Compose</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          Soit le fichier YAML (services <code>joomla</code> sur <code>10080:80</code> et <code>joomladb</code> image <code>mysql:5.6</code> sur <code>10306:3306</code>, avec volumes et <code>restart: always</code>) :
+          <ol class="sub-list">
+            <li>Quelle commande doit-on utiliser avec ce fichier ? (0,5 pt)</li>
+            <li>Que permet de faire cette commande ? (0,5 pt)</li>
+            <li>Expliquer le contenu de ce fichier. (1,5 pt)</li>
+            <li>Quel port doit-on utiliser pour accéder au service ? Justifier. (0,5 pt)</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><code>docker compose up -d</code> (ou <code>docker-compose up -d</code>).</li>
+              <li>Lit le fichier YAML, télécharge les images manquantes, crée les réseaux/volumes, puis crée et démarre tous les services en arrière-plan.</li>
+              <li>Définit 2 services interconnectés : <strong><code>joomla</code></strong> (CMS web, port hôte <code>10080 → 80</code>, bind mount persistant vers <code>/var/www/html</code>, mot de passe DB en variable d'environnement, redémarrage automatique <code>always</code>) et <strong><code>joomladb</code></strong> (MySQL 5.6, port hôte <code>10306 → 3306</code>, bind mount vers <code>/var/lib/mysql</code>, mot de passe root, <code>restart: always</code>).</li>
+              <li>Port <strong><code>10080</code></strong> (<code>http://localhost:10080</code>) pour accéder au site Joomla, car le mapping <code>10080:80</code> expose le port interne <code>80</code> (HTTP) sur le port <code>10080</code> de l'hôte. (MySQL est accessible sur <code>10306</code>.)</li>
+            </ol>
+          </div>
+          <div class="warn-box"><strong class="lbl">Remarque bonne pratique</strong>L'extrait omet les clés racines <code>version:</code> / <code>services:</code> autour de <code>joomla</code> et <code>joomladb</code> — à mentionner en bonus si vous réécrivez le YAML.</div>
+          <div class="source-line">📚 Source : <code>Docker-compose.pdf</code> &amp; <code>Docker-compose- Example Tutorial.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex4-a" data-year="2024" data-theme="k8s">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 4 · Q1–Q3 (4 pts)</span><span class="badge badge-teal">Kubernetes</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          1. Donner et expliquer deux avantages et une limite de Kubernetes. (1,5 pt)<br>
+          2. Est-ce qu'un Pod Kubernetes peut contenir plusieurs containers ? Si oui, expliquer l'avantage. (1,5 pt)<br>
+          3. Kubernetes adopte une approche impérative ou déclarative ? Expliquer. (1 pt)
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Avantages :</strong> auto-guérison (<em>self-healing</em>) &amp; scalabilité automatique / load balancing. <strong>Limite :</strong> complexité d'administration et d'apprentissage (surdimensionné pour une petite application simple).</li>
+              <li><strong>Oui.</strong> Avantage : des conteneurs fortement couplés (ex. app + proxy/collecteur de logs <em>sidecar</em>) partagent le même cycle de vie, la même <strong>IP / espace réseau</strong> (<code>localhost</code>) et les mêmes <strong>volumes</strong>, sans latence réseau inter-hôtes.</li>
+              <li><strong>Déclarative</strong> : on fournit l'état cible dans un manifeste YAML (<code>kubectl apply -f</code>) et les contrôleurs convergent en continu vers cet état.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Cloud 06 - Kubernetes</code>, p. 3, 19, 22, 25.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex4-b" data-year="2024" data-theme="saas">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 4 · Q4 (2 pts)</span><span class="badge badge-teal">SaaS / Maturité</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">4. Rappeler et expliquer les différents niveaux de maturité d'une application SaaS.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue (les 4 niveaux officiels du cours)</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Niveau I — Ad Hoc / Custom</strong> : chaque client a sa propre version personnalisée et son instance dédiée (modèle ASP).</li>
+              <li><strong>Niveau II — Configurable</strong> : même base de code, mais une instance séparée et isolée par client, personnalisable via métadonnées de configuration.</li>
+              <li><strong>Niveau III — Configurable, Multi-Tenant-Efficient</strong> : une <strong>seule instance</strong> partagée entre plusieurs clients (tenants), personnalisée par métadonnées, avec isolation logique/sécuritaire des données.</li>
+              <li><strong>Niveau IV — Scalable, Configurable, Multi-Tenant-Efficient</strong> : ferme d'instances identiques avec répartition de charge ; supporte la montée en charge en ajoutant des nœuds sans modifier l'architecture.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Cloud 05 - Architectures applicatives 2p.pdf</code>, p. 6–8.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2023 ==================== -->
+    <section class="exam-group" id="exam-2023">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 12 janvier 2023</h2>
+          <div class="sub">Source : <code>Exams M2/Cloud ✅/Cloud-Principale-2023.pdf</code> (2 p.) · Durée 1h30 · Ex1 (5,5) + Ex2 (6) + Ex3 (5,5) + Ex4 (3) = 20 pts</div>
+        </div>
+        <span class="badge badge-blue">2023 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2023-ex1-a" data-year="2023" data-theme="virt,nist">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 1 · Q1–Q3 (3,25 pts)</span><span class="badge badge-teal">Virt. &amp; NIST</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Trois avantages de la virtualisation.<br>2. Hyperviseur le plus approprié en production ? Justifier.<br>3. Les 5 acteurs du Cloud selon l'architecture de référence NIST ?</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Consolidation / économies</strong> (meilleur taux d'utilisation CPU/RAM, moins d'énergie et de serveurs), <strong>isolation &amp; sécurité</strong>, <strong>haute disponibilité / migration &amp; snapshots</strong> rapides.</li>
+              <li><strong>Type 1 (<em>bare-metal</em>)</strong> : tourne directement sur le matériel sans OS hôte intermédiaire → performances optimales, faible latence, stabilité et sécurité accrues.</li>
+              <li>Les 5 acteurs NIST : <strong>Cloud Consumer</strong>, <strong>Cloud Provider</strong>, <strong>Cloud Broker</strong>, <strong>Cloud Auditor</strong>, <strong>Cloud Carrier</strong>.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Sources : <code>Cloud 01</code> (p. 5–16), <code>Cloud 02</code> (p. 12–13), <code>NIST Reference Architecture</code> (p. 5–11).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2023-ex1-b" data-year="2023" data-theme="docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 1 · Q4–Q6 (2,25 pts)</span><span class="badge badge-teal">Compose &amp; Hub</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">4. Trois mots-clés « racine » utilisés dans un fichier YAML Docker Compose.<br>5. Intérêt d'un volume Docker.<br>6. Deux recommandations pour choisir une image depuis Docker Hub.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol start="4" style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong><code>services</code></strong>, <strong><code>volumes</code></strong>, <strong><code>networks</code></strong> (plus <code>version</code> sur anciennes versions, et <code>configs</code>/<code>secrets</code>).</li>
+              <li>Persister les données après suppression du conteneur, les partager entre conteneurs et améliorer les performances I/O.</li>
+              <li>Privilégier une <strong>image officielle / vérifiée</strong> (<em>Official Image</em> / <em>Verified Publisher</em>), <strong>légère</strong> (ex. variante <code>alpine</code>/<code>slim</code>), maintenue/populaire et utiliser un <strong>tag de version explicite</strong> (éviter <code>:latest</code>).</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Sources : <code>Docker-compose.pdf</code>, <code>Docker Volume.pdf</code>, <code>Cloud 03</code> (p. 28–29).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2023-ex2-a" data-year="2023" data-theme="docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 2 · Q1–Q3 (2,5 pts)</span><span class="badge badge-teal">Dockerfile / Compose</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Qu'est-ce qu'un <code>Dockerfile</code> ? Donner un exemple d'au moins 4 lignes.<br>2. Ligne de commande pour utiliser un <code>Dockerfile</code>.<br>3. Valeur ajoutée de <code>docker-compose</code> par rapport à <code>docker</code>.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li>Fichier texte contenant la séquence d'instructions permettant de construire automatiquement une image Docker de façon reproductible. Exemple :
+                <pre><code>FROM python:3.11-alpine
+WORKDIR /app
+COPY app.py .
+CMD ["python", "app.py"]</code></pre>
+              </li>
+              <li><code>docker build -t nom_image:tag .</code></li>
+              <li>Permet de définir, configurer, lancer et arrêter en une seule commande (<code>docker compose up/down</code>) une <strong>application multi-conteneurs</strong> (services, réseaux, volumes, dépendances) dans un seul fichier YAML déclaratif.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Sources : <code>Cloud 03</code> (p. 19–28), <code>Docker-compose.pdf</code> (p. 1–4).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2023-ex2-b" data-year="2023" data-theme="docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 2 · Q4–Q6 (3,5 pts)</span><span class="badge badge-teal">Commandes Docker</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          4. Expliquer chaque commande : (a) <code>docker pull alpine:3.4</code> (b) <code>docker tag alpine:3.4 alpha/myalpine:3.4</code> (c) <code>docker push alpha/myalpine:3.4</code> (d) <code>docker container run alpine echo "hello from alpine"</code> (e) <code>docker stop mycontainer</code>.<br>
+          5. Les données du conteneur sont-elles perdues lors de <code>4.e</code> ? Expliquer.<br>
+          6. Qu'est-ce que LXC ?
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ul>
+              <li><strong>a.</strong> Télécharge l'image <code>alpine</code> tag <code>3.4</code> depuis Docker Hub. <em>(Coquille d'espace avant <code>:3.4</code> sur le sujet papier.)</em></li>
+              <li><strong>b.</strong> Crée un alias/nouveau tag <code>alpha/myalpine:3.4</code> pointant vers la même image locale.</li>
+              <li><strong>c.</strong> Publie (envoie) l'image vers le dépôt distant <code>alpha/myalpine</code> sur Docker Hub.</li>
+              <li><strong>d.</strong> Crée et exécute un conteneur depuis <code>alpine</code>, affiche <code>hello from alpine</code> puis le conteneur s'arrête.</li>
+              <li><strong>e.</strong> Arrête proprement le conteneur en cours d'exécution nommé <code>mycontainer</code>.</li>
+              <li><strong>5. Non</strong> : <code>docker stop</code> arrête le conteneur sans le supprimer ; son système de fichiers reste intact jusqu'à un <code>docker rm</code>. (Seuls les processus en RAM s'arrêtent ; pour survivre à <code>docker rm</code>, il faut un volume.)</li>
+              <li><strong>6. LXC (<em>LinuX Containers</em>)</strong> : technologie de virtualisation au niveau du noyau Linux (namespaces + cgroups) permettant d'exécuter plusieurs systèmes Linux isolés sur un même noyau hôte.</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>Cloud 03</code>, p. 10 &amp; p. 16–22.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2023-ex3-a" data-year="2023" data-theme="saas,avance">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 3 · Q1–Q2 (2,5 pts)</span><span class="badge badge-teal">SaaS &amp; SPoF</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Rappeler et expliquer brièvement les différents niveaux de maturité d'une application SaaS. (2 pts)<br>2. Expliquer la notion de SPoF. (0,5 pt)</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <strong>1.</strong> Les 4 niveaux : <strong>I. Ad Hoc/Custom</strong> (1 code/instance par client), <strong>II. Configurable</strong> (code identique, instances séparées configurables), <strong>III. Multi-Tenant-Efficient</strong> (1 instance partagée, données isolées), <strong>IV. Scalable Multi-Tenant</strong> (ferme d'instances scalables sans refonte).<br>
+            <strong>2. SPoF</strong> : point unique de défaillance dont la panne met hors service tout le système (corrigé par redondance).
+          </div>
+          <div class="source-line">📚 Sources : <code>Cloud 05</code>, p. 6–8 · SPoF : <em>Hors cours</em>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2023-ex3-b" data-year="2023" data-theme="k8s">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 3 · Q3–Q6 (3 pts)</span><span class="badge badge-teal">Kubernetes</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">3. Relation et différence entre un Pod Kubernetes et un container.<br>4. Mot-clé YAML d'un Deployment indiquant le nombre de pods identiques.<br>5. Commande pour déployer <code>deploiement01.yaml</code>.<br>6. Kubernetes : impératif ou déclaratif ? Expliquer.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol start="3" style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li>Le Pod encapsule 1 ou plusieurs conteneurs partageant IP et volumes ; c'est l'unité de déploiement K8s.</li>
+              <li><strong><code>replicas</code></strong> (dans <code>spec.replicas</code>).</li>
+              <li><code>kubectl apply -f deploiement01.yaml</code> (ou <code>kubectl create -f deploiement01.yaml</code>).</li>
+              <li><strong>Déclaratif</strong> : on spécifie l'état désiré en YAML et le control plane maintient l'état réel conforme.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Cloud 06 - Kubernetes</code>, p. 3, 19–20, 22, 25.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2023-ex4" data-year="2023" data-theme="avance">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 4 · 3 pts</span><span class="badge badge-amber">Hors cours (Cloud 04)</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Application Cloud Native et ses composantes principales.<br>2. Notion de serverless + 1 avantage + 1 limite.<br>3. Deux exemples d'outils d'automatisation : un pour la <strong>configuration</strong>, l'autre pour la <strong>création d'infrastructures</strong>.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Cloud Native</strong> : application conçue nativement pour le cloud afin d'exploiter scalabilité, résilience et déploiement continu. Composantes clés : <strong>microservices</strong>, <strong>conteneurs</strong>, <strong>orchestration</strong> (Kubernetes), <strong>DevOps / CI-CD</strong>, APIs / service mesh.</li>
+              <li><strong>Serverless</strong> (ex. AWS Lambda, Azure Functions) : exécution à la demande de code/fonctions sans gérer ni provisionner les serveurs. <strong>Avantage :</strong> paiement à l'usage réel &amp; scaling automatique. <strong>Limite :</strong> latence de démarrage à froid (<em>cold start</em>), temps d'exécution limité et verrouillage fournisseur (<em>vendor lock-in</em>).</li>
+              <li><strong>Configuration :</strong> <strong>Ansible</strong> (ou Chef, Puppet, SaltStack). <strong>Création d'infrastructure (IaC) :</strong> <strong>Terraform</strong> (ou OpenTofu, AWS CloudFormation, Pulumi).</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <em>Hors cours</em> — le support <code>Cloud 04</code> est manquant dans votre dossier <code>COURS M2</code>.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2022 ==================== -->
+    <section class="exam-group" id="exam-2022">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 8 janvier 2022</h2>
+          <div class="sub">Source : <code>Exams M2/Cloud ✅/Cloud-Principale-2022.pdf</code> (1 scan double page) · Durée 1h30 · Ex1 (3,25) + Ex2 (6,5) + Ex3 (5,75) + Ex4 (4,5) = 20 pts</div>
+        </div>
+        <span class="badge badge-blue">2022 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2022-ex1" data-year="2022" data-theme="virt,nist">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 1 · 3,25 pts</span><span class="badge badge-teal">Virt. &amp; NIST</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Différence hyperviseur type 1 vs type 2.<br>2. Meilleur type pour un développeur ? Justifier.<br>3. Meilleur type pour la production ? Justifier.<br>4. Les 5 caractéristiques clés du Cloud selon NIST ?</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <p style="margin:0 0 0.35rem;">1–3. Type 1 = bare-metal (<strong>production</strong> : performances/sécurité maximales). Type 2 = hébergé sur OS hôte (<strong>développeur</strong> : simplicité d'installation sur PC personnel).</p>
+            <p style="margin:0;"><strong>4. Les 5 caractéristiques essentielles NIST :</strong> ① <em>On-demand self-service</em> (libre-service à la demande) ; ② <em>Broad network access</em> (accès réseau large) ; ③ <em>Resource pooling</em> (mutualisation des ressources / multi-tenant) ; ④ <em>Rapid elasticity</em> (élasticité rapide) ; ⑤ <em>Measured service</em> (service mesuré / paiement à l'usage).</p>
+          </div>
+          <div class="source-line">📚 Sources : <code>Cloud 01</code> (p. 13–16), <code>The NIST Definition of Cloud Computing.pdf</code> (p. 6).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2022-ex2-a" data-year="2022" data-theme="docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 2 · Q1–Q4 (2,5 pts)</span><span class="badge badge-teal">Docker</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Deux avantages de Docker par rapport aux VM.<br>2. Valeur ajoutée de <code>docker-compose</code>.<br>3. Qu'est-ce qu'un <code>docker_host</code> ?<br>4. Intérêt d'un volume Docker.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            1. Légèreté (noyau partagé) &amp; démarrage ultra-rapide / portabilité. ·
+            2. Orchestrer une application multi-conteneurs via un seul fichier YAML déclaratif. ·
+            3. Machine (physique ou VM) sur laquelle s'exécute le démon Docker (<code>dockerd</code>) et qui héberge les conteneurs, images, volumes et réseaux. ·
+            4. Persistance des données hors cycle de vie du conteneur et partage inter-conteneurs / hôte.
+          </div>
+          <div class="source-line">📚 Source : <code>Cloud 03</code>, p. 15, 40 ; <code>Docker-compose.pdf</code> ; <code>Docker Volume.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2022-ex2-b" data-year="2022" data-theme="docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 2 · Q5–Q8 (4 pts)</span><span class="badge badge-teal">CLI, LXC, Podman</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">5. Commandes <code>pull</code>, <code>tag</code>, <code>push</code>, <code>container run echo</code>, <code>stop</code> (mêmes que 2023 Ex 2.4).<br>6. Perte de données après <code>docker stop</code> ?<br>7. Qu'est-ce que LXC ?<br>8. Qu'est-ce que Podman ?</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            5–7. Identique à 2023 Ex 2.4–2.6 (données <strong>non perdues</strong> après <code>docker stop</code> ; LXC = conteneurs noyau Linux).<br>
+            8. <strong>Podman</strong> (<em>Pod Manager</em>) : moteur de conteneurs compatible CLI Docker, <strong>sans démon (<em>daemonless</em>)</strong> et <strong>rootless</strong> par défaut (plus sécurisé, évite le SPoF du daemon Docker et gère nativement les Pods). <em>(Hors cours.)</em>
+          </div>
+          <div class="source-line">📚 Sources : <code>Cloud 03</code> (p. 10, 16–22) · Podman : <em>Hors cours</em>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2022-ex3-a" data-year="2022" data-theme="k8s">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 3 · Q1–Q5 (3,5 pts)</span><span class="badge badge-teal">Kubernetes</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          1. <em>[Ligne tronquée sur le scan : hypothèse « Kubernetes »]</em> Deux avantages de cette technologie.<br>
+          2. Composantes principales de l'architecture d'un cluster Kubernetes.<br>
+          3. Moyen de communication entre les composantes logicielles Kubernetes.<br>
+          4. Discuter : « Un cluster Kubernetes est destiné à être utilisé par une seule entreprise. »<br>
+          5. Notion de <code>Service</code> dans Kubernetes.
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li>Auto-guérison (<em>self-healing</em>) et scalabilité / répartition de charge automatique.</li>
+              <li><strong>Master Node (Control Plane)</strong> : API Server, <code>etcd</code>, Scheduler, Controller Manager. <strong>Worker Nodes</strong> : Kubelet, Kube-proxy, Container Runtime (containerd/Docker).</li>
+              <li>L'<strong>API Server (<code>kube-apiserver</code>)</strong> via des appels <strong>RESTful (HTTP/HTTPS)</strong>.</li>
+              <li><strong>Vrai en isolation forte / sécurité</strong> (un cluster dédié par entreprise évite les risques multi-locataires critiques) ; <strong>Faux techniquement</strong> car Kubernetes supporte le multi-équipes / multi-tenants logique grâce aux <strong><code>Namespaces</code></strong>, RBAC et NetworkPolicies.</li>
+              <li><strong><code>Service</code></strong> : abstraction réseau exposant un groupe de Pods (sélectionnés par <em>labels</em>) via une <strong>IP fixe</strong> et un DNS interne, avec équilibrage de charge.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Cloud 06 - Kubernetes</code>, p. 9–11, 20, 22.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2022-ex3-b" data-year="2022" data-theme="k8s">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 3 · Q6–Q9 (2,25 pts)</span><span class="badge badge-teal">Kubernetes YAML</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">6. Commande pour lister les nodes.<br>7. Dans quel type de fichier YAML indiquer le nombre de réplicas ?<br>8. Les mots-clés obligatoires de tout fichier YAML Kubernetes.<br>9. Approche impérative ou déclarative ?</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            6. <code>kubectl get nodes</code> (ou <code>kubectl get node</code>) ·
+            7. <strong><code>Deployment</code></strong> (ou <code>ReplicaSet</code> / <code>StatefulSet</code>) ·
+            8. <strong><code>apiVersion</code></strong>, <strong><code>kind</code></strong>, <strong><code>metadata</code></strong>, <strong><code>spec</code></strong> (cf. <code>Cloud 06</code> p. 19) ·
+            9. <strong>Déclarative</strong>.
+          </div>
+          <div class="source-line">📚 Source : <code>Cloud 06 - Kubernetes</code>, p. 19–20, 25.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2022-ex4-a" data-year="2022" data-theme="docker,avance">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 4 · Q1–Q4 (3 pts)</span><span class="badge badge-teal">Réseau Docker &amp; SRE</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Différence entre <code>user-defined-bridge</code> et <code>default-bridge</code>.<br>2. Expliquer « MCO » (équivalent de « SRE »).<br>3. Deux avantages d'un volume Docker.<br>4. Toute application exécutée dans une VM est-elle une application SaaS ?</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong><code>user-defined-bridge</code></strong> : offre la <strong>résolution DNS automatique par nom de conteneur</strong>, une meilleure isolation, et permet de connecter/déconnecter un conteneur à chaud. <strong><code>default-bridge</code></strong> : pas de DNS auto (nécessite <code>--link</code> obsolète), tous les conteneurs non spécifiés s'y retrouvent ensemble et partagent des variables d'environnement avec <code>--link</code>.</li>
+              <li><strong>MCO (Maintien en Condition Opérationnelle) / SRE (<em>Site Reliability Engineering</em>)</strong> : ensemble des pratiques d'exploitation logicielle visant à garantir fiabilité, disponibilité, supervision et automatisation en production (<em>hors cours</em>).</li>
+              <li>Persistance après suppression du conteneur, partage entre conteneurs/hôte, meilleures I/O.</li>
+              <li><strong>Non</strong> : exécuter une app dans une VM ne suffit pas à en faire un SaaS (qui exige accès web/réseau en libre-service, gestion complète par le fournisseur, mutualisation/multi-tenancy, facturation à l'usage et élasticité).</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Sources : <code>Docker Network.pdf</code> (p. 2–8), <code>Cloud 03</code> (p. 46–49) · MCO/SRE : <em>Hors cours</em>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2022-ex4-b" data-year="2022" data-theme="docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 4 · Q5 (1,5 pt)</span><span class="badge badge-teal">Docker Volume</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><code>cd /home/isi/mywork</code> puis <code>docker run --name my-nginx -v "$PWD":/usr/share/nginx/html -d nginx</code> — (a) expliquer les 2 commandes ; (b) où déposer les fichiers sur l'hôte ?</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>Même exercice que <strong>2024 Ex 2 Q4</strong> : bind mount du dossier courant <code>/home/isi/mywork</code> (<code>$PWD</code>) vers <code>/usr/share/nginx/html</code> en mode détaché (<code>-d</code>) ; déposer les fichiers dans <strong><code>/home/isi/mywork</code></strong>.</div>
+          <div class="source-line">📚 Source : <code>Docker Volume.pdf</code> (p. 1–10).</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2021 RATTRAPAGE ==================== -->
+    <section class="exam-group" id="exam-2021">
+      <div class="exam-header">
+        <div>
+          <h2>Examen de Rattrapage — AU 2020-2021</h2>
+          <div class="sub">Source : <code>Cloud-Controle-2021.pdf</code> (= doublon visuel de <code>2020.jpg</code>) · Daté par coquille « 08 Janvier 2020 » · Ex1 (5) + Ex2 (4) + Ex3 (4) + Ex4 (6,5) + Ex5 (3,5)</div>
+        </div>
+        <span class="badge badge-amber">2021 · Rattrapage</span>
+      </div>
+
+      <article class="q-card" data-qid="2021-ex1" data-year="2021" data-theme="virt,nist,docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-amber">2021</span><span class="badge badge-gray">Ex 1 · 5 pts</span><span class="badge badge-teal">Virt., PaaS/IaaS</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Différence hyperviseur type 1, type 2 et conteneurs.<br>2. Différence PaaS vs IaaS + intérêt du PaaS.<br>3. Intérêt d'un volume.<br>4. Deux limites de la virtualisation par conteneurs.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            1. Type 1 sur matériel ; Type 2 sur OS hôte ; Conteneurs partagent le noyau OS hôte (isolation logicielle).<br>
+            2. En IaaS on gère l'OS/middleware/runtime ; en PaaS on ne gère que son code et ses données (gain de temps &amp; exploitation simplifiée).<br>
+            3. Persistance et partage des données indépendamment du conteneur.<br>
+            4. <strong>Deux limites des conteneurs :</strong> ① <strong>Isolation moindre</strong> qu'une VM (un bug du noyau impacte tous les conteneurs) ; ② <strong>Dépendance au noyau de l'OS hôte</strong> (un conteneur Linux natif ne tourne pas directement sur un noyau Windows sans VM).
+          </div>
+          <div class="source-line">📚 Sources : <code>Cloud 01</code> (p. 13–16), <code>Cloud 02</code> (p. 6–10), <code>Cloud 03</code> (p. 10).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2021-ex2" data-year="2021" data-theme="docker">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-amber">2021</span><span class="badge badge-gray">Ex 2 · 4 pts</span><span class="badge badge-teal">Docker</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Commande pour lancer un conteneur Docker en cours d'exécution.<br>2. Commande pour lister tous les conteneurs (en cours ou arrêtés).<br>3. Relation entre Dockerfile, image et conteneur.<br>4. Trois démarches pour obtenir une image Docker.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            1. <code>docker run -d &lt;image&gt;</code> (crée et démarre un conteneur en arrière-plan). ·
+            2. <code>docker ps -a</code> (<code>-a</code> = all, inclus arrêtés). ·
+            3. <strong>Dockerfile</strong> → (<code>docker build</code>) → <strong>Image</strong> (modèle immuable) → (<code>docker run</code>) → <strong>Conteneur</strong> (instance exécutable de l'image). ·
+            4. <code>docker pull</code> (registre), <code>docker build</code> (Dockerfile), <code>docker commit</code> (depuis un conteneur modifié) / <code>docker load</code>.
+          </div>
+          <div class="source-line">📚 Source : <code>Cloud 03</code>, p. 16–27.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2021-ex3" data-year="2021" data-theme="saas">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-amber">2021</span><span class="badge badge-gray">Ex 3 · 4 pts</span><span class="badge badge-teal">SaaS / Maturité</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Les différents niveaux de maturité d'une application SaaS et leur différence (3 pts).<br>2. Intérêt de la notion de maturité des applications SaaS (1 pt).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            1. Les 4 niveaux (Ad Hoc, Configurable, Multi-Tenant-Efficient, Scalable Multi-Tenant) — voir schéma en haut de page.<br>
+            2. Permet d'<strong>évaluer et positionner une architecture SaaS</strong>, de mesurer son efficacité d'exploitation (coût, mutualisation, scalabilité) et de <strong>planifier sa feuille de route d'évolution</strong> (du single-tenant au multi-tenant scalable).
+          </div>
+          <div class="source-line">📚 Source : <code>Cloud 05</code>, p. 6–8.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2021-ex4-a" data-year="2021" data-theme="k8s">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-amber">2021</span><span class="badge badge-gray">Ex 4 · Q1–Q4 (4 pts)</span><span class="badge badge-teal">Kubernetes</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Qu'est-ce que Kubernetes ?<br>2. Quatre fonctions offertes par Kubernetes.<br>3. Kubernetes peut-il fonctionner sans Docker ? Expliquer la relation.<br>4. Qu'est-ce que Minikube ?</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li>Plateforme open source d'<strong>orchestration de conteneurs</strong> (créée par Google, maintenue par la CNCF).</li>
+              <li>① Ordonnancement (scheduling) ; ② Auto-guérison (<em>self-healing</em>) ; ③ Scalabilité automatique ; ④ Load balancing &amp; service discovery (ou rolling updates / rollbacks / gestion des secrets).</li>
+              <li><strong>Oui.</strong> Kubernetes est un <em>orchestrateur</em> qui s'appuie sur n'importe quel moteur de conteneurs conforme à l'interface <strong>CRI</strong> (ex. <code>containerd</code>, <code>CRI-O</code>). Docker n'est qu'un runtime parmi d'autres.</li>
+              <li><strong>Minikube</strong> : outil permettant d'exécuter localement un <strong>cluster Kubernetes mono-nœud</strong> (dans une VM ou un conteneur) à des fins d'apprentissage, développement et test.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Cloud 06 - Kubernetes</code>, p. 2–5, 13–14.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2021-ex4-b" data-year="2021" data-theme="k8s">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-amber">2021</span><span class="badge badge-gray">Ex 4 · Q5–Q7 (2,5 pts)</span><span class="badge badge-teal">Kubernetes</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">5. Différence entre Pod et Node dans Kubernetes.<br>6. Approche déclarative ou impérative ? Justifier.<br>7. Qu'est-ce qu'un Deployment ? Commande pour lister les déploiements.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            5. Un <strong>Node</strong> est une machine (physique ou VM) du cluster ; un <strong>Pod</strong> est l'unité logique contenant un ou plusieurs conteneurs et s'exécutant <em>sur</em> un Node.<br>
+            6. <strong>Déclarative</strong> (état cible en YAML, convergence automatique par les contrôleurs).<br>
+            7. Un <strong>Deployment</strong> est un contrôleur gérant un ensemble de Pods identiques (via ReplicaSet), leur mise à jour progressive (rolling update), rollback et scaling. Commande : <strong><code>kubectl get deployments</code></strong> (ou <code>kubectl get deploy</code>).
+          </div>
+          <div class="source-line">📚 Source : <code>Cloud 06 - Kubernetes</code>, p. 19–20, 22, 25.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2021-ex5" data-year="2021" data-theme="docker,k8s">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-amber">2021</span><span class="badge badge-gray">Ex 5 · 3,5 pts</span><span class="badge badge-teal">CLI Docker &amp; K8s</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          Que permet de faire chacune des commandes suivantes :
+          <ol class="sub-list">
+            <li><code>docker rmi alpine:3.4</code></li>
+            <li><code>docker rmi alpha/alpine:3.4</code></li>
+            <li><code>docker exec -it web bash</code></li>
+            <li><code>docker rm -f (docker ps -aq)</code></li>
+            <li><code>kubectl get node</code></li>
+            <li><code>kubectl get ns</code></li>
+            <li><code>kubectl -n kube-system get pods</code></li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li>Supprime localement l'image <code>alpine:3.4</code>.</li>
+              <li>Supprime localement l'image/tag <code>alpha/alpine:3.4</code>.</li>
+              <li>Ouvre un terminal interactif (<code>-it</code>) exécutant <code>bash</code> dans le conteneur en cours <code>web</code>.</li>
+              <li>Force la suppression (<code>-f</code>) de <strong>tous</strong> les conteneurs (actifs et arrêtés, IDs retournés par <code>docker ps -aq</code>). <em>(Coquille d'énoncé : il manque le <code>$</code> dans <code>$(docker ps -aq)</code> sous Bash.)</em></li>
+              <li>Liste tous les nœuds (Nodes) du cluster Kubernetes.</li>
+              <li>Liste tous les espaces de noms (Namespaces) du cluster.</li>
+              <li>Liste tous les Pods situés dans le namespace système <code>kube-system</code>.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Sources : <code>Cloud 03</code> (p. 16–22), <code>Cloud 06</code> (p. 20).</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Révision Master MP2L · Matière 2/8 : <strong>Cloud Computing et virtualisation</strong> · <a href="qa.html">← 1. QA</a> · <a href="index.html">Accueil</a>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

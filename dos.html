@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. Développement Orienté Services (DOS) — Examens corrigés MP2L</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-subject="dos">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">MP2L · M2</span>
+        <span>Dév. Orienté Services (DOS)</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a class="nav-link" href="index.html">← Accueil</a>
+        <a class="nav-link" href="qa.html">1. QA</a>
+        <a class="nav-link" href="cloud.html">2. Cloud</a>
+        <a class="nav-link active" href="dos.html">3. DOS</a>
+        <a class="nav-link" href="modelisation.html">4. Modélisation</a>
+        <a class="nav-link" href="android.html">5. Android</a>
+        <a class="nav-link" href="mldl.html">6. ML/DL</a>
+        <a class="nav-link" href="secu-app.html">7. Sécu App</a>
+        <a class="nav-link" href="secu-bd.html">8. Sécu BD</a>
+      </nav>
+      <button class="btn btn-sm" id="themeToggle" type="button">🌙 Sombre</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Priorité #3 · Jour 4 (Janvier 2027) · UE 11 · Coeff 2 · Mme Rim Kaabi</span>
+      <h1>Développement Orienté Services (DOS)</h1>
+      <p>Correction intégrale des <strong>6 anciens examens (2021 Rattrapage → 2026 Principale)</strong> : REST, JAX-RS, SOAP/WSDL, JAX-WS, BPEL, Microservices &amp; DDD, appuyée sur vos 9 supports officiels de <code>COURS M2</code>.</p>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>6 examens</strong><span>2021 (R), 2022–2026</span></div>
+        <div class="stat-box"><strong>24 fiches</strong><span>100 % des exercices corrigés</span></div>
+        <div class="stat-box"><strong>REST + SOAP</strong><span>Cœur des sujets (5/6 &amp; 4/6)</span></div>
+        <div class="stat-box"><strong>Code vérifié</strong><span>JAX-RS, JAXB, WSDL, XML</span></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title">
+        <span>🎯 Votre progression sur cette matière</span>
+        <span class="badge badge-blue" id="subjectProgressText">0 / 24 maîtrisées (0 %)</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="subjectProgressBar"></div></div>
+      <div class="warn-box" style="margin:0.75rem 0 0;">
+        <strong class="lbl">🔎 Anomalie d'annale repérée (2023)</strong>
+        <code>DOS-Principale-2023.pdf</code> annonce <code>Nbre pages : 5</code> mais n'en contient que 4 (la page 5 contenant le WSDL <code>StatistiquesService</code> est manquante). Ce même WSDL est présent en <strong>page 4 de <code>DOS-Principale-2022.pdf</code></strong> et est inclus dans notre correction 2023 !
+      </div>
+    </section>
+
+    <!-- Synthèse des notions clés + Schémas 2D -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>🧠 Synthèse des notions clés &amp; architectures 2D</span>
+        <span class="badge badge-teal">Indispensables à l'examen</span>
+      </div>
+
+      <details class="summary-block" open>
+        <summary>1. REST vs SOAP (WS étendu) &amp; Architecture SOA (triangle publier / découvrir / invoquer)</summary>
+        <div class="grid-2" style="align-items:start;">
+          <div class="inline-figure" style="margin:0;">
+            <svg viewBox="0 0 500 240" width="500" role="img" aria-label="Architecture SOA triangle UDDI WSDL SOAP">
+              <!-- Nodes -->
+              <g font-size="11.5" font-weight="700" text-anchor="middle">
+                <rect x="175" y="18" width="150" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="250" y="38" fill="#92400e">Annuaire UDDI</text>
+                <text x="250" y="53" font-size="9.5" fill="#78350f">Service Registry</text>
+
+                <rect x="20" y="160" width="155" height="50" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                <text x="97" y="182" fill="#1e3a8a">Consommateur</text>
+                <text x="97" y="198" font-size="9.5" fill="#1e40af">Client Web / Mobile</text>
+
+                <rect x="325" y="160" width="155" height="50" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                <text x="402" y="182" fill="#14532d">Fournisseur</text>
+                <text x="402" y="198" font-size="9.5" fill="#166534">Service Web (WSDL)</text>
+              </g>
+              <!-- Edges -->
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker>
+              </defs>
+              <line x1="175" y1="50" x2="105" y2="156" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+              <line x1="395" y1="156" x2="325" y2="50" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+              <line x1="178" y1="185" x2="320" y2="185" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+              <g font-size="10.5" font-weight="700" fill="var(--text)">
+                <text x="95" y="102" text-anchor="middle">2. Découvrir</text>
+                <text x="95" y="116" text-anchor="middle" font-size="9" fill="var(--muted)">(Find / UDDI)</text>
+                <text x="408" y="102" text-anchor="middle">1. Publier</text>
+                <text x="408" y="116" text-anchor="middle" font-size="9" fill="var(--muted)">(Publish / WSDL)</text>
+                <text x="250" y="177" text-anchor="middle" fill="#b91c1c">3. Lier &amp; Invoquer (Bind)</text>
+                <text x="250" y="203" text-anchor="middle" font-size="9" fill="var(--muted)">SOAP / XML sur HTTP (ou REST / JSON)</text>
+              </g>
+            </svg>
+            <figcaption>Triangle SOA classique : <code>SOA - CH 1</code> (p. 5–7) &amp; <code>Chap 2 WSDL</code> (p. 2–3).</figcaption>
+          </div>
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead><tr><th>Critère</th><th>WS étendu (SOAP)</th><th>WS RESTful (REST)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Protocole de communication</strong></td><td><strong>SOAP</strong> (XML strict : Envelope, Header, Body)</td><td><strong>HTTP</strong> (verbes GET, POST, PUT, DELETE)</td></tr>
+                <tr><td><strong>Protocole de transport</strong></td><td>HTTP, SMTP, FTP, JMS</td><td><strong>HTTP / HTTPS</strong> uniquement</td></tr>
+                <tr><td><strong>Contrat / Description</strong></td><td><strong>WSDL</strong> (XML) + XSD</td><td>OpenAPI/Swagger (optionnel), pas imposé</td></tr>
+                <tr><td><strong>Formats de données</strong></td><td>XML uniquement</td><td>JSON, XML, HTML, texte brut…</td></tr>
+                <tr><td><strong>Cas d'usage typique</strong></td><td>eGov, banques, transactions WS-Security/RM</td><td>Web, mobile, API publiques scalables</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="summary-block">
+        <summary>2. Anatomie d'un document WSDL &amp; les 4 types d'opérations + Codes HTTP REST</summary>
+        <div class="grid-2">
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead><tr><th>Balise WSDL</th><th>Rôle (<code>Chap 2 WSDL.pdf</code>)</th></tr></thead>
+              <tbody>
+                <tr><td><code>&lt;types&gt;</code></td><td>Schémas XML (XSD) des structures de données complexes</td></tr>
+                <tr><td><code>&lt;message&gt;</code></td><td>Données abstraites échangées (<code>&lt;part&gt;</code>)</td></tr>
+                <tr><td><code>&lt;portType&gt;</code></td><td>Interface abstraite : liste des <code>&lt;operation&gt;</code></td></tr>
+                <tr><td><code>&lt;binding&gt;</code></td><td>Protocole concret (SOAP, style <code>document</code>/<code>rpc</code>, <code>literal</code>)</td></tr>
+                <tr><td><code>&lt;service&gt;</code></td><td>Point d'accès concret (<code>&lt;port&gt;</code> + URL <code>soap:address</code>)</td></tr>
+              </tbody>
+            </table>
+            <p style="font-size:0.8rem; color:var(--muted); margin:0.4rem 0 0;">4 modes d'opérations : <strong>One-way</strong> (<code>input</code> seul), <strong>Request-response</strong> (<code>input → output [+fault]</code>), <strong>Solicit-response</strong> (<code>output → input [+fault]</code>), <strong>Notification</strong> (<code>output</code> seul — serveur → client).</p>
+          </div>
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead><tr><th>Verbe HTTP</th><th>Action CRUD</th><th>Codes HTTP fréquents</th></tr></thead>
+              <tbody>
+                <tr><td><code>GET</code></td><td>Lire une ressource / collection</td><td><code>200 OK</code>, <code>404 Not Found</code></td></tr>
+                <tr><td><code>POST</code></td><td>Créer une nouvelle ressource</td><td><code>201 Created</code>, <code>400 Bad Request</code></td></tr>
+                <tr><td><code>PUT</code></td><td>Remplacer / modifier une ressource</td><td><code>200 OK</code>, <code>204 No Content</code></td></tr>
+                <tr><td><code>DELETE</code></td><td>Supprimer une ressource</td><td><code>200 OK</code> / <code>204</code>, <code>404 Not Found</code></td></tr>
+                <tr><td>Sécurité</td><td>Auth manquante / droits insuffisants</td><td><code>401 Unauthorized</code> / <code>403 Forbidden</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="summary-block">
+        <summary>3. Architecture Microservices (sans ESB) vs SOA &amp; DDD (diapositives originales)</summary>
+        <div class="grid-2">
+          <div class="inline-figure" style="margin:0;">
+            <svg viewBox="0 0 480 220" width="480" role="img" aria-label="Architecture Microservices Chat avec API Gateway, WebSocket et Bus d'événements">
+              <g font-size="10.5" font-weight="700" text-anchor="middle">
+                <rect x="14" y="88" width="76" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="52" y="108" fill="#1e3a8a">Client</text><text x="52" y="122" font-size="9" fill="#1e40af">Web/Mobile</text>
+                <rect x="112" y="78" width="84" height="64" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="154" y="106" fill="#92400e">API Gateway</text><text x="154" y="121" font-size="8.5" fill="#78350f">LB / Auth</text>
+
+                <rect x="224" y="16" width="112" height="36" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="280" y="38" fill="#14532d">Svc Messagerie</text>
+                <rect x="224" y="64" width="112" height="36" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="280" y="86" fill="#14532d">Svc Salons</text>
+                <rect x="224" y="112" width="112" height="36" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="280" y="134" fill="#14532d">Svc Historique</text>
+                <rect x="224" y="160" width="112" height="36" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="280" y="182" fill="#14532d">Svc Notifications</text>
+
+                <rect x="364" y="64" width="102" height="84" rx="8" fill="#ccfbf1" stroke="#0f766e"/><text x="415" y="102" fill="#134e4a">Bus / Broker</text><text x="415" y="117" font-size="9" fill="#115e59">Kafka / RabbitMQ</text><text x="415" y="131" font-size="8.5" fill="#115e59">(Asynchrone)</text>
+              </g>
+              <g stroke="#475569" stroke-width="1.8">
+                <line x1="90" y1="110" x2="112" y2="110"/>
+                <line x1="196" y1="95" x2="224" y2="34"/>
+                <line x1="196" y1="103" x2="224" y2="82"/>
+                <line x1="196" y1="115" x2="224" y2="130"/>
+                <line x1="196" y1="125" x2="224" y2="178"/>
+                <line x1="336" y1="34" x2="364" y2="84" stroke="#0f766e" stroke-dasharray="4 3"/>
+                <line x1="336" y1="82" x2="364" y2="98" stroke="#0f766e" stroke-dasharray="4 3"/>
+                <line x1="336" y1="130" x2="364" y2="116" stroke="#0f766e" stroke-dasharray="4 3"/>
+                <line x1="336" y1="178" x2="364" y2="134" stroke="#0f766e" stroke-dasharray="4 3"/>
+              </g>
+              <text x="240" y="212" text-anchor="middle" font-size="9.5" fill="var(--muted)">Traits pleins : synchrone (WebSocket / REST) · Pointillés : asynchrone événementiel</text>
+            </svg>
+            <figcaption>Architecture Microservices appliquée au Chat (<code>Examen 2025 Ex 1</code> &amp; <code>Micro services.pdf</code> p. 16).</figcaption>
+          </div>
+          <figure class="inline-figure" style="margin:0;" data-lightbox data-caption="Micro services.pdf — Aperçu du cours">
+            <img src="assets/img/dos/slide_microservices.png" alt="Slide Microservices">
+            <figcaption><code>Micro services.pdf</code>, p. 5 (cliquez pour zoomer).</figcaption>
+          </figure>
+        </div>
+      </details>
+    </section>
+
+    <!-- Galerie photos examens -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>📷 Photos des sujets d'examen originaux (cliquez pour zoomer)</span>
+        <span class="badge badge-gray">17 pages numérisées</span>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card" data-lightbox data-caption="DOS 2026 Principale — Page 1/3"><img src="assets/img/dos/exam_dos_2026_p1.jpg" alt="DOS 2026 p1"><figcaption>2026 · p. 1/3 (REST)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2026 Principale — Page 2/3"><img src="assets/img/dos/exam_dos_2026_p2.jpg" alt="DOS 2026 p2"><figcaption>2026 · p. 2/3 (REST/SOAP)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2026 Principale — Page 3/3"><img src="assets/img/dos/exam_dos_2026_p3.jpg" alt="DOS 2026 p3"><figcaption>2026 · p. 3/3 (WSDL/SOAP)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2025 Partiel — Page 1/3 (Microservices / DDD)"><img src="assets/img/dos/exam_dos_2025_p1.jpg" alt="DOS 2025 p1"><figcaption>2025 · p. 1/3 (Chat)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2025 Partiel — Page 2/3 (REST Article/Commande)"><img src="assets/img/dos/exam_dos_2025_p2.jpg" alt="DOS 2025 p2"><figcaption>2025 · p. 2/3 (Modèle)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2025 Partiel — Page 3/3 (GestionCommandeService)"><img src="assets/img/dos/exam_dos_2025_p3.jpg" alt="DOS 2025 p3"><figcaption>2025 · p. 3/3 (Java)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2024 Principale — Page 5/5 (Squelette Java Ex 2)"><img src="assets/img/dos/exam_dos_2024_p5.jpg" alt="DOS 2024 p5"><figcaption>2024 · p. 5/5 (Java)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2023 Principale — Page 1/5 (BPEL)"><img src="assets/img/dos/exam_dos_2023_p1.jpg" alt="DOS 2023 p1"><figcaption>2023 · p. 1/5 (BPEL)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2023 Principale — Page 2/5 (JAX-RS)"><img src="assets/img/dos/exam_dos_2023_p2.jpg" alt="DOS 2023 p2"><figcaption>2023 · p. 2/5 (Livre)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2023 Principale — Page 3/5"><img src="assets/img/dos/exam_dos_2023_p3.jpg" alt="DOS 2023 p3"><figcaption>2023 · p. 3/5 (CRUD)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2023 Principale — Page 4/5 (Annexe WSDL IP)"><img src="assets/img/dos/exam_dos_2023_p4.jpg" alt="DOS 2023 p4"><figcaption>2023 · p. 4/5 (WSDL IP)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2022 Principale — Page 1/4"><img src="assets/img/dos/exam_dos_2022_p1.jpg" alt="DOS 2022 p1"><figcaption>2022 · p. 1/4</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2022 Principale — Page 2/4"><img src="assets/img/dos/exam_dos_2022_p2.jpg" alt="DOS 2022 p2"><figcaption>2022 · p. 2/4 (Java)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2022 Principale — Page 3/4 (BPEL)"><img src="assets/img/dos/exam_dos_2022_p3.jpg" alt="DOS 2022 p3"><figcaption>2022 · p. 3/4 (BPEL)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2022 Principale — Page 4/4 (WSDL StatistiquesService)"><img src="assets/img/dos/exam_dos_2022_p4.jpg" alt="DOS 2022 p4"><figcaption>2022 · p. 4/4 (WSDL Stats)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2021 Rattrapage — Page 1/2 (VolResa WSDL)"><img src="assets/img/dos/exam_dos_2021_p1.jpg" alt="DOS 2021 p1"><figcaption>2021 · p. 1/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="DOS 2021 Rattrapage — Page 2/2 (VolResa Schéma)"><img src="assets/img/dos/exam_dos_2021_p2.jpg" alt="DOS 2021 p2"><figcaption>2021 · p. 2/2</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Barre de filtres -->
+    <div class="filter-bar" role="region" aria-label="Filtres DOS">
+      <div class="filter-row">
+        <input type="search" class="search-input" id="searchInput" placeholder="🔎 Rechercher (ex : WSDL, SOAP, Fault, REST, JAX-RS, BPEL, DDD, Microservices, HTTP, 404, VolResa...)">
+        <button class="btn btn-sm" id="hideAllBtn" type="button">🙈 Masquer réponses</button>
+        <button class="btn btn-sm btn-primary" id="showAllBtn" type="button">👁 Tout afficher</button>
+        <button class="btn btn-sm" id="resetFiltersBtn" type="button">↺ Réinitialiser</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Année :</strong>
+        <button class="chip active" data-filter-year="all" type="button">Toutes</button>
+        <button class="chip" data-filter-year="2026" type="button">2026</button>
+        <button class="chip" data-filter-year="2025" type="button">2025</button>
+        <button class="chip" data-filter-year="2024" type="button">2024</button>
+        <button class="chip" data-filter-year="2023" type="button">2023</button>
+        <button class="chip" data-filter-year="2022" type="button">2022</button>
+        <button class="chip" data-filter-year="2021" type="button">2021 (R)</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Thème :</strong>
+        <button class="chip active" data-filter-theme="all" type="button">Tous</button>
+        <button class="chip" data-filter-theme="rest" type="button">REST / HTTP</button>
+        <button class="chip" data-filter-theme="jaxrs" type="button">JAX-RS / Java</button>
+        <button class="chip" data-filter-theme="soap" type="button">SOAP / WSDL</button>
+        <button class="chip" data-filter-theme="micro" type="button">Microservices / DDD</button>
+        <button class="chip" data-filter-theme="bpel" type="button">BPEL</button>
+        <button class="chip" data-filter-theme="soa" type="button">SOA / Général</button>
+      </div>
+      <div class="filter-row" style="justify-content:space-between;">
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+          <strong style="font-size:0.8rem; color:var(--muted);">Statut :</strong>
+          <button class="chip active" data-filter-status="all" type="button">Toutes</button>
+          <button class="chip" data-filter-status="todo" type="button">À faire</button>
+          <button class="chip" data-filter-status="review" type="button">À revoir</button>
+          <button class="chip" data-filter-status="ok" type="button">Maîtrisées</button>
+        </div>
+        <span style="font-size:0.8rem; font-weight:700; color:var(--primary);" id="filterCount">24 / 24 fiche(s) affichée(s)</span>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState">Aucune question ne correspond à vos filtres.</div>
+
+    <!-- ==================== EXAMEN 2026 ==================== -->
+    <section class="exam-group" id="exam-2026">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — Janvier 2026</h2>
+          <div class="sub">Source : <code>Exams M2/exams m2 25-26.pdf</code> (p. 13–15) · Durée 1h30 · Ex 1 (ISI_Santé REST) + Ex 2 (eGovServices SOAP)</div>
+        </div>
+        <span class="badge badge-blue">2026 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2026-ex1-q1" data-year="2026" data-theme="rest">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 1 · Q1</span><span class="badge badge-teal">REST / URI</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Modèle <code>ISI_Santé</code> : <code>Patient</code>, <code>DossierMedical</code>, <code>Consultation</code>, <code>Prescription</code>.<br>
+          <strong>1.1</strong> Identifier les ressources REST. <strong>1.2</strong> Proposer les URI RESTful (bonnes pratiques). <strong>1.3</strong> Associer les verbes HTTP pour : créer une consultation, récupérer le dossier médical d'un patient, ajouter une prescription à une consultation, supprimer une consultation.
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <p style="margin:0 0 0.35rem;"><strong>1.1 Ressources REST :</strong> noms au pluriel représentant les entités métier : <code>patients</code>, <code>dossiers-medicaux</code> (ou <code>dossier-medical</code> en sous-ressource 1-1), <code>consultations</code>, <code>prescriptions</code>.</p>
+            <p style="margin:0 0 0.25rem;"><strong>1.2 URI RESTful (noms pluriels, minuscules, tirets, pas de verbes dans l'URL) :</strong></p>
+            <pre><code>/patients
+/patients/{patientId}
+/patients/{patientId}/dossier-medical
+/dossiers-medicaux/{dossierId}/consultations
+/consultations/{consultationId}
+/consultations/{consultationId}/prescriptions
+/prescriptions/{prescriptionId}</code></pre>
+            <p style="margin:0.35rem 0 0.2rem;"><strong>1.3 Verbes HTTP associés :</strong></p>
+            <ul style="margin:0;">
+              <li>Créer une consultation : <strong><code>POST</code></strong> <code>/dossiers-medicaux/{dossierId}/consultations</code></li>
+              <li>Récupérer le dossier médical d'un patient : <strong><code>GET</code></strong> <code>/patients/{patientId}/dossier-medical</code></li>
+              <li>Ajouter une prescription à une consultation : <strong><code>POST</code></strong> <code>/consultations/{consultationId}/prescriptions</code></li>
+              <li>Supprimer une consultation : <strong><code>DELETE</code></strong> <code>/consultations/{consultationId}</code></li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Sources : <code>Services-REST-Cours.pdf</code> (p. 6–12) ; <code>SOA - CH 4 - Architecture REST.pdf</code> (p. 2–4).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex1-q2" data-year="2026" data-theme="rest">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 1 · Q2</span><span class="badge badge-teal">Contraintes REST</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Expliquez comment les <strong>5 contraintes REST</strong> sont (ou doivent être) respectées dans <code>ISI_Santé</code> : <em>Client-Serveur, Stateless, Cacheable, Uniform Interface, Layered System</em>.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Client-Serveur</strong> : séparation nette entre les interfaces (web, mobile, cliniques) qui gèrent l'affichage et l'API serveur qui gère la logique métier et les dossiers médicaux → évolutivité indépendante.</li>
+              <li><strong>Stateless (sans état)</strong> : le serveur ne stocke aucune session client. Chaque requête contient tout le nécessaire (ex. jeton JWT dans <code>Authorization: Bearer ...</code>) → facilite la scalabilité horizontale.</li>
+              <li><strong>Cacheable</strong> : les réponses indiquent si elles sont cachables (en-têtes <code>Cache-Control</code>, <code>ETag</code>) — ex. listes de médicaments ou référentiels cachables, alors que les données médicales sensibles doivent être marquées <code>no-store</code> / <code>private</code>.</li>
+              <li><strong>Uniform Interface</strong> : identification uniforme via URI, manipulation via représentations standard (JSON), verbes HTTP standards, messages auto-descriptifs (<code>Content-Type</code>, codes HTTP) et éventuellement HATEOAS.</li>
+              <li><strong>Layered System (en couches)</strong> : présence transparente d'intermédiaires (API Gateway, load balancer, pare-feu, reverse proxy, serveur d'authentification) entre les clients et les microservices santé pour sécurité et scalabilité.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Services-REST-Cours.pdf</code>, p. 4–5 &amp; p. 22 ; <code>SOA - CH 4</code>, p. 2–3.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex1-q3" data-year="2026" data-theme="rest">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 1 · Q3</span><span class="badge badge-teal">Codes HTTP &amp; JSON</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Indiquer le <strong>code HTTP</strong> approprié et un exemple de <strong>message JSON</strong> pour : (1) Patient inexistant ; (2) Tentative de suppression d'une consultation inexistante ; (3) Données invalides lors de la création d'une consultation ; (4) Accès non autorisé à un dossier médical.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;"><table><thead><tr><th>#</th><th>Situation</th><th>Code HTTP</th><th>Exemple de réponse JSON</th></tr></thead><tbody>
+              <tr><td>1</td><td>Patient inexistant</td><td><strong><code>404 Not Found</code></strong></td><td><code>{"error": "NOT_FOUND", "message": "Aucun patient trouvé avec l'identifiant demandé."}</code></td></tr>
+              <tr><td>2</td><td>Suppression consultation inexistante</td><td><strong><code>404 Not Found</code></strong></td><td><code>{"error": "CONSULTATION_NOT_FOUND", "message": "Impossible de supprimer : consultation introuvable."}</code></td></tr>
+              <tr><td>3</td><td>Données invalides à la création</td><td><strong><code>400 Bad Request</code></strong> <em>(ou <code>422</code>)</em></td><td><code>{"error": "VALIDATION_ERROR", "message": "Le champ 'date' est obligatoire et invalide."}</code></td></tr>
+              <tr><td>4</td><td>Accès non autorisé</td><td><strong><code>401 Unauthorized</code></strong> (non authentifié) <strong>ou <code>403 Forbidden</code></strong> (droits insuffisants)</td><td><code>{"error": "UNAUTHORIZED", "message": "Authentification requise pour accéder à ce dossier."}</code></td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="source-line">📚 Source : <code>Services-REST-Cours.pdf</code>, p. 11–14.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex1-q4" data-year="2026" data-theme="rest,micro">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 1 · Q4</span><span class="badge badge-teal">REST · Microservices · SOLID</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Expliquez la relation entre : <strong>services REST</strong>, <strong>architecture microservices</strong> et <strong>principes SOLID</strong>.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ul>
+              <li><strong>Principes SOLID → Microservices :</strong> SOLID guide la conception propre à l'intérieur des services et aussi leur découpage (ex. <strong>SRP</strong> : un microservice = une responsabilité métier unique ; <strong>DIP / ISP</strong> : dépendre d'interfaces/contrats légers plutôt que d'implémentations).</li>
+              <li><strong>Microservices → Services REST :</strong> les microservices sont des unités autonomes qui doivent communiquer entre elles et avec les clients avec un <strong>couplage faible</strong>. Les <strong>API REST (HTTP/JSON)</strong> sont le mécanisme léger le plus courant pour exposer et interconnecter ces microservices.</li>
+              <li><strong>Synergie globale :</strong> SOLID garantit la qualité interne (maintenabilité), les microservices garantissent l'évolutivité/déployabilité à l'échelle architecturale, et REST assure l'interopérabilité et la communication standardisée entre eux.</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Sources : <code>Micro services.pdf</code> (p. 11, 15–16) &amp; <code>Services-REST-Cours.pdf</code> (p. 16, 20) · Lien explicite SOLID : transversal / <em>Hors cours DOS</em>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex2-q1" data-year="2026" data-theme="soap">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 2 · Q1</span><span class="badge badge-teal">SOAP / WSDL</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Service <code>CitizenRegistryService</code> (entités <code>Citizen</code> et <code>RequestStatus</code>).<br>
+          <strong>1.1</strong> Identifier les opérations SOAP (enregistrer, consulter par ID, maj adresse, supprimer).<br>
+          <strong>1.2</strong> Proposer un contrat WSDL simplifié précisant <code>portType</code>, <code>operations</code> et <code>messages</code>.
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <p style="margin:0 0 0.3rem;"><strong>1.1 Opérations SOAP :</strong> <code>registerCitizen(citizen)</code>, <code>getCitizenById(nationalId)</code>, <code>updateCitizenAddress(nationalId, address)</code>, <code>deleteCitizen(nationalId)</code>.</p>
+            <p style="margin:0 0 0.25rem;"><strong>1.2 Extrait WSDL simplifié :</strong></p>
+            <pre><code>&lt;!-- Messages --&gt;
+message RegisterCitizenRequest   { part citizen : tns:Citizen }
+message RegisterCitizenResponse  { part status  : tns:RequestStatus }
+message GetCitizenByIdRequest    { part nationalId : xsd:string }
+message GetCitizenByIdResponse   { part citizen : tns:Citizen }
+message UpdateAddressRequest     { part nationalId : xsd:string; part address : xsd:string }
+message UpdateAddressResponse    { part status  : tns:RequestStatus }
+message DeleteCitizenRequest     { part nationalId : xsd:string }
+message DeleteCitizenResponse    { part status  : tns:RequestStatus }
+message CitizenFault             { part fault   : tns:RequestStatus }
+
+&lt;!-- PortType &amp; Operations --&gt;
+portType CitizenRegistryPortType {
+  operation registerCitizen(in: RegisterCitizenRequest, out: RegisterCitizenResponse, fault: CitizenFault)
+  operation getCitizenById(in: GetCitizenByIdRequest, out: GetCitizenByIdResponse, fault: CitizenFault)
+  operation updateCitizenAddress(in: UpdateAddressRequest, out: UpdateAddressResponse, fault: CitizenFault)
+  operation deleteCitizen(in: DeleteCitizenRequest, out: DeleteCitizenResponse, fault: CitizenFault)
+}</code></pre>
+          </div>
+          <div class="source-line">📚 Source : <code>Chap 2 WSDL.pdf</code>, p. 5–9.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex2-q2" data-year="2026" data-theme="soap">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 2 · Q2</span><span class="badge badge-teal">Message SOAP</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>2.1</strong> Décrivez la structure complète d'un message SOAP.<br><strong>2.2</strong> Donnez un exemple de requête SOAP pour <code>getCitizenById</code>.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <p style="margin:0 0 0.3rem;"><strong>2.1 Structure :</strong> ① <code>soap:Envelope</code> (racine obligatoire, namespaces) ; ② <code>soap:Header</code> (optionnel : sécurité WS-Security, auth, traçabilité) ; ③ <code>soap:Body</code> (obligatoire : données de la requête ou réponse) ; ④ <code>soap:Fault</code> (optionnel, à l'intérieur du <code>Body</code> en cas d'erreur).</p>
+            <p style="margin:0 0 0.2rem;"><strong>2.2 Requête SOAP <code>getCitizenById</code> :</strong></p>
+            <pre><code>&lt;soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:tns="http://egov.tn/CitizenRegistryService/"&gt;
+  &lt;soapenv:Header/&gt;
+  &lt;soapenv:Body&gt;
+    &lt;tns:getCitizenById&gt;
+      &lt;nationalId&gt;12345678&lt;/nationalId&gt;
+    &lt;/tns:getCitizenById&gt;
+  &lt;/soapenv:Body&gt;
+&lt;/soapenv:Envelope&gt;</code></pre>
+          </div>
+          <div class="source-line">📚 Sources : <code>SOA - CH 1</code> (p. 6–8) ; <code>Chap 2 WSDL.pdf</code> (p. 2–3).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex2-q3" data-year="2026" data-theme="soap">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 2 · Q3</span><span class="badge badge-teal">SOAP Faults</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>3.1</strong> Expliquez le rôle des <code>SOAP Faults</code>.<br><strong>3.2</strong> Proposez des SOAP Faults adaptées à : (a) citoyen inexistant ; (b) données invalides.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <p style="margin:0 0 0.3rem;"><strong>3.1 Rôle :</strong> mécanisme standardisé de signalement et de transmission d'erreurs (techniques ou métier) dans le <code>soap:Body</code> d'une réponse SOAP. Il contient <code>faultcode</code> (<code>Client</code> / <code>Server</code>), <code>faultstring</code> (description lisible), <code>faultactor</code> (optionnel) et <code>detail</code> (détails applicatifs).</p>
+            <p style="margin:0 0 0.2rem;"><strong>3.2 Exemples (citoyen inexistant &amp; données invalides) :</strong></p>
+            <pre><code>&lt;!-- (a) Citoyen inexistant --&gt;
+&lt;soapenv:Fault&gt;
+  &lt;faultcode&gt;soapenv:Client&lt;/faultcode&gt;
+  &lt;faultstring&gt;Citoyen introuvable&lt;/faultstring&gt;
+  &lt;detail&gt;&lt;tns:code&gt;CITIZEN_NOT_FOUND&lt;/tns:code&gt;
+    &lt;tns:message&gt;Aucun citoyen avec nationalId=12345678&lt;/tns:message&gt;&lt;/detail&gt;
+&lt;/soapenv:Fault&gt;
+
+&lt;!-- (b) Données invalides --&gt;
+&lt;soapenv:Fault&gt;
+  &lt;faultcode&gt;soapenv:Client&lt;/faultcode&gt;
+  &lt;faultstring&gt;Données d'entrée invalides&lt;/faultstring&gt;
+  &lt;detail&gt;&lt;tns:code&gt;INVALID_DATA&lt;/tns:code&gt;
+    &lt;tns:message&gt;Format nationalId ou birthDate incorrect&lt;/tns:message&gt;&lt;/detail&gt;
+&lt;/soapenv:Fault&gt;</code></pre>
+          </div>
+          <div class="source-line">📚 Sources : <code>Chap 2 WSDL.pdf</code> (p. 7–9) ; <code>SOA - CH 6 JAXWS.pdf</code> (p. 10).</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2025 ==================== -->
+    <section class="exam-group" id="exam-2025">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Partiel — Janvier 2025</h2>
+          <div class="sub">Source : <code>Exams M2/DOS ✅/2025*.jpeg</code> (3 photos) · Durée 1h30 · Ex 1 (Microservices/DDD Chat) + Ex 2 (Code JAX-RS)</div>
+        </div>
+        <span class="badge badge-blue">2025 · Partiel</span>
+      </div>
+
+      <article class="q-card" data-qid="2025-ex1-q1" data-year="2025" data-theme="micro">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 1 · Q1</span><span class="badge badge-teal">Microservices</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Application de chat temps réel (messages, salons 1-to-1 / groupe, historique, notifications hors ligne).<br>Identifiez les microservices, leurs rôles, et le type de communication entre eux (justifié).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;"><table><thead><tr><th>Microservice</th><th>Responsabilité</th><th>Communication recommandée</th></tr></thead><tbody>
+              <tr><td><strong>Service Messagerie</strong></td><td>Envoi / réception en temps réel entre clients connectés</td><td><strong>WebSocket</strong> (temps réel bidirectionnel) côté client ; publication d'événements asynchrone vers Historique &amp; Notifs</td></tr>
+              <tr><td><strong>Service Salons (Rooms)</strong></td><td>Gestion des salons 1-to-1 et groupes, membres et droits</td><td><strong>Synchrone (REST/gRPC)</strong> pour création/consultation et vérification d'appartenance</td></tr>
+              <tr><td><strong>Service Historique</strong></td><td>Stockage persistant (NoSQL ex. MongoDB/Cassandra) et recherche paginée</td><td><strong>Asynchrone (Kafka/RabbitMQ)</strong> pour ingestion sans bloquer le chat + <strong>REST</strong> pour lire l'historique</td></tr>
+              <tr><td><strong>Service Notifications</strong></td><td>Push/email/SMS pour alerter les utilisateurs hors ligne</td><td><strong>Asynchrone (bus d'événements)</strong> afin de découpler l'envoi des notifications du flux temps réel</td></tr>
+              <tr><td><em>(Transverse)</em> <strong>Présence / Auth</strong></td><td>Statut en ligne/hors ligne &amp; authentification JWT</td><td>Synchrone (REST/JWT via API Gateway) + cache rapide (Redis)</td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="source-line">📚 Source : <code>Micro services.pdf</code>, p. 11–16 (voir schéma SVG en haut de page).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex1-q2" data-year="2025" data-theme="micro">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 1 · Q2</span><span class="badge badge-teal">DDD</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">On veut utiliser une approche de conception logicielle où l'accent est mis sur le domaine et la logique associée. Quelle est cette approche ? Expliquez les fondements.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            Il s'agit du <strong>Domain-Driven Design (DDD)</strong>.<br>
+            <strong>Fondements (<code>DDD.pdf</code>, p. 29) :</strong>
+            <ul>
+              <li><strong>Domain &amp; Model</strong> : comprendre en profondeur le domaine métier et le traduire en modèle logiciel fidèle.</li>
+              <li><strong>Ubiquitous Language (langage omniprésent)</strong> : vocabulaire commun partagé par les experts métier et les développeurs (ex. <em>Salon</em>, <em>Message</em>, <em>Notification</em>).</li>
+              <li><strong>Bounded Context (contexte borné)</strong> : délimite le périmètre précis d'un modèle (chaque contexte devient naturellement un microservice autonome).</li>
+              <li><strong>3 piliers</strong> : <em>Collaborative modeling</em> (co-conception avec le métier), <em>Strategic design</em> (découper en sous-domaines/bounded contexts) et <em>Tactical design</em> (Entities, Value Objects, Aggregates, Repositories, Domain Events).</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>DDD.pdf</code>, p. 20–31 (surtout p. 29).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex1-q3" data-year="2025" data-theme="micro">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 1 · Q3</span><span class="badge badge-teal">Isolation Microservices</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Proposez <strong>3 solutions possibles</strong> pour isoler les microservices.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue (les 3 exactes du cours)</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Serveurs physiques</strong> : 1 microservice par machine physique (très isolé mais beaucoup trop coûteux).</li>
+              <li><strong>Machines virtuelles (VM)</strong> : via un hyperviseur, chaque microservice dispose de son OS virtualisé (bonne isolation mais plus lourd).</li>
+              <li><strong>Conteneurs (ex. Docker)</strong> : partagent le noyau de l'OS hôte avec isolation des processus/ressources (légers, rapides à démarrer — solution recommandée).</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Micro services.pdf</code>, p. 18 (mot pour mot : <em>« Trois grandes techniques s'affrontent : Serveurs physiques, Machines Virtuelles, Conteneurs »</em>).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex1-q4" data-year="2025" data-theme="micro,soa">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 1 · Q4</span><span class="badge badge-teal">SOA vs Microservices</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Pour notre application de chat, critiquez le choix d'utiliser une architecture orientée services (SOA).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue (limites de SOA pour un chat temps réel)</strong>
+            <ul>
+              <li><strong>Couplage &amp; goulot d'étranglement via l'ESB</strong> : SOA repose souvent sur un bus d'intégration centralisé (ESB) embarquant de la logique → point unique de défaillance (SPoF) et latence incompatible avec la messagerie temps réel.</li>
+              <li><strong>Lourdeur des protocoles (SOAP/XML/WS-*)</strong> : surcoût réseau et sérialisation XML plus lents que JSON/WebSocket.</li>
+              <li><strong>Scalabilité &amp; déploiement moins agiles</strong> : plus difficile de faire évoluer ou monter en charge indépendamment uniquement le service Messagerie ou Notifications lors d'un pic.</li>
+              <li><strong>Base de données souvent partagée</strong> en SOA classique, réduisant l'autonomie des services.</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>Micro services.pdf</code>, p. 11 &amp; p. 16.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex2" data-year="2025" data-theme="jaxrs,rest">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 2 · Code Java</span><span class="badge badge-teal">JAX-RS / JAXB</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Vente d'articles de beauté REST : chemins <code>/commandes</code> (ajouter, lister) et <code>/commandes/{id}</code> (détails, modifier, ajouter article, supprimer article).<br>
+          Contrainte : toute <strong>commande</strong> en <strong>JSON</strong> et tout <strong>article</strong> en <strong>XML</strong> sous la forme <code>&lt;article code="S123B" libelle="Parfum femme"/&gt;</code>. Modifier les classes Java <code>Article</code>, <code>Commande</code> et <code>GestionCommandeService</code>.
+        </div>
+        <div class="q-answer-wrap">
+          <div class="warn-box"><strong class="lbl">🐛 Bug repéré dans l'énoncé (2022 / 2024 / 2025)</strong>
+            Le squelette Java déclare <code>private int code;</code> dans <code>Article</code> alors que le XML demandé contient <code>code="S123B"</code> (alphanumérique !). Il faut donc changer <strong><code>int code</code> → <code>String code</code></strong> (y compris dans le paramètre <code>codeArticle</code> de <code>supprimerArticleFromCommande</code>).
+          </div>
+          <div class="answer-box"><strong class="lbl">Réponse attendue — Code JAX-RS + JAXB complet</strong>
+            <pre><code>import javax.xml.bind.annotation.*;
+import javax.ws.rs.*;
+import javax.ws.rs.core.MediaType;
+import java.util.*;
+
+@XmlRootElement(name = "article")
+@XmlAccessorType(XmlAccessType.FIELD)
+public class Article {
+    @XmlAttribute
+    private String code;       // String car exemple "S123B" (au lieu de int)
+    @XmlAttribute
+    private String libelle;
+    public Article() {}
+    // + getters &amp; setters
+}
+
+@XmlRootElement(name = "commande")
+public class Commande {
+    private int id;
+    private String date;
+    private List&lt;Article&gt; articles = new ArrayList&lt;&gt;();
+    public Commande() {}
+    // + getters &amp; setters
+}
+
+@Path("/commandes")
+public class GestionCommandeService {
+    public static List&lt;Commande&gt; commandes = new ArrayList&lt;&gt;();
+
+    @POST
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.TEXT_PLAIN)
+    public String ajouterCommande(Commande c) {
+        commandes.add(c);
+        return "Commande ajoutée : " + c.getId();
+    }
+
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public List&lt;Commande&gt; listerCommandes() {
+        return commandes;
+    }
+
+    @GET
+    @Path("/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Commande afficherDetailsCommandes(@PathParam("id") int idCommande) {
+        return commandes.stream().filter(c -&gt; c.getId() == idCommande).findFirst().orElse(null);
+    }
+
+    @PUT
+    @Path("/{id}")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.TEXT_PLAIN)
+    public String modifierCommande(@PathParam("id") int idCommande, Commande mod) {
+        Commande c = afficherDetailsCommandes(idCommande);
+        if (c == null) return "Commande introuvable";
+        c.setDate(mod.getDate());
+        c.setArticles(mod.getArticles());
+        return "Commande modifiée";
+    }
+
+    @POST
+    @Path("/{id}")
+    @Consumes(MediaType.APPLICATION_XML)
+    @Produces(MediaType.TEXT_PLAIN)
+    public String ajouterArticleToCommande(@PathParam("id") int idCommande, Article a) {
+        Commande c = afficherDetailsCommandes(idCommande);
+        if (c == null) return "Commande introuvable";
+        c.getArticles().add(a);
+        return "Article ajouté";
+    }
+
+    @DELETE
+    @Path("/{id}")
+    @Produces(MediaType.TEXT_PLAIN)
+    public boolean supprimerArticleFromCommande(
+            @PathParam("id") int idCommande,
+            @QueryParam("codeArticle") String codeArticle) {
+        Commande c = afficherDetailsCommandes(idCommande);
+        if (c == null) return false;
+        return c.getArticles().removeIf(a -&gt; a.getCode().equals(codeArticle));
+    }
+}</code></pre>
+            <p style="font-size:0.84rem; margin:0.35rem 0 0;"><em>Note :</em> Comme l'énoncé impose strictement les <strong>2 seuls paths</strong> <code>/commandes</code> et <code>/commandes/{id}</code>, <code>codeArticle</code> est passé en <code>@QueryParam("codeArticle")</code> sur <code>DELETE /commandes/{id}?codeArticle=S123B</code> (alternative plus RESTful hors contrainte : <code>DELETE /commandes/{id}/articles/{code}</code>).</p>
+          </div>
+          <div class="source-line">📚 Sources : <code>SOA - CH 5 - JAX-RS.pdf</code> (p. 3–18) &amp; <code>SOA - CH 6 JAXWS.pdf</code> (p. 7–8 pour <code>@XmlAttribute</code> / <code>@XmlRootElement</code>).</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2024 ==================== -->
+    <section class="exam-group" id="exam-2024">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — Janvier 2024</h2>
+          <div class="sub">Source : <code>Exams M2/DOS ✅/DOS-Principale-2024-prof.pdf</code> (5 p.) · Ex 1 (WSDL BookService) + Ex 2 (Requêtes HTTP REST)</div>
+        </div>
+        <span class="badge badge-blue">2024 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2024-ex1-q1-3" data-year="2024" data-theme="soap">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 1 · Q1–Q3</span><span class="badge badge-teal">WSDL BookService</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">WSDL <code>BookService</code> :
+          <ol class="sub-list">
+            <li>Citer les types définis et leurs composants.</li>
+            <li>Citer les messages échangés (sens + ordre de transmission + justification).</li>
+            <li>Pourquoi l'appel aux types est précédé par <code>tns:</code> ?</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <p style="margin:0 0 0.35rem;"><strong>1. Types XSD définis :</strong> <code>Book</code> (<code>ID</code> string optionnel <code>minOccurs="0"</code>, <code>Title</code> string, <code>Author</code> string), <code>GetBook</code> (<code>ID</code> string), <code>GetBookResponse</code> (ref <code>tns:Book</code>, 0..1), <code>AddBook</code> (ref <code>tns:Book</code>, 1..1), <code>AddBookResponse</code> (ref <code>tns:Book</code>, 0..1), <code>GetAllBooks</code> (complexe vide), <code>GetAllBooksResponse</code> (ref <code>tns:Book</code>, 0..unbounded).</p>
+            <p style="margin:0 0 0.35rem;"><strong>2. Messages échangés (ordre d'après <code>&lt;portType&gt;</code>) :</strong> les 3 opérations sont de type <em>request-response</em> (<code>&lt;input&gt;</code> puis <code>&lt;output&gt;</code>) :<br>
+            • <code>GetBook</code> : Client → Serveur (<code>GetBookRequest</code>), puis Serveur → Client (<code>GetBookResponse</code>).<br>
+            • <code>AddBook</code> : Client → Serveur (<code>AddBookRequest</code>), puis Serveur → Client (<code>AddBookResponse</code>).<br>
+            • <code>GetAllBooks</code> : Client → Serveur (<code>GetAllBooksRequest</code>), puis Serveur → Client (<code>GetAllBooksResponse</code>).</p>
+            <p style="margin:0;"><strong>3. Préfixe <code>tns:</code> (<em>Target Namespace</em>) :</strong> déclaré via <code>xmlns:tns="http://www.cleverbuilder.com/BookService/"</code>, il désigne l'espace de noms cible du document courant afin de référencer sans ambiguïté les types et messages définis dans ce même WSDL (et éviter les collisions avec d'autres schémas XML).</p>
+          </div>
+          <div class="source-line">📚 Source : <code>Chap 2 WSDL.pdf</code>, p. 5–9.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex1-q4" data-year="2024" data-theme="soap">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 1 · Q4</span><span class="badge badge-teal">WSDL</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">La description des messages manque deux messages. (a) Comment sont-ils appelés ? (b) Quels sont leurs types ? (c) Compléter la description.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <strong>a.</strong> <code>GetBookRequest</code> et <code>GetBookResponse</code> (car l'opération <code>GetBook</code> dans <code>portType</code> les référence mais ils ne sont pas déclarés !).<br>
+            <strong>b.</strong> Ils pointent respectivement vers les éléments XSD <code>tns:GetBook</code> et <code>tns:GetBookResponse</code>.<br>
+            <strong>c. Code à ajouter :</strong>
+            <pre><code>&lt;wsdl:message name="GetBookRequest"&gt;
+  &lt;wsdl:part name="parameters" element="tns:GetBook"/&gt;
+&lt;/wsdl:message&gt;
+&lt;wsdl:message name="GetBookResponse"&gt;
+  &lt;wsdl:part name="parameters" element="tns:GetBookResponse"/&gt;
+&lt;/wsdl:message&gt;</code></pre>
+            <p style="font-size:0.84rem; margin:0.25rem 0 0;"><em>Bonus :</em> l'opération <code>GetBook</code> manque aussi dans la section <code>&lt;wsdl:binding&gt;</code>.</p>
+          </div>
+          <div class="source-line">📚 Source : <code>Chap 2 WSDL.pdf</code>, p. 6–7.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex1-q5" data-year="2024" data-theme="soap">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 1 · Q5</span><span class="badge badge-teal">WSDL Notification</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Opération de type <strong>notification</strong> intitulée <code>AddedNewBook</code> contenant un nouveau livre : (a) intérêt ; (b) caractéristiques ; (c) code WSDL manquant.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <strong>a. Intérêt :</strong> permettre au service d'<strong>informer/alerter spontanément les clients abonnés</strong> d'un événement (ex. ajout d'un nouveau livre) sans qu'ils aient à interroger périodiquement le serveur (<em>push</em>).<br>
+            <strong>b. Caractéristiques :</strong> contient <strong>uniquement une balise <code>&lt;wsdl:output&gt;</code></strong> (message envoyé du service vers le client), pas de <code>&lt;input&gt;</code> ni de <code>&lt;fault&gt;</code>.<br>
+            <strong>c. Code à ajouter :</strong>
+            <pre><code>&lt;wsdl:message name="AddedNewBookNotification"&gt;
+  &lt;wsdl:part name="newBook" element="tns:Book"/&gt;
+&lt;/wsdl:message&gt;
+&lt;!-- dans &lt;wsdl:portType name="BookService"&gt; --&gt;
+&lt;wsdl:operation name="AddedNewBook"&gt;
+  &lt;wsdl:output message="tns:AddedNewBookNotification"/&gt;
+&lt;/wsdl:operation&gt;</code></pre>
+          </div>
+          <div class="source-line">📚 Source : <code>Chap 2 WSDL.pdf</code>, p. 8–9.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex1-q6-7" data-year="2024" data-theme="soap">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 1 · Q6–Q7</span><span class="badge badge-teal">Messages SOAP</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>6.</strong> Écrire un message SOAP permettant d'ajouter un livre de votre choix.<br><strong>7.</strong> Écrire un message SOAP de retour indiquant un <strong>problème serveur</strong> suite à la requête 6.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <pre><code>&lt;!-- Q6 : Requête AddBook --&gt;
+&lt;soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:tns="http://www.cleverbuilder.com/BookService/"&gt;
+  &lt;soapenv:Header/&gt;
+  &lt;soapenv:Body&gt;
+    &lt;tns:AddBook&gt;
+      &lt;tns:Book&gt;
+        &lt;ID&gt;B101&lt;/ID&gt;
+        &lt;Title&gt;SOA et Services Web&lt;/Title&gt;
+        &lt;Author&gt;Rim Kaabi&lt;/Author&gt;
+      &lt;/tns:Book&gt;
+    &lt;/tns:AddBook&gt;
+  &lt;/soapenv:Body&gt;
+&lt;/soapenv:Envelope&gt;
+
+&lt;!-- Q7 : Retour Fault serveur --&gt;
+&lt;soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"&gt;
+  &lt;soapenv:Body&gt;
+    &lt;soapenv:Fault&gt;
+      &lt;faultcode&gt;soapenv:Server&lt;/faultcode&gt;
+      &lt;faultstring&gt;Erreur interne du serveur lors de l'ajout du livre&lt;/faultstring&gt;
+      &lt;detail&gt;&lt;error&gt;Base de données indisponible&lt;/error&gt;&lt;/detail&gt;
+    &lt;/soapenv:Fault&gt;
+  &lt;/soapenv:Body&gt;
+&lt;/soapenv:Envelope&gt;</code></pre>
+          </div>
+          <div class="source-line">📚 Source : <code>Chap 2 WSDL.pdf</code>, p. 7–9.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex2" data-year="2024" data-theme="rest">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 2 · 6 requêtes</span><span class="badge badge-teal">Requêtes HTTP REST</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Donner les 6 requêtes HTTP (commande en JSON, article en XML <code>&lt;article code="S123B" libelle="Parfum femme"/&gt;</code>) pour : (1) ajouter une commande ; (2) lister ; (3) détails d'une commande ; (4) modifier une commande ; (5) ajouter un article ; (6) supprimer un article.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <pre><code># 1. Ajouter une commande (JSON)
+POST /nomProjet/commandes HTTP/1.1
+Host: server:port
+Content-Type: application/json
+{"id": 1, "date": "2024-01-15", "articles": []}
+
+# 2. Lister les commandes
+GET /nomProjet/commandes HTTP/1.1
+Host: server:port
+Accept: application/json
+
+# 3. Afficher les détails d'une commande
+GET /nomProjet/commandes/1 HTTP/1.1
+Host: server:port
+Accept: application/json
+
+# 4. Modifier une commande (JSON)
+PUT /nomProjet/commandes/1 HTTP/1.1
+Host: server:port
+Content-Type: application/json
+{"id": 1, "date": "2024-01-20", "articles": []}
+
+# 5. Ajouter un article à la commande (XML)
+POST /nomProjet/commandes/1 HTTP/1.1
+Host: server:port
+Content-Type: application/xml
+&lt;article code="S123B" libelle="Parfum femme"/&gt;
+
+# 6. Supprimer un article de la commande
+DELETE /nomProjet/commandes/1?codeArticle=S123B HTTP/1.1
+Host: server:port</code></pre>
+          </div>
+          <div class="source-line">📚 Sources : <code>Services-REST-Cours.pdf</code> (p. 6–12) &amp; <code>SOA - CH 5 - JAX-RS.pdf</code>.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2023 ==================== -->
+    <section class="exam-group" id="exam-2023">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 13 janvier 2023</h2>
+          <div class="sub">Source : <code>Exams M2/DOS ✅/DOS-Principale-2023.pdf</code> (4/5 p.) · Ex 1 (BPEL sondage anonyme) + Ex 2 (JAX-RS Bibliothèque)</div>
+        </div>
+        <span class="badge badge-blue">2023 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2023-ex1" data-year="2023" data-theme="bpel">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 1</span><span class="badge badge-teal">BPEL</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Processus BPEL de sondage anonyme : entrée (<code>ip</code>, <code>choix</code>) → invoque <code>IPwsService.verifierParticipation(ip)</code> → si <code>IsParticipated == false</code>, invoque <code>StatistiquesService.voter(choix)</code> et retourne « Le résultat du sondage est : [réponse] » ; sinon retourne « Vous avez déjà participé au sondage ».<br>
+          1. Spécifier le service composite (interface). 2. Variables, Partner Links et activités BPEL.
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <p style="margin:0 0 0.3rem;"><strong>1. Interface du service composite (<code>SondageProcessService</code>) :</strong> opération synchrone <code>participerSondage</code> — <em>input</em> : <code>(ip: xs:string, choix: xs:string)</code> ; <em>output</em> : <code>(message: xs:string)</code>.</p>
+            <p style="margin:0 0 0.3rem;"><strong>2. Partner Links :</strong></p>
+            <ul style="margin:0 0 0.4rem;">
+              <li><code>clientPL</code> (rôle <code>processProvider</code> — reçoit la requête utilisateur et renvoie la réponse).</li>
+              <li><code>ipCheckPL</code> (rôle <code>ipChecker</code> — lie au WSDL <code>IPwsService</code>, portType <code>IPws</code>, op. <code>verifierParticipation</code>).</li>
+              <li><code>statsPL</code> (rôle <code>statsProvider</code> — lie au WSDL <code>StatistiquesService</code>*, portType <code>Statistiques</code>, op. <code>voter</code>). <em>(*Complété grâce à la p. 4 de l'examen 2022 !)</em></li>
+            </ul>
+            <p style="margin:0 0 0.25rem;"><strong>Variables BPEL :</strong> <code>clientIn</code> (ip, choix), <code>clientOut</code> (message), <code>ipReq</code>, <code>ipRes</code> (<code>IsParticipated: xs:boolean</code> — coquille d'orthographe <code>IsPaticipated</code> dans le WSDL scanné !), <code>voterReq</code> (choix), <code>voterRes</code> (<code>pourcentages: xs:float</code>).</p>
+            <pre><code>&lt;sequence&gt;
+  &lt;receive partnerLink="clientPL" operation="participerSondage" variable="clientIn" createInstance="yes"/&gt;
+  &lt;assign&gt;&lt;!-- copy clientIn.ip -&gt; ipReq.ip --&gt;&lt;/assign&gt;
+  &lt;invoke partnerLink="ipCheckPL" operation="verifierParticipation" inputVariable="ipReq" outputVariable="ipRes"/&gt;
+  &lt;if&gt;
+    &lt;condition&gt;$ipRes.parameters/IsPaticipated = false()&lt;/condition&gt;
+    &lt;sequence&gt;
+      &lt;assign&gt;&lt;!-- copy clientIn.choix -&gt; voterReq.choix --&gt;&lt;/assign&gt;
+      &lt;invoke partnerLink="statsPL" operation="voter" inputVariable="voterReq" outputVariable="voterRes"/&gt;
+      &lt;assign&gt;&lt;!-- clientOut.message := concat('Le résultat du sondage est : ', $voterRes.parameters/pourcentages) --&gt;&lt;/assign&gt;
+    &lt;/sequence&gt;
+    &lt;else&gt;
+      &lt;assign&gt;&lt;!-- clientOut.message := 'Vous avez déjà participé au sondage' --&gt;&lt;/assign&gt;
+    &lt;/else&gt;
+  &lt;/if&gt;
+  &lt;reply partnerLink="clientPL" operation="participerSondage" variable="clientOut"/&gt;
+&lt;/sequence&gt;</code></pre>
+          </div>
+          <div class="source-line">📚 Source : <code>SOA - CH 1</code> (p. 7) + syntaxe BPEL 2.0 (<em>Hors cours détaillé — pas de chapitre BPEL dédié dans <code>COURS M2</code></em>).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2023-ex2" data-year="2023" data-theme="jaxrs">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 2</span><span class="badge badge-teal">JAX-RS Bibliothèque</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Dans <code>@Path("/bibliotheque") public class BibliothequeResource</code>, implémenter : (1) <code>AjouterLivre</code> (reçoit XML, renvoie String) ; (2) <code>ListerLivre</code> (retourne XML) ; (3) <code>ChercherLivre</code> (par <code>isbn</code>, retourne XML).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <pre><code>@Path("/bibliotheque")
+public class BibliothequeResource {
+    static List&lt;Livre&gt; livres = new ArrayList&lt;&gt;();
+
+    // 1. Ajouter un livre (XML en entrée, texte en sortie)
+    @POST
+    @Consumes(MediaType.APPLICATION_XML)
+    @Produces(MediaType.TEXT_PLAIN)
+    public String AjouterLivre(Livre l) {
+        livres.add(l);
+        return "Livre ajouté : " + l.getIsbn();
+    }
+
+    // 2. Lister tous les livres (XML en sortie)
+    @GET
+    @Produces(MediaType.APPLICATION_XML)
+    public List&lt;Livre&gt; ListerLivre() {
+        return livres;
+    }
+
+    // 3. Chercher un livre par ISBN (XML en sortie)
+    @GET
+    @Path("/{isbn}")
+    @Produces(MediaType.APPLICATION_XML)
+    public Livre ChercherLivre(@PathParam("isbn") String isbn) {
+        for (Livre l : livres) {
+            if (l.getIsbn().equals(isbn)) {
+                return l;
+            }
+        }
+        return null;
+    }
+}</code></pre>
+            <p style="font-size:0.84rem; margin:0.25rem 0 0;"><em>Bonus :</em> pour éviter que <code>livres</code> ne soit réinitialisée à chaque requête (car JAX-RS instancie la ressource par requête par défaut), il est recommandé de la déclarer <code>static</code>.</p>
+          </div>
+          <div class="source-line">📚 Source : <code>SOA - CH 5 - JAX-RS.pdf</code>, p. 3–18.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2022 ==================== -->
+    <section class="exam-group" id="exam-2022">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — Janvier 2022</h2>
+          <div class="sub">Source : <code>Exams M2/DOS ✅/DOS-Principale-2022.pdf</code> (4 p.) · Ex 1 (4) + Ex 2 REST (8) + Ex 3 BPEL (8)</div>
+        </div>
+        <span class="badge badge-blue">2022 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2022-ex1" data-year="2022" data-theme="soa,rest,soap">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 1 · 4 pts</span><span class="badge badge-teal">Cours SOA / REST</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>1.1</strong> Compléter le tableau (protocole de communication &amp; transport) : WS étendu vs WS RESTful.<br><strong>1.2</strong> Trouver le mot : (a) style d'architecture inspiré du Web ; (b) basé sur XML, décrit un service web ; (c) solution d'intégration distribuée ; (d) permet de publier des infos sur des services web.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <p style="margin:0 0 0.35rem;"><strong>1.1 Tableau :</strong> WS étendu → Communication : <strong>SOAP</strong> | Transport : <strong>HTTP, SMTP, FTP, JMS</strong>.<br>WS RESTful → Communication : <strong>HTTP</strong> (verbes GET/POST/PUT/DELETE) | Transport : <strong>HTTP / HTTPS</strong>.</p>
+            <p style="margin:0;"><strong>1.2 Termes :</strong> (a) <strong>REST</strong> · (b) <strong>WSDL</strong> · (c) <strong>ESB</strong> (<em>Enterprise Service Bus</em>) ou <strong>SOA</strong> · (d) <strong>UDDI</strong>.</p>
+          </div>
+          <div class="source-line">📚 Sources : <code>SOA - CH 1</code> (p. 5–7), <code>Chap 2 WSDL.pdf</code> (p. 2–3), <code>SOA - CH 4</code> (p. 2–3).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2022-ex2" data-year="2022" data-theme="jaxrs,rest">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 2 · 8 pts</span><span class="badge badge-teal">JAX-RS</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Modifier le code Java (<code>Article</code>, <code>Commande</code>, <code>GestionCommandeService</code>) pour exposer les opérations REST (commande en JSON, article en XML <code>&lt;article code="S123B" libelle="Parfum femme"/&gt;</code>).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>Énoncé strictement identique à <strong>2025 Exercice 2</strong> : voir la fiche complète <code>2025-ex2</code> ci-dessus (y compris la correction <code>int code → String code</code> et les annotations JAX-RS/JAXB <code>@XmlAttribute</code>, <code>@Path</code>, <code>@GET/@POST/@PUT/@DELETE</code>, <code>@Consumes/@Produces</code>).</div>
+          <div class="source-line">📚 Source : <code>SOA - CH 5 - JAX-RS.pdf</code> (p. 3–18).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2022-ex3" data-year="2022" data-theme="bpel">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 3 · 8 pts</span><span class="badge badge-teal">BPEL</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Modéliser le processus BPEL de sondage anonyme en détaillant les activités (annexe WSDL <code>StatistiquesService</code>).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>Même sujet que <strong>2023 Exercice 1</strong> (voir fiche <code>2023-ex1</code> : <code>&lt;receive&gt;</code> → <code>&lt;assign&gt;</code> → <code>&lt;invoke IPws&gt;</code> → <code>&lt;if&gt;</code> → <code>&lt;invoke Statistiques.voter&gt;</code> / rejet → <code>&lt;reply&gt;</code>). Note : <code>StatistiquesService</code> renvoie un champ <code>pourcentages</code> de type <code>xs:float</code>.</div>
+          <div class="source-line">📚 Source : <code>DOS-Principale-2022.pdf</code> p. 4 (annexe WSDL) &amp; <code>SOA - CH 1</code> p. 7.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2021 ==================== -->
+    <section class="exam-group" id="exam-2021">
+      <div class="exam-header">
+        <div>
+          <h2>Examen de Rattrapage — AU 2020-2021</h2>
+          <div class="sub">Source : <code>Exams M2/DOS ✅/DOS-Controle-2021.pdf</code> (2 p.) · Durée 1h30 · WSDL <code>VolResa</code>, message SOAP &amp; Client Java</div>
+        </div>
+        <span class="badge badge-amber">2021 · Rattrapage</span>
+      </div>
+
+      <article class="q-card" data-qid="2021-ex1-q1-2" data-year="2021" data-theme="soap">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-amber">2021</span><span class="badge badge-gray">Ex 1 · Q1–Q2</span><span class="badge badge-teal">WSDL VolResa</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Compléter le document WSDL <code>VolResa</code> : (1) <strong><code>&lt;types&gt;</code></strong> (<code>CodeAITA</code>, <code>CodeVol</code>, <code>Aeroport</code>, <code>Vol</code>, <code>ETicket</code>) ; (2) <strong><code>&lt;message&gt;</code></strong>, <strong><code>&lt;portType name="ResaVols"&gt;</code></strong> (<code>information</code>, <code>reserver</code> + <code>fault</code>), <strong><code>&lt;binding&gt;</code></strong> et <strong><code>&lt;service&gt;</code></strong>.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue (complétion des pointillés)</strong>
+            <pre><code>&lt;!-- 1. &lt;types&gt; (lignes 9–10) --&gt;
+&lt;xsd:schema targetNamespace="http://Vol.com/VolResa.xsd"&gt;
+  &lt;xsd:complexType name="CodeAITA"&gt;
+    &lt;xsd:sequence&gt;&lt;xsd:element name="code" type="xsd:string"/&gt;&lt;/xsd:sequence&gt;
+  &lt;/xsd:complexType&gt;
+  &lt;xsd:complexType name="CodeVol"&gt;
+    &lt;xsd:sequence&gt;
+      &lt;xsd:element name="code" type="xsd1:CodeAITA"/&gt;
+      &lt;xsd:element name="numero" type="xsd:int"/&gt;
+    &lt;/xsd:sequence&gt;
+  &lt;/xsd:complexType&gt;
+  &lt;xsd:complexType name="Aeroport"&gt;
+    &lt;xsd:sequence&gt;
+      &lt;xsd:element name="code" type="xsd1:CodeAITA"/&gt;
+      &lt;xsd:element name="nom" type="xsd:string"/&gt;
+    &lt;/xsd:sequence&gt;
+  &lt;/xsd:complexType&gt;
+  &lt;xsd:complexType name="Vol"&gt;
+    &lt;xsd:sequence&gt;
+      &lt;xsd:element name="code" type="xsd1:CodeVol"/&gt;
+      &lt;xsd:element name="de" type="xsd1:CodeAITA"/&gt;
+      &lt;xsd:element name="vers" type="xsd1:CodeAITA"/&gt;
+      &lt;xsd:element name="dateDepart" type="xsd:date"/&gt;
+      &lt;xsd:element name="heureDepart" type="xsd:time"/&gt;
+      &lt;xsd:element name="dateArrivee" type="xsd:date"/&gt;
+      &lt;xsd:element name="heureArrivee" type="xsd:time"/&gt;
+    &lt;/xsd:sequence&gt;
+  &lt;/xsd:complexType&gt;
+  &lt;xsd:complexType name="ETicket"&gt;
+    &lt;xsd:sequence&gt;
+      &lt;xsd:element name="nom" type="xsd:string"/&gt;
+      &lt;xsd:element name="prenom" type="xsd:string"/&gt;
+      &lt;xsd:element name="vol" type="xsd1:Vol"/&gt;
+    &lt;/xsd:sequence&gt;
+  &lt;/xsd:complexType&gt;
+&lt;/xsd:schema&gt;
+
+&lt;!-- 2. &lt;message&gt; (lignes 13–15) --&gt;
+&lt;message name="InformationRequest"&gt;&lt;part name="entrees" element="xsd1:Information"/&gt;&lt;/message&gt;
+&lt;message name="InformationResponse"&gt;&lt;part name="resultat" element="xsd1:InformationResponse"/&gt;&lt;/message&gt;
+&lt;message name="ReserverRequest"&gt;&lt;part name="entrees" element="xsd1:reserver"/&gt;&lt;/message&gt;
+&lt;message name="ReserverResponse"&gt;&lt;part name="resultat" element="xsd1:reserverResponse"/&gt;&lt;/message&gt;
+&lt;message name="ReserverFault"&gt;&lt;part name="info" element="xsd1:reserverFault"/&gt;&lt;/message&gt;
+
+&lt;!-- &lt;portType&gt; (lignes 16–18) --&gt;
+&lt;portType name="ResaVols"&gt;
+  &lt;operation name="information"&gt;
+    &lt;input message="tns:InformationRequest"/&gt;
+    &lt;output message="tns:InformationResponse"/&gt;
+  &lt;/operation&gt;
+  &lt;operation name="reserver"&gt;
+    &lt;input message="tns:ReserverRequest"/&gt;
+    &lt;output message="tns:ReserverResponse"/&gt;
+    &lt;fault name="ReserverFault" message="tns:ReserverFault"/&gt;
+  &lt;/operation&gt;
+&lt;/portType&gt;
+
+&lt;!-- Ligne 19 : --&gt; type="tns:ResaVols"
+&lt;!-- Ligne 22 : --&gt; name="reserver"  (et un autre bloc &lt;operation name="information"&gt;)
+&lt;!-- Ligne 25 : --&gt; &lt;input&gt; ... &lt;/input&gt; &lt;output&gt; ... &lt;/output&gt; &lt;fault name="ReserverFault"&gt;&lt;soap:fault name="ReserverFault" use="literal"/&gt;&lt;/fault&gt;
+&lt;!-- Ligne 39 : --&gt; binding="tns:VolResaSoapBinding"</code></pre>
+          </div>
+          <div class="warn-box"><strong class="lbl">ℹ️ Coquilles d'énoncé repérées dans le WSDL 2021</strong>
+            La ligne 16 écrit <code>&lt;porttype&gt;</code> en minuscules (en XML sensible à la casse : <strong><code>&lt;portType&gt;</code></strong>), ligne 27 écrit <code>http:// VolResa</code> avec espace, et <code>&lt;soap;operation&gt;</code> ligne 23 a un point-virgule au lieu de <code>:</code>.</div>
+          <div class="source-line">📚 Source : <code>Chap 2 WSDL.pdf</code>, p. 5–11.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2021-ex1-q3-4" data-year="2021" data-theme="soap">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-amber">2021</span><span class="badge badge-gray">Ex 1 · Q3–Q4</span><span class="badge badge-teal">SOAP &amp; Client Java</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>3.</strong> Donner un message SOAP demandant la réservation d'une place sur un vol donné.<br><strong>4.</strong> Implémenter un client Java permettant d'utiliser le service Web <code>VolResa</code>.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <pre><code>&lt;!-- Q3 : Message SOAP pour l'opération reserver --&gt;
+&lt;soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:tns="http://VolResa.com/VolResa.wsdl"&gt;
+  &lt;soapenv:Header/&gt;
+  &lt;soapenv:Body&gt;
+    &lt;tns:reserver&gt;
+      &lt;nom&gt;Ben Ali&lt;/nom&gt;
+      &lt;prenom&gt;Sami&lt;/prenom&gt;
+      &lt;date&gt;2021-05-20&lt;/date&gt;
+      &lt;codeVol&gt;
+        &lt;code&gt;&lt;code&gt;TU&lt;/code&gt;&lt;/code&gt;
+        &lt;numero&gt;722&lt;/numero&gt;
+      &lt;/codeVol&gt;
+    &lt;/tns:reserver&gt;
+  &lt;/soapenv:Body&gt;
+&lt;/soapenv:Envelope&gt;
+
+// Q4 : Client Java JAX-WS (après génération des stubs via : wsimport -keep http://VolResa.com/VolResa?wsdl)
+public class ClientVolResa {
+    public static void main(String[] args) {
+        VolResaService service = new VolResaService();
+        ResaVols port = service.getVolResaPort();
+        CodeVol cv = new CodeVol();
+        CodeAITA aita = new CodeAITA(); aita.setCode("TU");
+        cv.setCode(aita); cv.setNumero(722);
+        try {
+            ETicket ticket = port.reserver("Ben Ali", "Sami", "2021-05-20", cv);
+            System.out.println("Réservation confirmée : " + ticket.getNom());
+        } catch (ReserverFault_Exception e) {
+            System.out.println("Erreur : " + e.getMessage());
+        }
+    }
+}</code></pre>
+          </div>
+          <div class="source-line">📚 Source : <code>SOA - CH 6 JAXWS.pdf</code>, p. 9–10 (génération client via <code>wsimport</code>).</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Révision Master MP2L · Matière 3/8 : <strong>Développement Orienté Services (DOS)</strong> · <a href="cloud.html">← 2. Cloud</a> · <a href="index.html">Accueil</a>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

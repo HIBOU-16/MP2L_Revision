@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Assurance Qualité des Logiciels (QA) — Examens corrigés MP2L</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-subject="qa">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">MP2L · M2</span>
+        <span>Assurance Qualité (QA)</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a class="nav-link" href="index.html">← Accueil</a>
+        <a class="nav-link active" href="qa.html">1. QA</a>
+        <a class="nav-link" href="cloud.html">2. Cloud</a>
+        <a class="nav-link" href="dos.html">3. DOS</a>
+        <a class="nav-link" href="modelisation.html">4. Modélisation</a>
+        <a class="nav-link" href="android.html">5. Android</a>
+        <a class="nav-link" href="mldl.html">6. ML/DL</a>
+        <a class="nav-link" href="secu-app.html">7. Sécu App</a>
+        <a class="nav-link" href="secu-bd.html">8. Sécu BD</a>
+      </nav>
+      <button class="btn btn-sm" id="themeToggle" type="button">🌙 Sombre</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Matière -->
+    <section class="hero">
+      <span class="hero-kicker">Priorité #1 · Jour 3 (Janvier 2027) · UE 13 · Coeff 2 · Dr. Imen Ben Hafaiedh</span>
+      <h1>Assurance Qualité des Logiciels (QA)</h1>
+      <p>Correction intégrale et vérifiée des <strong>6 anciens examens (2021 → 2026)</strong>, appuyée sur vos 3 supports officiels (<code>Chapitre1_Qualite.pdf</code>, <code>Chapitre2Test.pdf</code>, <code>Chapitre3MethodesFormelles.pdf</code>), avec schémas 2D et photos des sujets et diapositives.</p>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>6 examens</strong><span>2021 (C), 2022–2026 (P)</span></div>
+        <div class="stat-box"><strong>28 fiches</strong><span>100 % des questions traitées</span></div>
+        <div class="stat-box"><strong>50–60 %</strong><span>Part des triplets de Hoare</span></div>
+        <div class="stat-box"><strong>32 triplets</strong><span>Vérifiés par calcul Python</span></div>
+      </div>
+    </section>
+
+    <!-- Maîtrise personnelle -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>🎯 Votre progression sur cette matière</span>
+        <span class="badge badge-blue" id="subjectProgressText">0 / 28 maîtrisées (0 %)</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="subjectProgressBar"></div></div>
+      <p style="margin:0.55rem 0 0; font-size:0.84rem; color:var(--muted);">
+        Utilisez <strong>🙈 Masquer toutes les réponses</strong> pour vous auto-évaluer en conditions d'examen, puis cochez <strong>✅ Maîtrisé</strong> ou <strong>🔁 À revoir</strong>.
+      </p>
+    </section>
+
+    <!-- Résumé des notions clés + Schémas 2D -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>🧠 Synthèse des notions clés &amp; schémas 2D</span>
+        <span class="badge badge-teal">Indispensables pour l'examen</span>
+      </div>
+
+      <details class="summary-block" open>
+        <summary>1. Cycle en V, phases de développement &amp; types de tests (tombé en 2021, 2022, 2023, 2025)</summary>
+        <div class="grid-2" style="align-items:center;">
+          <div class="inline-figure" style="margin:0;">
+            <svg viewBox="0 0 600 280" width="600" role="img" aria-label="Cycle en V associant phases de conception et niveaux de test">
+              <polyline points="85,35 280,245 320,245 515,35" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Arrows -->
+              <g stroke="#ea580c" stroke-width="2.5" stroke-dasharray="6 4">
+                <line x1="175" y1="45" x2="415" y2="45"/>
+                <line x1="210" y1="98" x2="380" y2="98"/>
+                <line x1="245" y1="151" x2="345" y2="151"/>
+                <line x1="265" y1="200" x2="330" y2="200"/>
+              </g>
+              <!-- Left nodes -->
+              <g font-size="12" font-weight="700" text-anchor="middle">
+                <rect x="20" y="25" width="155" height="36" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+                <text x="97" y="48" fill="#1e3a8a">Analyse des besoins</text>
+                <rect x="55" y="78" width="155" height="36" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+                <text x="132" y="101" fill="#1e3a8a">Spécifications</text>
+                <rect x="90" y="131" width="155" height="36" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+                <text x="167" y="154" fill="#1e3a8a">Conception globale</text>
+                <rect x="115" y="182" width="150" height="36" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+                <text x="190" y="205" fill="#1e3a8a">Conception détaillée</text>
+                <!-- Bottom -->
+                <rect x="245" y="232" width="110" height="34" rx="8" fill="#0f172a"/>
+                <text x="300" y="254" fill="#fff">Codage</text>
+                <!-- Right nodes -->
+                <rect x="415" y="25" width="165" height="36" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+                <text x="497" y="48" fill="#14532d">Test d'acceptation</text>
+                <rect x="380" y="78" width="165" height="36" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+                <text x="462" y="101" fill="#14532d">Tests système</text>
+                <rect x="345" y="131" width="165" height="36" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+                <text x="427" y="154" fill="#14532d">Tests d'intégration</text>
+                <rect x="330" y="182" width="150" height="36" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+                <text x="405" y="205" fill="#14532d">Tests unitaires</text>
+              </g>
+            </svg>
+            <figcaption>Reconstitution vectorielle de <code>Chapitre1_Qualite.pdf</code>, p. 22.</figcaption>
+          </div>
+          <figure class="inline-figure" style="margin:0;" data-lightbox data-caption="Diapositive originale : Chapitre1_Qualite.pdf, page 22 (Cycle en V)">
+            <img src="assets/img/qa/slide_cycle_v_ch1.png" alt="Slide originale cycle en V">
+            <figcaption>Slide du cours (cliquez pour zoomer) : <code>Chapitre1_Qualite.pdf</code> p. 22.</figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <details class="summary-block">
+        <summary>2. Règles d'or des triplets de Hoare <code>{P} i {Q}</code> (tombé dans 6/6 examens !)</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Structure</th><th>Règle / Méthode d'évaluation</th><th>Piège fréquent à l'examen</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Précondition <code>{Faux}</code></strong></td>
+                <td><code>{Faux} i {Q}</code> est <strong>toujours VALIDE</strong> quelle que soit <code>Q</code> (vacuité logique : <code>Faux ⇒ Q</code> est vrai).</td>
+                <td>2021 Ex 3.5 : toutes les valeurs de <code>z</code> et <code>y</code> conviennent !</td>
+              </tr>
+              <tr>
+                <td><strong>Condition <code>if c then ... else ... fi</code></strong></td>
+                <td>Convention du cours (type C) : <code>c ≠ 0</code> ⇒ <strong>vrai</strong> (branche <code>then</code>) ; <code>c = 0</code> ⇒ <strong>faux</strong> (branche <code>else</code>).</td>
+                <td>Vérifier aussi les variables <strong>non modifiées</strong> (ex. <code>a = 0</code> vs <code>a = 4</code> en 2023) !</td>
+              </tr>
+              <tr>
+                <td><strong>Boucle <code>while B do S done</code></strong></td>
+                <td>Tant que <code>B</code> est vraie, on exécute <code>S</code>. On sort au <strong>premier état où <code>B</code> devient fausse</strong> (<code>¬B</code>).</td>
+                <td><strong>Différence critique</strong> : <code>i &lt;= 10</code> sort à <strong>11</strong> (2022/23/24) ; <code>i &lt; 10</code> sort à <strong>10</strong> (2026) !</td>
+              </tr>
+              <tr>
+                <td><strong>Vérification rapide</strong></td>
+                <td>Déterminer l'état mémoire final réel <code>s'</code> après exécution, puis tester si <code>s' ⊨ Q</code>.</td>
+                <td>Ne pas oublier de lire <code>not c</code> (2021) ou la valeur d'une autre variable <code>e</code> (2023/2026).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="inline-figure" data-lightbox data-caption="Diapositive originale : Chapitre3MethodesFormelles.pdf, p. 23 (slide 36/69) — Exemples de triplets de Hoare">
+          <img src="assets/img/qa/slide_hoare_exemples_ch3.png" alt="Exemples de triplets de Hoare du cours">
+          <figcaption>Slide originale du cours : <code>Chapitre3MethodesFormelles.pdf</code>, p. 23 (slide 36/69).</figcaption>
+        </figure>
+      </details>
+
+      <details class="summary-block">
+        <summary>3. Les 5 niveaux CMMI &amp; les 4 termes de base du test (tombés 5/6 fois)</summary>
+        <div class="grid-2" style="align-items:start;">
+          <div class="inline-figure" style="margin:0;">
+            <svg viewBox="0 0 460 220" width="460" role="img" aria-label="Escalier des 5 niveaux CMMI">
+              <g font-size="11.5" font-weight="700">
+                <rect x="20" y="165" width="84" height="40" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+                <text x="62" y="182" text-anchor="middle" fill="#991b1b">Niv. 1</text>
+                <text x="62" y="196" text-anchor="middle" font-size="9.5" fill="#7f1d1d">Ère des héros</text>
+
+                <rect x="108" y="130" width="84" height="75" rx="6" fill="#fef3c7" stroke="#d97706"/>
+                <text x="150" y="158" text-anchor="middle" fill="#92400e">Niv. 2</text>
+                <text x="150" y="172" text-anchor="middle" font-size="9.5" fill="#78350f">Géré / Projet</text>
+
+                <rect x="196" y="95" width="84" height="110" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+                <text x="238" y="135" text-anchor="middle" fill="#075985">Niv. 3</text>
+                <text x="238" y="149" text-anchor="middle" font-size="9.5" fill="#0c4a6e">Référentiel</text>
+
+                <rect x="284" y="60" width="84" height="145" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+                <text x="326" y="115" text-anchor="middle" fill="#1e3a8a">Niv. 4</text>
+                <text x="326" y="129" text-anchor="middle" font-size="9.5" fill="#1e40af">Quantitatif</text>
+
+                <rect x="372" y="25" width="84" height="180" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+                <text x="414" y="95" text-anchor="middle" fill="#14532d">Niv. 5</text>
+                <text x="414" y="109" text-anchor="middle" font-size="9.5" fill="#166534">Optimisé</text>
+              </g>
+              <line x1="25" y1="150" x2="380" y2="20" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <text x="170" y="42" font-size="11" fill="var(--muted)" font-weight="600">Maturité croissante →</text>
+            </svg>
+            <figcaption>Modèle CMMI — <code>Chapitre1_Qualite.pdf</code>, p. 9–10.</figcaption>
+          </div>
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead><tr><th>Définition récurrente (2022–2026)</th><th>Terme exact</th></tr></thead>
+              <tbody>
+                <tr><td>Choix du scénario du test à exécuter</td><td><strong>Cas de test (CT)</strong></td></tr>
+                <tr><td>Permet d'estimer le résultat attendu d'un test</td><td><strong>Oracle</strong></td></tr>
+                <tr><td>Exécution du programme sur une donnée de test</td><td><strong>Script / Exécution de test (Test run)</strong></td></tr>
+                <tr><td>Ensemble de cas de test</td><td><strong>Suite / Jeu de tests</strong></td></tr>
+              </tbody>
+            </table>
+            <p style="font-size:0.78rem; color:var(--muted); margin:0.45rem 0 0;">Source : <code>Chapitre2Test.pdf</code>, p. 11 (slide 12/99).</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="summary-block">
+        <summary>4. Taxonomie des méthodes formelles (Model Checking, AI, WP) &amp; Processus de test</summary>
+        <div class="grid-2">
+          <figure class="inline-figure" style="margin:0;" data-lightbox data-caption="Chapitre3MethodesFormelles.pdf, p. 16 (slide 22/69) — Comparaison MC, AI, WP">
+            <img src="assets/img/qa/slide_taxonomie_ch3.png" alt="Taxonomie méthodes formelles">
+            <figcaption><code>Chapitre3MethodesFormelles.pdf</code>, p. 16 (slide 22/69).</figcaption>
+          </figure>
+          <figure class="inline-figure" style="margin:0;" data-lightbox data-caption="Chapitre2Test.pdf, p. 8 (slide 11/99) — Processus de test">
+            <img src="assets/img/qa/slide_process_test_ch2.png" alt="Processus de test">
+            <figcaption><code>Chapitre2Test.pdf</code>, p. 8 (slide 11/99).</figcaption>
+          </figure>
+        </div>
+      </details>
+    </section>
+
+    <!-- Galerie Photos des anciens examens -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>📷 Photos des sujets d'examen originaux (cliquez pour zoomer)</span>
+        <span class="badge badge-gray">10 pages numérisées</span>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card" data-lightbox data-caption="QA Contrôle 2021 (02/2021) — Page 1/2"><img src="assets/img/qa/exam_qa_2021_p1.jpg" alt="QA 2021 p1"><figcaption>2021 Contrôle · p. 1/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="QA Contrôle 2021 (02/2021) — Page 2/2"><img src="assets/img/qa/exam_qa_2021_p2.jpg" alt="QA 2021 p2"><figcaption>2021 Contrôle · p. 2/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="QA Principale 2022 (12/01/2022) — Pages 1 &amp; 2"><img src="assets/img/qa/exam_qa_2022_p1.jpg" alt="QA 2022"><figcaption>2022 Principale · p. 1–2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="QA Principale 2023 (13/01/2023) — Pages 1 &amp; 2"><img src="assets/img/qa/exam_qa_2023_p1.jpg" alt="QA 2023"><figcaption>2023 Principale · p. 1–2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="QA Principale 2024 (01/2024) — Page 1/2"><img src="assets/img/qa/exam_qa_2024_p1.jpg" alt="QA 2024 p1"><figcaption>2024 Principale · p. 1/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="QA Principale 2024 (01/2024) — Page 2/2"><img src="assets/img/qa/exam_qa_2024_p2.jpg" alt="QA 2024 p2"><figcaption>2024 Principale · p. 2/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="QA Principale 2025 (01/2025) — Page 1/2"><img src="assets/img/qa/exam_qa_2025_p1.jpg" alt="QA 2025 p1"><figcaption>2025 Principale · p. 1/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="QA Principale 2025 (01/2025) — Page 2/2"><img src="assets/img/qa/exam_qa_2025_p2.jpg" alt="QA 2025 p2"><figcaption>2025 Principale · p. 2/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="QA Principale 2026 (01/2026) — Page 1/2"><img src="assets/img/qa/exam_qa_2026_p1.jpg" alt="QA 2026 p1"><figcaption>2026 Principale · p. 1/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="QA Principale 2026 (01/2026) — Page 2/2"><img src="assets/img/qa/exam_qa_2026_p2.jpg" alt="QA 2026 p2"><figcaption>2026 Principale · p. 2/2</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Barre de filtres & recherche -->
+    <div class="filter-bar" role="region" aria-label="Filtres des questions">
+      <div class="filter-row">
+        <input type="search" class="search-input" id="searchInput" placeholder="🔎 Rechercher (ex : Hoare, CMMI, oracle, boîte noire, Max, Sum, while...)">
+        <button class="btn btn-sm" id="hideAllBtn" type="button">🙈 Masquer réponses</button>
+        <button class="btn btn-sm btn-primary" id="showAllBtn" type="button">👁 Tout afficher</button>
+        <button class="btn btn-sm" id="resetFiltersBtn" type="button">↺ Réinitialiser</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Année :</strong>
+        <button class="chip active" data-filter-year="all" type="button">Toutes</button>
+        <button class="chip" data-filter-year="2026" type="button">2026</button>
+        <button class="chip" data-filter-year="2025" type="button">2025</button>
+        <button class="chip" data-filter-year="2024" type="button">2024</button>
+        <button class="chip" data-filter-year="2023" type="button">2023</button>
+        <button class="chip" data-filter-year="2022" type="button">2022</button>
+        <button class="chip" data-filter-year="2021" type="button">2021 (C)</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Thème :</strong>
+        <button class="chip active" data-filter-theme="all" type="button">Tous</button>
+        <button class="chip" data-filter-theme="hoare" type="button">Triplets de Hoare</button>
+        <button class="chip" data-filter-theme="terminologie" type="button">Terminologie test</button>
+        <button class="chip" data-filter-theme="types" type="button">Types &amp; Cycle en V</button>
+        <button class="chip" data-filter-theme="castest" type="button">Cas de test / Concrét.</button>
+        <button class="chip" data-filter-theme="qualite" type="button">Qualité &amp; CMMI</button>
+        <button class="chip" data-filter-theme="formel" type="button">Méthodes formelles / V&amp;V</button>
+      </div>
+      <div class="filter-row" style="justify-content:space-between;">
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+          <strong style="font-size:0.8rem; color:var(--muted);">Statut :</strong>
+          <button class="chip active" data-filter-status="all" type="button">Toutes</button>
+          <button class="chip" data-filter-status="todo" type="button">À faire</button>
+          <button class="chip" data-filter-status="review" type="button">À revoir</button>
+          <button class="chip" data-filter-status="ok" type="button">Maîtrisées</button>
+        </div>
+        <span style="font-size:0.8rem; font-weight:700; color:var(--primary);" id="filterCount">28 / 28 question(s) affichée(s)</span>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState">Aucune question ne correspond à vos filtres. Essayez « Réinitialiser ».</div>
+
+    <!-- ==================== EXAMEN 2026 ==================== -->
+    <section class="exam-group" id="exam-2026">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — Janvier 2026</h2>
+          <div class="sub">Source : <code>Exams M2/exams m2 25-26.pdf</code> (p. 16–17) · Durée 1h30 · Barème : Ex1 (4) + Ex2 (12) + Ex3 (4) = 20 pts</div>
+        </div>
+        <span class="badge badge-blue">2026 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2026-ex1" data-year="2026" data-theme="terminologie">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2026</span>
+            <span class="badge badge-gray">Ex 1 · 4 pts</span>
+            <span class="badge badge-teal">Terminologie test</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement">
+          Donner un nom correspondant à chaque définition relative au contexte du test logiciel :
+          <ol class="sub-list">
+            <li>Il est défini comme un choix du scénario du test à exécuter</li>
+            <li>Il permet d'estimer le résultat attendu d'un test</li>
+            <li>C'est l'exécution du programme sur une donnée de test</li>
+            <li>C'est défini comme un ensemble de cas de test</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Cas de test (CT)</strong> <em>(test case)</em></li>
+              <li><strong>Oracle</strong> de test</li>
+              <li><strong>Script de test</strong> / exécution de test <em>(test run)</em></li>
+              <li><strong>Suite de tests</strong> ou <strong>jeu de tests</strong> <em>(test suite)</em></li>
+            </ol>
+          </div>
+          <div class="explain-box">
+            <strong class="lbl">Raisonnement</strong>
+            Ces 4 notions suivent exactement les étapes du processus de test vu en cours : (1) on choisit un <em>CT</em> abstrait, (2) on définit son <em>oracle</em>, (3) on concrétise en donnée de test (<em>DT</em>) et on exécute via un <em>script de test</em> pour obtenir un verdict <code>pass/fail</code>, (4) le tout regroupé forme une <em>suite / un jeu de tests</em>.
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre2Test.pdf</code>, p. 11 (slide 12/99).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex2" data-year="2026" data-theme="hoare">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2026</span>
+            <span class="badge badge-gray">Ex 2 · 12 pts</span>
+            <span class="badge badge-amber">Triplets de Hoare</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement">
+          Les triplets de Hoare suivants sont-ils valides ? (Répondre par oui ou non) :
+          <ol class="sub-list">
+            <li><code>{a = 0} if a then x = a - 1 else x = 0 fi {x = 0 ∧ a = 0}</code> ?</li>
+            <li><code>{c = 5} if c then x = c else x = -1 fi {x = 5 ∧ c = 5}</code> ?</li>
+            <li><code>{i = 0} while i &lt; 10 do i := i + 1 done {i = 10}</code> ?</li>
+            <li><code>{j = 2} while j &lt;= 10 do j := j + 2 done {j = 12}</code> ?</li>
+            <li><code>{b = 0} if b then x = b else x = 3 fi {x = 3 ∧ b = 0}</code> ?</li>
+            <li><code>{c = 5 ∧ e = 3} if c then x = e else x = -1 fi {x = 3 ∧ c = 5}</code> ?</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen (les 6 sont OUI !)</strong>
+            <div class="table-wrap" style="margin:0.3rem 0 0;">
+              <table>
+                <thead><tr><th>#</th><th>Verdict</th><th>Trace / État final réel</th><th>Comparaison postcondition</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="verdict-ok">OUI</td><td><code>a = 0</code> (faux) → branche <code>else</code> → <code>x = 0, a = 0</code></td><td><code>x = 0 ∧ a = 0</code> ✓</td></tr>
+                  <tr><td>2</td><td class="verdict-ok">OUI</td><td><code>c = 5 ≠ 0</code> (vrai) → branche <code>then</code> → <code>x = c = 5, c = 5</code></td><td><code>x = 5 ∧ c = 5</code> ✓</td></tr>
+                  <tr><td>3</td><td class="verdict-ok">OUI</td><td><code>i : 0 → 1 → ... → 10</code> (arrêt car <code>10 &lt; 10</code> faux)</td><td><code>i = 10</code> ✓</td></tr>
+                  <tr><td>4</td><td class="verdict-ok">OUI</td><td><code>j : 2 → 4 → 6 → 8 → 10 → 12</code> (arrêt car <code>12 &lt;= 10</code> faux)</td><td><code>j = 12</code> ✓</td></tr>
+                  <tr><td>5</td><td class="verdict-ok">OUI</td><td><code>b = 0</code> (faux) → branche <code>else</code> → <code>x = 3, b = 0</code></td><td><code>x = 3 ∧ b = 0</code> ✓</td></tr>
+                  <tr><td>6</td><td class="verdict-ok">OUI</td><td><code>c = 5 ≠ 0</code> (vrai) → branche <code>then</code> → <code>x = e = 3, c = 5</code></td><td><code>x = 3 ∧ c = 5</code> ✓</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="warn-box">
+            <strong class="lbl">💡 Piège majeur repéré</strong>
+            Cet exercice ressemble à 2023, mais l'enseignante a modifié les 3 pièges ! Notamment la question 3 passe de <code>i &lt;= 10</code> (2022/23/24 → NON, sort à 11) à <strong><code>i &lt; 10</code></strong> (2026 → <strong>OUI</strong>, sort à 10). Ne répondez jamais par automatisme !
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre3MethodesFormelles.pdf</code>, p. 22–23 (slides 35–36/69).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex3-q1" data-year="2026" data-theme="castest">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2026</span>
+            <span class="badge badge-gray">Ex 3 · Q1 (2 pts)</span>
+            <span class="badge badge-teal">Cas de test</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement">
+          Soit :
+          <pre><code>int Max(int[] vec)
+//@ Ensures : donne comme sortie la valeur maximale des valeurs entières du tableau vec.</code></pre>
+          <strong>Question 1 :</strong> Donner 2 cas de test du programme <code>Max</code> et leurs oracles.
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;">
+              <table>
+                <thead><tr><th>Cas de test (CT)</th><th>Description (entrée abstraite)</th><th>Oracle (résultat attendu)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>CT1</strong> (nominal)</td><td>Tableau d'entiers non vide contenant plusieurs valeurs distinctes (ex. positives et négatives)</td><td>La plus grande valeur entière présente dans <code>vec</code></td></tr>
+                  <tr><td><strong>CT2</strong> (limite / robustesse)</td><td>Tableau d'entiers ne contenant que des valeurs négatives (ou tableau à un seul élément)</td><td>La valeur négative la plus proche de 0 (ou l'unique élément du tableau)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="explain-box">
+            <strong class="lbl">Raisonnement</strong>
+            Selon le cours, un bon jeu de tests combine au moins un <strong>test nominal</strong> (CT1) et un <strong>test limite / de robustesse</strong> (CT2 — le cas tout négatif détecte le bug classique d'initialisation <code>max = 0</code> !). On peut aussi mentionner <strong>CT3</strong> : tableau vide → exception / erreur (si non interdit par précondition).
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre2Test.pdf</code>, p. 11–12 et p. 14 (slides 12–13 et 16/99).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex3-q2" data-year="2026" data-theme="castest">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2026</span>
+            <span class="badge badge-gray">Ex 3 · Q2 (2 pts)</span>
+            <span class="badge badge-teal">Concrétisation</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement"><strong>Question 2 :</strong> Donner les concrétisations des 2 cas de test que vous avez donné en Question 1.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;">
+              <table>
+                <thead><tr><th>Donnée de test (DT)</th><th>Entrée concrète</th><th>Résultat attendu (oracle concret)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>DT1</strong> (concrétisation de CT1)</td><td><code>vec = [5, -3, 15, 2]</code></td><td><code>res = 15</code></td></tr>
+                  <tr><td><strong>DT2</strong> (concrétisation de CT2)</td><td><code>vec = [-10, -4, -25]</code></td><td><code>res = -4</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin:0.5rem 0 0; font-size:0.85rem;"><em>Bonus script JUnit (non obligatoire si non demandé) :</em></p>
+            <pre><code>assertEquals(15, Max(new int[]{5, -3, 15, 2}));   // DT1
+assertEquals(-4, Max(new int[]{-10, -4, -25}));  // DT2</code></pre>
+          </div>
+          <div class="explain-box">
+            <strong class="lbl">Raisonnement</strong>
+            La <strong>concrétisation</strong> transforme chaque scénario abstrait (CT) en une <strong>donnée de test concrète (DT)</strong> accompagnée de la valeur exacte retournée attendue.
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre2Test.pdf</code>, p. 11–12 (slides 12–13/99).</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2025 ==================== -->
+    <section class="exam-group" id="exam-2025">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — Janvier 2025</h2>
+          <div class="sub">Source : <code>Exams M2/Q.A ✅/2025 1.jpeg</code> &amp; <code>2025 2.jpeg</code> · Durée 1h30 · Barème : Ex1 (6) + Ex2 (10) + Ex3 (4) = 20 pts</div>
+        </div>
+        <span class="badge badge-blue">2025 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2025-ex1-q1" data-year="2025" data-theme="types">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2025</span>
+            <span class="badge badge-gray">Ex 1 · Q1 (2 pts)</span>
+            <span class="badge badge-teal">Types &amp; Cycle en V</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement">
+          1) Les tests d'intégration :
+          <ol type="a" class="sub-list">
+            <li>Ne peuvent être fait correctement que si les tests unitaires ont été faits correctement.</li>
+            <li>Remplacent les tests unitaires.</li>
+            <li>Sont incompatibles avec les tests unitaires.</li>
+            <li>Se font avant les tests unitaires.</li>
+            <li>Se font après les tests unitaires.</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <strong>a) et e)</strong> : ils ne peuvent être faits correctement que si les tests unitaires ont été faits correctement, <strong>et</strong> ils se font après les tests unitaires.
+          </div>
+          <div class="warn-box">
+            <strong class="lbl">⚠️ Correction par rapport à <code>correct 2025.docx</code></strong>
+            Le fichier <code>correct 2025.docx</code> présent dans le dossier ne mentionnait que <strong>a)</strong> en oubliant l'option <strong>e)</strong> qui figure pourtant bien sur le sujet papier <code>2025 1.jpeg</code> !
+          </div>
+          <div class="explain-box">
+            <strong class="lbl">Raisonnement</strong>
+            Dans le cycle en V, on remonte de bas en haut : <code>Tests unitaires → Tests d'intégration → Tests système → Test d'acceptation</code>. Les tests d'intégration vérifient la <em>composition</em> des modules, donc supposent chaque module déjà validé unitairement.
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre1_Qualite.pdf</code>, p. 22 ; <code>Chapitre2Test.pdf</code>, p. 17–18 (slides 21–22/99).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex1-q2" data-year="2025" data-theme="terminologie">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2025</span>
+            <span class="badge badge-gray">Ex 1 · Q2 (2 pts)</span>
+            <span class="badge badge-teal">Principes du test</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement">
+          2) Le(s)quel(s) des énoncés suivants décrivent les principes clé des tests logiciels :
+          <ol type="a" class="sub-list">
+            <li>Les tests automatisés permettent d'établir plus de confiance sur la qualité des produits logiciels</li>
+            <li>Pour un système de logiciel, il est normalement impossible de tester toutes les combinaisons d'entrée et de sortie</li>
+            <li>Le test logiciel exhaustif est, avec suffisamment d'efforts et le soutien de l'outil, faisable pour tous les logiciels</li>
+            <li>Le but du test de logiciel est de démontrer l'absence de défauts dans les produits logiciels</li>
+            <li>Le but du test est de détecter les bug dans un système logiciel.</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <strong>b) et e)</strong>.
+          </div>
+          <div class="explain-box">
+            <strong class="lbl">Raisonnement</strong>
+            <ul>
+              <li><strong>b) VRAI</strong> : test exhaustif impossible (infinité de données / explosion combinatoire, ex. deux entiers 32 bits = 2<sup>64</sup> combinaisons).</li>
+              <li><strong>e) VRAI</strong> : Myers (1979) — <em>« Tester, c'est exécuter le programme dans l'intention d'y trouver des anomalies ou des défauts. »</em></li>
+              <li><strong>a) FAUX</strong> : l'automatisation accélère et rend répétables les tests, mais la confiance dépend de la <em>couverture</em> et de la <em>qualité</em> du jeu de tests, pas du simple fait qu'il soit automatisé.</li>
+              <li><strong>c) FAUX</strong> : contraire direct de b).</li>
+              <li><strong>d) FAUX</strong> : Dijkstra (1972) — le test peut révéler la <em>présence</em> d'erreurs, jamais leur <em>absence</em>.</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre1_Qualite.pdf</code>, p. 20, 23–25 ; <code>Chapitre2Test.pdf</code>, p. 6, 14, 31 (slides 9, 16, 58/99).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex1-q3" data-year="2025" data-theme="types">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2025</span>
+            <span class="badge badge-gray">Ex 1 · Q3 (2 pts)</span>
+            <span class="badge badge-teal">Types &amp; Cycle en V</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement">
+          3) Quel type de test est fait typiquement en présence du client :
+          <ol type="a" class="sub-list">
+            <li>Les tests de composants</li>
+            <li>Les tests d'intégration</li>
+            <li>Les tests système</li>
+            <li>Les tests d'acceptation</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <strong>d) Les tests d'acceptation</strong> (aussi appelés tests de validation ou de recette).
+          </div>
+          <div class="explain-box">
+            <strong class="lbl">Raisonnement</strong>
+            Le cours précise explicitement : <em>« Tests de validation / acceptance : valider l'adéquation aux besoins du client — souvent similaire au test système, mais réalisé / vérifié par le client. »</em>
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre2Test.pdf</code>, p. 18 (slide 22/99).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex2" data-year="2025" data-theme="hoare">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2025</span>
+            <span class="badge badge-gray">Ex 2 · 10 pts</span>
+            <span class="badge badge-amber">Triplets de Hoare</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement">
+          Les triplets de Hoare suivants sont-ils valides ? (Répondez par "oui" ou "non", et corrigez ceux qui ne sont pas valides pour les rendre valides.)
+          <ol class="sub-list">
+            <li><code>{p = 7 ∧ q = 4} if p &gt; 5 then p := p + 1 else p := p - 1 fi {p = 8 ∧ q = 4}</code> ?</li>
+            <li><code>{a = 10} while a &gt; 0 do a := a - 1 done {a = 0}</code> ?</li>
+            <li><code>{x = 3} if x then x := 5 else x := 7 fi {x = 5}</code> ?</li>
+            <li><code>{y = 0} if y = 4 then y := y - 1 else y := y + 1 fi {y = 3}</code> ?</li>
+            <li><code>{m = 1} while m &lt;= 3 do m := m + 1 done {m = 4}</code> ?</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <div class="table-wrap" style="margin:0.25rem 0 0;">
+              <table>
+                <thead><tr><th>#</th><th>Verdict</th><th>Trace / État final</th><th>Correction si NON</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="verdict-ok">OUI</td><td><code>7 &gt; 5</code> (vrai) → <code>p := 7 + 1 = 8</code>, <code>q = 4</code></td><td>—</td></tr>
+                  <tr><td>2</td><td class="verdict-ok">OUI</td><td><code>a : 10 → 9 → ... → 1 → 0</code> (arrêt car <code>0 &gt; 0</code> faux)</td><td>—</td></tr>
+                  <tr><td>3</td><td class="verdict-ok">OUI</td><td><code>x = 3 ≠ 0</code> (vrai, convention du cours) → <code>x := 5</code></td><td>— <em>(voir note ci-dessous !)</em></td></tr>
+                  <tr><td>4</td><td class="verdict-no">NON</td><td><code>0 = 4</code> (faux) → branche <code>else</code> → <code>y := 0 + 1 = 1 ≠ 3</code></td><td>Postcondition <code>{y = 1}</code> <strong>ou</strong> précondition <code>{y = 4}</code> <strong>ou</strong> <code>{y = 2}</code></td></tr>
+                  <tr><td>5</td><td class="verdict-ok">OUI</td><td><code>m : 1 → 2 → 3 → 4</code> (arrêt car <code>4 &lt;= 3</code> faux)</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="warn-box">
+            <strong class="lbl">🚨 Erreur corrigée dans <code>correct 2025.docx</code> (Question 3) !</strong>
+            Le fichier <code>correct 2025.docx</code> indiquait <em>« NON, non valide »</em> pour le triplet 3 alors que dans le cours officiel (<code>Chapitre3MethodesFormelles.pdf</code>, p. 23, slide 36/69), <code>{c = 2} if c then x = c else x = 1 fi {x = 2 ∧ c = 2}</code> est explicitement marqué <strong>OUI</strong> (tout entier non nul vaut <em>vrai</em>). Donc <code>{x = 3} if x then x := 5 else x := 7 fi {x = 5}</code> est bien <strong>OUI (valide)</strong> !
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre3MethodesFormelles.pdf</code>, p. 22–23 (slides 35–36/69).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex3-q1" data-year="2025" data-theme="castest">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2025</span>
+            <span class="badge badge-gray">Ex 3 · Q1 (2 pts)</span>
+            <span class="badge badge-teal">Cas de test</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement">
+          Considérez la fonction suivante :
+          <pre><code>int Sum(int[] vec)
+// @Ensures : retourne la somme de toutes les valeurs entières du tableau vec.</code></pre>
+          1. Identifiez 2 cas de test pertinents pour la fonction <code>Sum</code>.
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <ul>
+              <li><strong>CT1 (cas nominal) :</strong> Tableau d'entiers non vide contenant des valeurs positives et négatives → <em>Oracle :</em> la somme algébrique de tous ses éléments.</li>
+              <li><strong>CT2 (cas limite / robustesse) :</strong> Tableau vide → <em>Oracle :</em> <code>0</code> (élément neutre de l'addition).</li>
+            </ul>
+          </div>
+          <div class="explain-box">
+            <strong class="lbl">Raisonnement</strong>
+            Un cas de test bien formulé suit la méthode de <code>Chapitre2Test.pdf</code> : couple <em>(scénario abstrait, oracle)</em>. Associer un cas nominal et un cas limite (tableau vide) couvre deux classes d'équivalence distinctes.
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre2Test.pdf</code>, p. 11–12 et p. 32 (slides 12–13 et 59/99).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex3-q2" data-year="2025" data-theme="castest">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2025</span>
+            <span class="badge badge-gray">Ex 3 · Q2 (2 pts)</span>
+            <span class="badge badge-teal">Concrétisation</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement">2. Fournissez les concrétisations des cas de test identifiés.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;">
+              <table>
+                <thead><tr><th>Donnée de test (DT)</th><th>Entrée concrète</th><th>Résultat attendu</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>DT1</strong> (pour CT1)</td><td><code>vec = [5, -3, 10, -2]</code></td><td><code>res = 10</code> (car 5 − 3 + 10 − 2 = 10)</td></tr>
+                  <tr><td><strong>DT2</strong> (pour CT2)</td><td><code>vec = []</code></td><td><code>res = 0</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre2Test.pdf</code>, p. 12 (slide 13/99).</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2024 ==================== -->
+    <section class="exam-group" id="exam-2024">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — Janvier 2024</h2>
+          <div class="sub">Source : <code>Exams M2/Q.A ✅/QA-Principale-2024.pdf</code> (2 p.) · Durée 1h30 · Barème : Ex1 (2) + Ex2 (10) + Ex3 (8) = 20 pts</div>
+        </div>
+        <span class="badge badge-blue">2024 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2024-ex1" data-year="2024" data-theme="terminologie">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2024</span>
+            <span class="badge badge-gray">Ex 1 · 2 pts</span>
+            <span class="badge badge-teal">Terminologie test</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement">
+          Donner un nom correspondant à chaque définition relative au contexte du test logiciel :
+          <ol class="sub-list">
+            <li>Il est défini comme un choix du scénario du test à exécuter</li>
+            <li>Il permet d'estimer le résultat attendu d'un test</li>
+            <li>C'est l'exécution du programme sur une donnée de test</li>
+            <li>C'est défini comme un ensemble de cas de test</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            1. <strong>Cas de test (CT)</strong> · 2. <strong>Oracle</strong> · 3. <strong>Script de test / Exécution de test</strong> · 4. <strong>Suite / Jeu de tests</strong>.
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre2Test.pdf</code>, p. 11 (slide 12/99). <em>(Exactement identique à 2022, 2023 et 2026 !)</em></div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex2" data-year="2024" data-theme="hoare">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2024</span>
+            <span class="badge badge-gray">Ex 2 · 10 pts</span>
+            <span class="badge badge-amber">Triplets de Hoare</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement">
+          Les triplets de Hoare suivants sont-ils valides ? (Répondre par oui ou non et corriger en cas de triplets non-valides) :
+          <ol class="sub-list">
+            <li><code>{c = 4} if c then x = c - 1 else x = 0 fi {x = 3, c = 4}</code> ?</li>
+            <li><code>{c = 5} if c then x = c else x = -1 fi {x = -1, c = 5}</code> ?</li>
+            <li><code>{i = 0} while i &lt;= 10 do i := i + 1 done {i = 10}</code> ?</li>
+            <li><code>{j = 2} while j &lt;= 10 do j := j + 2 done {j = 12}</code> ?</li>
+            <li><code>{true} x = 4 and y = 6 {x = 4, y = 5}</code></li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;">
+              <table>
+                <thead><tr><th>#</th><th>Verdict</th><th>Explication / État final réel</th><th>Correction si invalide</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="verdict-ok">OUI</td><td><code>c = 4 ≠ 0</code> (vrai) → <code>x = 4 − 1 = 3</code>, <code>c = 4</code></td><td>—</td></tr>
+                  <tr><td>2</td><td class="verdict-no">NON</td><td><code>c = 5 ≠ 0</code> (vrai) → <code>x = c = 5 ≠ -1</code></td><td>Postcondition <code>{x = 5, c = 5}</code> <strong>ou</strong> précondition <code>{c = 0}</code> et <code>{x = -1, c = 0}</code></td></tr>
+                  <tr><td>3</td><td class="verdict-no">NON</td><td><code>i : 0 → 1 → ... → 10 → 11</code> (arrêt car <code>11 &gt; 10</code>)</td><td>Postcondition <code>{i = 11}</code> <strong>ou</strong> condition <code>i &lt; 10</code></td></tr>
+                  <tr><td>4</td><td class="verdict-ok">OUI</td><td><code>j : 2 → 4 → 6 → 8 → 10 → 12</code></td><td>—</td></tr>
+                  <tr><td>5</td><td class="verdict-no">NON</td><td>Affecte <code>x = 4</code> et <code>y = 6 ≠ 5</code></td><td>Postcondition <code>{x = 4, y = 6}</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre3MethodesFormelles.pdf</code>, p. 22–23 (slides 35–36/69).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex3-q1" data-year="2024" data-theme="formel">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2024</span>
+            <span class="badge badge-gray">Ex 3 · Q1 (2 pts)</span>
+            <span class="badge badge-teal">Vérification &amp; Validation</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement"><strong>Question 1 :</strong> Expliquer, <strong>en utilisant un exemple</strong>, la différence entre Validation et Vérification d'un logiciel.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <ul>
+              <li><strong>Vérification</strong> (<em>« Are we building the product right? »</em>) : vérifier que le logiciel est conforme à sa <strong>spécification initiale</strong> et fonctionne correctement.</li>
+              <li><strong>Validation</strong> (<em>« Are we building the right product? »</em>) : vérifier que le logiciel répond aux <strong>besoins réels du client</strong> (a-t-on spécifié le « bon » système ?).</li>
+            </ul>
+            <p style="margin:0.4rem 0 0;"><strong>Exemple :</strong> Pour une application bancaire demandant une recherche de virement par date : la <em>vérification</em> contrôle que la fonction filtre exactement les virements selon la spécification (format date, tri) sans bug ; la <em>validation</em> vérifie avec le client que ce filtrage répond bien à son usage réel (ex. il avait aussi besoin de filtrer par bénéficiaire).</p>
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre1_Qualite.pdf</code>, p. 4 &amp; p. 13 ; <code>Chapitre3MethodesFormelles.pdf</code>, p. 3 (slide 5/69).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex3-q2" data-year="2024" data-theme="types">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2024</span>
+            <span class="badge badge-gray">Ex 3 · Q2 (2 pts)</span>
+            <span class="badge badge-teal">Boîte noire / blanche</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement"><strong>Question 2 :</strong> Expliquer la différence entre Test boîte noire et Test boîte blanche.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;">
+              <table>
+                <thead><tr><th>Critère</th><th>Test boîte noire</th><th>Test boîte blanche</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Source des cas de test</strong></td><td>Spécifications, interfaces, modèles</td><td>Code source interne (graphe de flot de contrôle / données)</td></tr>
+                  <tr><td><strong>Nécessite le code ?</strong></td><td><strong>Non</strong></td><td><strong>Oui</strong></td></tr>
+                  <tr><td><strong>Fautes ciblées</strong></td><td>Fautes de conformité (dont omissions)</td><td>Fautes de codage / logique interne</td></tr>
+                  <tr><td><strong>Critères classiques</strong></td><td>Partitionnement d'entrées, valeurs limites, pair-wise</td><td>Instructions (I), décisions/branches (D), conditions (C/DC), MCDC</td></tr>
+                  <tr><td><strong>Niveau typique</strong></td><td>Tous niveaux (intégration, système, acceptation)</td><td>Plutôt unitaire</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre2Test.pdf</code>, p. 19–22 et p. 30–36 (slides 23–26 et 57–77/99).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex3-q3" data-year="2024" data-theme="formel">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2024</span>
+            <span class="badge badge-gray">Ex 3 · Q3 (2 pts)</span>
+            <span class="badge badge-teal">Méthodes formelles</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement"><strong>Question 3 :</strong> Donner une méthode de vérification formelle qui est totalement automatique.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            Le <strong>Model Checking (MC)</strong> — vérification automatique de modèles (système fini, explore les états pour vérifier des propriétés temporelles et fournit un contre-exemple en cas de violation).
+          </div>
+          <div class="explain-box">
+            <strong class="lbl">Complément du cours</strong>
+            Le tableau comparatif du cours (<code>Chapitre3MethodesFormelles.pdf</code>, p. 16) mentionne aussi l'<strong>Interprétation Abstraite (AI)</strong> comme méthode automatique (systèmes infinis, propriétés d'invariance, termine toujours grâce à l'élargissement/widening, ex. Astrée).
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre3MethodesFormelles.pdf</code>, p. 15–17 (slides 20, 22–23/69).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex3-q4" data-year="2024" data-theme="formel">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-blue">2024</span>
+            <span class="badge badge-gray">Ex 3 · Q4 (2 pts)</span>
+            <span class="badge badge-teal">Méthodes formelles</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button>
+            <button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button>
+            <button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button>
+          </div>
+        </div>
+        <div class="q-statement"><strong>Question 4 :</strong> Donner une méthode de vérification formelle, qui permet de vérifier les lignes de code.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            La <strong>logique de Hoare / calcul de WP (Weakest Precondition)</strong> — vérification déductive / preuve de programme ligne par ligne via des triplets <code>{P} i {Q}</code> (annotations de contrats : préconditions, postconditions, invariants de boucle). Ex. d'outil du cours : <strong>Frama-C</strong> (langage ACSL), Why3, JML, SPARK.
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre3MethodesFormelles.pdf</code>, p. 12, 16, 21–22, 30 (slides 19, 22, 32, 35, 50/69).</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2023 ==================== -->
+    <section class="exam-group" id="exam-2023">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 13 janvier 2023</h2>
+          <div class="sub">Source : <code>Exams M2/Q.A ✅/QA-Principale-2023.pdf</code> (1 scan double page) · Durée 1h30 · Barème : Ex1 (4) + Ex2 (4) + Ex3 (6) + Ex4 (6) = 20 pts</div>
+        </div>
+        <span class="badge badge-blue">2023 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2023-ex1" data-year="2023" data-theme="terminologie">
+        <div class="q-top">
+          <div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 1 · 4 pts</span><span class="badge badge-teal">Terminologie test</span></div>
+          <div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div>
+        </div>
+        <div class="q-statement">
+          Donner un nom correspondant à chaque définition relative au contexte du test logiciel :
+          <ol class="sub-list">
+            <li>Il est défini comme un choix du scénario du test à exécuter</li>
+            <li>Il permet d'estimer le résultat attendu d'un test</li>
+            <li>C'est l'exécution du programme sur une donnée de test</li>
+            <li>C'est défini comme un ensemble de cas de test</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>1. <strong>Cas de test (CT)</strong> · 2. <strong>Oracle</strong> · 3. <strong>Script / Exécution de test</strong> · 4. <strong>Suite / Jeu de tests</strong>.</div>
+          <div class="source-line">📚 Source : <code>Chapitre2Test.pdf</code>, p. 11 (slide 12/99).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2023-ex2" data-year="2023" data-theme="types">
+        <div class="q-top">
+          <div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 2 · 4 pts</span><span class="badge badge-teal">Types de tests</span></div>
+          <div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div>
+        </div>
+        <div class="q-statement">
+          Préciser le type de test qui correspond à chaque définition :
+          <ol class="sub-list">
+            <li>Ce type de test permet de tester le bon comportement lors de la composition des modules.</li>
+            <li>Ce type de test permet de valider l'adéquation du code aux spécifications.</li>
+            <li>Ce type de test permet de valider l'adéquation du système aux besoins du client.</li>
+            <li>Ce type de test permet de s'assurer que les corrections ou les évolutions apportées au code n'ont pas introduit de nouveaux bugs.</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Tests d'intégration</strong></li>
+              <li><strong>Tests système / de conformité</strong></li>
+              <li><strong>Tests d'acceptation</strong> (ou de validation / recette)</li>
+              <li><strong>Tests de (non-)régression</strong></li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre2Test.pdf</code>, p. 18 (slide 22/99 — formulations mot pour mot !).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2023-ex3" data-year="2023" data-theme="hoare">
+        <div class="q-top">
+          <div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 3 · 6 pts</span><span class="badge badge-amber">Triplets de Hoare</span></div>
+          <div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div>
+        </div>
+        <div class="q-statement">
+          Les triplets de Hoare suivants sont-ils valides ? (Répondre par oui ou non) :
+          <ol class="sub-list">
+            <li><code>{a = 0} if a then x = a - 1 else x = 0 fi {x = 0 ∧ a = 4}</code> ?</li>
+            <li><code>{c = 5} if c then x = c else x = -1 fi {x = -1 ∧ c = 5}</code> ?</li>
+            <li><code>{i = 0} while i &lt;= 10 do i := i + 1 done {i = 10}</code> ?</li>
+            <li><code>{j = 2} while j &lt;= 10 do j := j + 2 done {j = 12}</code> ?</li>
+            <li><code>{b = 0} if b then x = b else x = 3 fi {x = 3 ∧ b = 0}</code> ?</li>
+            <li><code>{c = 5 ∧ e = 3} if c then x = e else x = -1 fi {x = 3 ∧ c = 5}</code> ?</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;">
+              <table>
+                <thead><tr><th>#</th><th>Verdict</th><th>Justification</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="verdict-no">NON</td><td><code>a = 0</code> (faux) → else <code>x = 0</code>, mais <code>a</code> reste <code>0 ≠ 4</code> !</td></tr>
+                  <tr><td>2</td><td class="verdict-no">NON</td><td><code>c = 5 ≠ 0</code> (vrai) → then <code>x = 5 ≠ -1</code></td></tr>
+                  <tr><td>3</td><td class="verdict-no">NON</td><td>Boucle jusqu'à <code>i = 11</code> (car <code>10 &lt;= 10</code> entre encore une fois)</td></tr>
+                  <tr><td>4</td><td class="verdict-ok">OUI</td><td><code>j : 2 → 4 → 6 → 8 → 10 → 12</code></td></tr>
+                  <tr><td>5</td><td class="verdict-ok">OUI</td><td><code>b = 0</code> (faux) → else <code>x = 3</code>, <code>b = 0</code></td></tr>
+                  <tr><td>6</td><td class="verdict-ok">OUI</td><td><code>c = 5 ≠ 0</code> (vrai) → then <code>x = e = 3</code>, <code>c = 5</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre3MethodesFormelles.pdf</code>, p. 22–23 (slides 35–36/69).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2023-ex4-q1" data-year="2023" data-theme="castest">
+        <div class="q-top">
+          <div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 4 · Q1 (3 pts)</span><span class="badge badge-teal">Cas de test</span></div>
+          <div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div>
+        </div>
+        <div class="q-statement">
+          <code>int Max(int[] vec)</code> — <em>//@ Ensures : donne comme sortie la valeur maximale des valeurs entières du tableau vec.</em><br>
+          <strong>Question 1 :</strong> Donner 2 cas de test du programme <code>Max</code>.
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <ul>
+              <li><strong>CT1 (nominal) :</strong> Tableau non vide de plusieurs entiers distincts (oracle : le plus grand entier du tableau).</li>
+              <li><strong>CT2 (limite) :</strong> Tableau contenant uniquement des entiers négatifs (oracle : l'entier négatif maximal, le plus proche de 0).</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre2Test.pdf</code>, p. 11–12 (slides 12–13/99).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2023-ex4-q2" data-year="2023" data-theme="castest">
+        <div class="q-top">
+          <div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 4 · Q2 (3 pts)</span><span class="badge badge-teal">Concrétisation</span></div>
+          <div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div>
+        </div>
+        <div class="q-statement"><strong>Question 2 :</strong> Donner les concrétisations des 2 cas de test que vous avez donné en Question 1.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <ul>
+              <li><strong>DT1 :</strong> <code>vec = [5, 3, 15, 2]</code> → <code>res = 15</code></li>
+              <li><strong>DT2 :</strong> <code>vec = [-10, -4, -25]</code> → <code>res = -4</code></li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre2Test.pdf</code>, p. 12 (slide 13/99).</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2022 ==================== -->
+    <section class="exam-group" id="exam-2022">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 12 janvier 2022</h2>
+          <div class="sub">Source : <code>Exams M2/Q.A ✅/QA-Principale-2022.pdf</code> (1 scan double page) · Durée 1h30 · Barème corrigé sur copie : Ex1 (4→6) + Ex2 (4→6) + Ex3 (8)</div>
+        </div>
+        <span class="badge badge-blue">2022 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2022-ex1" data-year="2022" data-theme="terminologie">
+        <div class="q-top">
+          <div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 1 · 4 pts</span><span class="badge badge-teal">Terminologie test</span></div>
+          <div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div>
+        </div>
+        <div class="q-statement">
+          Donner un nom correspondant à chaque définition relative au contexte du test logiciel :
+          <ol class="sub-list">
+            <li>Il est défini comme un choix du scénario du test à exécuter</li>
+            <li>Il permet d'estimer le résultat attendu d'un test</li>
+            <li>C'est l'exécution du programme sur une donnée de test</li>
+            <li>C'est défini comme un ensemble de cas de test</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>1. <strong>Cas de test (CT)</strong> · 2. <strong>Oracle</strong> · 3. <strong>Script / Exécution de test</strong> · 4. <strong>Suite / Jeu de tests</strong>.</div>
+          <div class="source-line">📚 Source : <code>Chapitre2Test.pdf</code>, p. 11 (slide 12/99).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2022-ex2" data-year="2022" data-theme="types">
+        <div class="q-top">
+          <div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 2 · 4 pts</span><span class="badge badge-teal">Types de tests</span></div>
+          <div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div>
+        </div>
+        <div class="q-statement">
+          Préciser le type de test qui correspond à chaque définition :
+          <ol class="sub-list">
+            <li>Tester le bon comportement lors de la composition des modules.</li>
+            <li>Valider l'adéquation du code aux spécifications.</li>
+            <li>Valider l'adéquation du système aux besoins du client.</li>
+            <li>S'assurer que les corrections ou évolutions apportées au code n'ont pas introduit de nouveaux bugs.</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>1. <strong>Tests d'intégration</strong> · 2. <strong>Tests système / de conformité</strong> · 3. <strong>Tests d'acceptation</strong> · 4. <strong>Tests de (non-)régression</strong>.</div>
+          <div class="source-line">📚 Source : <code>Chapitre2Test.pdf</code>, p. 18 (slide 22/99).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2022-ex3" data-year="2022" data-theme="hoare">
+        <div class="q-top">
+          <div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 3 · 8 pts</span><span class="badge badge-amber">Triplets de Hoare</span></div>
+          <div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div>
+        </div>
+        <div class="q-statement">
+          Les triplets de Hoare suivants sont-ils valides ? (Répondre par oui ou non) :
+          <ol class="sub-list">
+            <li><code>{a = 4} if a then x = a - 1 else x = 0 fi {x = 3 ∧ a = 4}</code> ?</li>
+            <li><code>{c = 5} if c then x = c else x = -1 fi {x = -1 ∧ c = 5}</code> ?</li>
+            <li><code>{i = 0} while i &lt;= 10 do i := i + 1 done {i = 10}</code> ?</li>
+            <li><code>{j = 2} while j &lt;= 10 do j := j + 2 done {j = 12}</code> ?</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            1. <span class="verdict-ok">OUI</span> (<code>a = 4 ≠ 0 ⇒ x = 3, a = 4</code>) ·
+            2. <span class="verdict-no">NON</span> (<code>c = 5 ≠ 0 ⇒ x = 5 ≠ -1</code>) ·
+            3. <span class="verdict-no">NON</span> (sort à <code>i = 11</code>) ·
+            4. <span class="verdict-ok">OUI</span> (<code>2 → 4 → 6 → 8 → 10 → 12</code>).
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre3MethodesFormelles.pdf</code>, p. 22–23 (slides 35–36/69).</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2021 ==================== -->
+    <section class="exam-group" id="exam-2021">
+      <div class="exam-header">
+        <div>
+          <h2>Examen de Contrôle — Février 2021</h2>
+          <div class="sub">Source : <code>Exams M2/Q.A ✅/QA-Controle-2021.pdf</code> (2 p.) · Durée 1h30 · Barème : Ex1 (7) + Ex2 (4) + Ex3 (9) = 20 pts</div>
+        </div>
+        <span class="badge badge-amber">2021 · Contrôle</span>
+      </div>
+
+      <article class="q-card" data-qid="2021-ex1-q1" data-year="2021" data-theme="qualite">
+        <div class="q-top">
+          <div class="q-badges"><span class="badge badge-amber">2021</span><span class="badge badge-gray">Ex 1 · Q1 (3 pts)</span><span class="badge badge-teal">Qualité logicielle</span></div>
+          <div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div>
+        </div>
+        <div class="q-statement">1- Citer et expliquer <strong>2 dimensions différentes</strong> pour mesurer la qualité d'un logiciel.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen (2 parmi les 3 dimensions du cours)</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Dimension opérationnelle</strong> (qualité d'utilisation) : correction/fiabilité/sûreté, intégrité/sécurité, efficacité/performance (temps, mémoire), facilité d'utilisation.</li>
+              <li><strong>Facilité de développement</strong> (évolution interne) : maintenabilité (détecter/corriger des erreurs), flexibilité (faire évoluer/adapter), testabilité (facilité à dérouler une campagne de test).</li>
+              <li><em>(3<sup>e</sup> dimension au choix :)</em> <strong>Angle de l'intégration</strong> : interopérabilité, réutilisabilité, portabilité vers d'autres plateformes/OS.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre1_Qualite.pdf</code>, p. 6–8.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2021-ex1-q2" data-year="2021" data-theme="qualite">
+        <div class="q-top">
+          <div class="q-badges"><span class="badge badge-amber">2021</span><span class="badge badge-gray">Ex 1 · Q2 (4 pts)</span><span class="badge badge-teal">CMMI</span></div>
+          <div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div>
+        </div>
+        <div class="q-statement">2- Expliquer les <strong>5 niveaux</strong> du modèle CMMI (Capability Maturity Model and Integration).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Niveau 1 (« l'ère des héros »)</strong> : processus informels/imprévisibles, la réussite repose entièrement sur les développeurs individuels.</li>
+              <li><strong>Niveau 2</strong> : gestion de projet plus classique ; le chef de projet suit et mesure quantitativement l'avancement global du projet.</li>
+              <li><strong>Niveau 3</strong> : l'entreprise dispose d'un <strong>référentiel standard</strong> permettant de capitaliser l'expérience acquise sur les projets.</li>
+              <li><strong>Niveau 4</strong> : gestion <strong>quantitative</strong> des processus (analyses statistiques pour détecter et maîtriser les problèmes).</li>
+              <li><strong>Niveau 5</strong> : <strong>optimisation permanente</strong> des processus à partir des analyses statistiques (amélioration continue).</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre1_Qualite.pdf</code>, p. 9–10.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2021-ex2" data-year="2021" data-theme="types">
+        <div class="q-top">
+          <div class="q-badges"><span class="badge badge-amber">2021</span><span class="badge badge-gray">Ex 2 · 4 pts</span><span class="badge badge-teal">Cycle en V</span></div>
+          <div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div>
+        </div>
+        <div class="q-statement">
+          Donner pour chaque phase du cycle de développement le type du test correspondant :
+          <ol class="sub-list">
+            <li>Analyse des besoins</li>
+            <li>Spécifications</li>
+            <li>Conception globale</li>
+            <li>Conception détaillée</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            1. Analyse des besoins → <strong>Test d'acceptation</strong> (recette) ·
+            2. Spécifications → <strong>Tests système</strong> (ou conformité) ·
+            3. Conception globale → <strong>Tests d'intégration</strong> ·
+            4. Conception détaillée → <strong>Tests unitaires</strong>.
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre1_Qualite.pdf</code>, p. 22 (voir schéma Cycle en V en haut de la page).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2021-ex3" data-year="2021" data-theme="hoare">
+        <div class="q-top">
+          <div class="q-badges"><span class="badge badge-amber">2021</span><span class="badge badge-gray">Ex 3 · 9 pts</span><span class="badge badge-amber">Triplets de Hoare</span></div>
+          <div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div>
+        </div>
+        <div class="q-statement">
+          Donner les valeurs des variables à la sortie des instructions pour que les triplets de Hoare suivants soient valides ? <em>(Répondre par oui ou non)</em> :
+          <ol class="sub-list">
+            <li><code>{a = 2} if a then x = a - 2 else x = 0 fi {x = ? ∧ a = ?}</code></li>
+            <li><code>{c = 3} if not c then x = c else x = -1 fi {x = ? ∧ c = ?}</code></li>
+            <li><code>{i = 0} while i &lt;= 10 do i := i + 3 done {i = ?}</code></li>
+            <li><code>{j = 1} while j &lt; 9 do j := j + 2 done {j = ?}</code></li>
+            <li><code>{Faux} z = 1 ; y = 1 {z = ? ∧ y = ?}</code></li>
+            <li><code>{Vrai} x = 0 ; y = 1 {x = ? ∧ y = ?}</code></li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="warn-box">
+            <strong class="lbl">ℹ️ Coquille d'énoncé signalée</strong>
+            La mention <em>« (Répondre par oui ou non) »</em> sur le sujet 2021 est un résidu de copier-coller : la consigne demande bien de <strong>compléter les valeurs des « ? »</strong>.
+          </div>
+          <div class="answer-box">
+            <strong class="lbl">Réponse attendue à l'examen</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;">
+              <table>
+                <thead><tr><th>#</th><th>Valeurs rendant le triplet valide</th><th>Trace détaillée</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td><strong><code>x = 0 ∧ a = 2</code></strong></td><td><code>a = 2 ≠ 0</code> (vrai) → branche <code>then</code> → <code>x = 2 − 2 = 0</code> ; <code>a</code> inchangé (<code>2</code>).</td></tr>
+                  <tr><td>2</td><td><strong><code>x = -1 ∧ c = 3</code></strong></td><td><code>c = 3 ≠ 0</code> donc <code>not c</code> = faux → branche <code>else</code> → <code>x = -1</code> ; <code>c</code> inchangé (<code>3</code>).</td></tr>
+                  <tr><td>3</td><td><strong><code>i = 12</code></strong></td><td><code>i : 0 → 3 → 6 → 9 → 12</code> (arrêt car <code>12 &lt;= 10</code> faux).</td></tr>
+                  <tr><td>4</td><td><strong><code>j = 9</code></strong></td><td><code>j : 1 → 3 → 5 → 7 → 9</code> (arrêt car <code>9 &lt; 9</code> faux).</td></tr>
+                  <tr><td>5</td><td><strong>Toutes valeurs (<code>z, y</code> quelconques)</strong></td><td>Précondition <strong><code>Faux</code></strong> ⇒ l'implication <code>Faux ⇒ Q</code> est <strong>toujours vraie</strong> (vacuité logique — même <code>z = 99, y = -5</code> rend le triplet valide !).</td></tr>
+                  <tr><td>6</td><td><strong><code>x = 0 ∧ y = 1</code></strong></td><td>Précondition <code>Vrai</code> → exécute <code>x = 0 ; y = 1</code> → <code>x = 0</code> et <code>y = 1</code>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="source-line">📚 Source : <code>Chapitre3MethodesFormelles.pdf</code>, p. 22–23 (slide 36/69 : <code>{faux} x = 0 ; y = 1 {x = 0 ∧ y = 2} ? oui</code>).</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Révision Master MP2L · Matière 1/8 : <strong>Assurance Qualité des Logiciels (QA)</strong> · <a href="index.html">Retour à l'accueil</a>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

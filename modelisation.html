@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4. Modélisation et Architecture logicielles — Examens corrigés MP2L</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-subject="mod">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">MP2L · M2</span>
+        <span>Modélisation &amp; Archi.</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a class="nav-link" href="index.html">← Accueil</a>
+        <a class="nav-link" href="qa.html">1. QA</a>
+        <a class="nav-link" href="cloud.html">2. Cloud</a>
+        <a class="nav-link" href="dos.html">3. DOS</a>
+        <a class="nav-link active" href="modelisation.html">4. Modélisation</a>
+        <a class="nav-link" href="android.html">5. Android</a>
+        <a class="nav-link" href="mldl.html">6. ML/DL</a>
+        <a class="nav-link" href="secu-app.html">7. Sécu App</a>
+        <a class="nav-link" href="secu-bd.html">8. Sécu BD</a>
+      </nav>
+      <button class="btn btn-sm" id="themeToggle" type="button">🌙 Sombre</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Priorité #4 · Jour 2 (Janvier 2027) · UE 13 · Coeff 2 · Mme Rania Mzid</span>
+      <h1>Modélisation et Architecture logicielles</h1>
+      <p>Correction intégrale des <strong>5 anciens examens (2022 → 2026)</strong> avec <strong>diagrammes UML vectoriels 2D (SVG)</strong>, refactorisations <strong>SOLID</strong> vérifiées, <strong>patrons GoF</strong> (Factory Method, Abstract Factory, Observer, Composite) et critique du brouillon étudiant 2023.</p>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>5 examens</strong><span>Principales 2022 → 2026</span></div>
+        <div class="stat-box"><strong>19 fiches</strong><span>100 % des exercices corrigés</span></div>
+        <div class="stat-box"><strong>7 UML SVG</strong><span>Classes, packages, séquence</span></div>
+        <div class="stat-box"><strong>GoF + SOLID</strong><span>Tombés dans 4/5 examens</span></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title">
+        <span>🎯 Votre progression sur cette matière</span>
+        <span class="badge badge-blue" id="subjectProgressText">0 / 19 maîtrisées (0 %)</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="subjectProgressBar"></div></div>
+    </section>
+
+    <!-- Synthèse des notions clés -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>🧠 Synthèse des notions clés (GoF, SOLID &amp; Styles architecturaux)</span>
+        <span class="badge badge-teal">Indispensables à l'examen</span>
+      </div>
+      <details class="summary-block" open>
+        <summary>1. Mémo rapide des Patrons GoF vus aux examens (4/5 sujets)</summary>
+        <div class="table-wrap" style="margin:0;">
+          <table>
+            <thead><tr><th>Patron GoF</th><th>Catégorie</th><th>Signal dans l'énoncé</th><th>Apparitions</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Factory Method</strong></td><td>Création</td><td>Classe créatrice abstraite (<code>Dialogue</code>) délègue l'instanciation d'un produit (<code>creerBouton()</code>) aux sous-classes.</td><td>2026 Ex2, 2025 Ex2.1</td></tr>
+              <tr><td><strong>Abstract Factory</strong></td><td>Création</td><td>Créer des <strong>familles de produits compatibles</strong> (moteur + roues, mesure + affichage + comm.) par marché (EU/US, CE/FDA).</td><td>2026 Ex3, 2024 Ex2, 2022 Ex2</td></tr>
+              <tr><td><strong>Observer</strong></td><td>Comportement</td><td>Notifier dynamiquement plusieurs canaux / abonnés (email, SMS, push) quand un événement survient sans modifier le sujet.</td><td>2025 Ex2.3–4</td></tr>
+              <tr><td><strong>Composite</strong></td><td>Structure</td><td>Arborescence hiérarchique tout/partie traitant uniformément feuille (<code>TacheElementaire</code>) et composite (<code>TacheComplexe</code>).</td><td>2023 Ex2</td></tr>
+              <tr><td><strong>Singleton</strong></td><td>Création</td><td>Une seule instance globale accessible via un point unique.</td><td>Cours (<code>Introduction + Singleton</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="summary-block">
+        <summary>2. Les 5 principes SOLID &amp; Architecture MVC / En couches</summary>
+        <div class="grid-2">
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead><tr><th>Lettre</th><th>Principe</th><th>Règle clé</th></tr></thead>
+              <tbody>
+                <tr><td><strong>S</strong></td><td><strong>SRP</strong> (Single Responsibility)</td><td>Une classe = <strong>une seule raison de changer</strong> (ex. séparer modèle métier vs persistance BD vs rapport).</td></tr>
+                <tr><td><strong>O</strong></td><td><strong>OCP</strong> (Open/Closed)</td><td>Ouvert à l'extension, fermé à la modification (ex. ajouter <code>DialogueMac</code> sans toucher <code>Dialogue</code>).</td></tr>
+                <tr><td><strong>L</strong></td><td><strong>LSP</strong> (Liskov Substitution)</td><td>Toute sous-classe doit être substituable à sa classe mère sans casser le contrat.</td></tr>
+                <tr><td><strong>I</strong></td><td><strong>ISP</strong> (Interface Segregation)</td><td>Préférer plusieurs petites interfaces ciblées plutôt qu'une grosse interface fourre-tout.</td></tr>
+                <tr><td><strong>D</strong></td><td><strong>DIP</strong> (Dependency Inversion)</td><td>Dépendre des <strong>abstractions</strong> (interfaces), pas des classes concrètes.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid-2" style="gap:0.65rem;">
+            <figure class="inline-figure" style="margin:0;" data-lightbox data-caption="Slide cours : Principes SOLID.pdf">
+              <img src="assets/img/mod/slide_solid.png" alt="Slide SOLID">
+              <figcaption><code>Principes SOLID.pdf</code></figcaption>
+            </figure>
+            <figure class="inline-figure" style="margin:0;" data-lightbox data-caption="Slide cours : Fcatory patterns-Observer.pdf">
+              <img src="assets/img/mod/slide_factory_observer.png" alt="Slide Factory Observer">
+              <figcaption><code>Fcatory patterns-Observer.pdf</code></figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Galerie photos des sujets -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>📷 Photos des sujets d'examen originaux + brouillon 2023 (cliquez pour zoomer)</span>
+        <span class="badge badge-gray">10 images</span>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card" data-lightbox data-caption="Modélisation 2026 Principale — Page 1/2"><img src="assets/img/mod/exam_mod_2026_p1.jpg" alt="Mod 2026 p1"><figcaption>2026 · p. 1/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Modélisation 2026 Principale — Page 2/2"><img src="assets/img/mod/exam_mod_2026_p2.jpg" alt="Mod 2026 p2"><figcaption>2026 · p. 2/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Modélisation 2025 Principale — Page 1/2"><img src="assets/img/mod/exam_mod_2025_p1.jpg" alt="Mod 2025 p1"><figcaption>2025 · p. 1/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Modélisation 2025 Principale — Page 2/2"><img src="assets/img/mod/exam_mod_2025_p2.jpg" alt="Mod 2025 p2"><figcaption>2025 · p. 2/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Modélisation 2024 Principale — Page 1/2"><img src="assets/img/mod/exam_mod_2024_p1.jpg" alt="Mod 2024 p1"><figcaption>2024 · p. 1/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Modélisation 2024 Principale — Page 2/2"><img src="assets/img/mod/exam_mod_2024_p2.jpg" alt="Mod 2024 p2"><figcaption>2024 · p. 2/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Modélisation 2023 Principale — Page 1/2"><img src="assets/img/mod/exam_mod_2023_p1.jpg" alt="Mod 2023 p1"><figcaption>2023 · p. 1/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Modélisation 2023 Principale — Page 2/2 (Composite)"><img src="assets/img/mod/exam_mod_2023_p2.jpg" alt="Mod 2023 p2"><figcaption>2023 · p. 2/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Modélisation 2022 Principale (photo double page)"><img src="assets/img/mod/exam_mod_2022.jpg" alt="Mod 2022"><figcaption>2022 · Principale</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Brouillon étudiant fourni : diagramme de classe.jpg (Examen 2023 Bibliothèque)"><img src="assets/img/mod/exam_mod_2023_brouillon.jpg" alt="Brouillon 2023"><figcaption>Brouillon 2023 (critiqué)</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Filtres -->
+    <div class="filter-bar" role="region" aria-label="Filtres Modélisation">
+      <div class="filter-row">
+        <input type="search" class="search-input" id="searchInput" placeholder="🔎 Rechercher (ex : Factory, Abstract Factory, Observer, Composite, SOLID, SRP, MVC, agile, anti-pattern, UML...)">
+        <button class="btn btn-sm" id="hideAllBtn" type="button">🙈 Masquer réponses</button>
+        <button class="btn btn-sm btn-primary" id="showAllBtn" type="button">👁 Tout afficher</button>
+        <button class="btn btn-sm" id="resetFiltersBtn" type="button">↺ Réinitialiser</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Année :</strong>
+        <button class="chip active" data-filter-year="all" type="button">Toutes</button>
+        <button class="chip" data-filter-year="2026" type="button">2026</button>
+        <button class="chip" data-filter-year="2025" type="button">2025</button>
+        <button class="chip" data-filter-year="2024" type="button">2024</button>
+        <button class="chip" data-filter-year="2023" type="button">2023</button>
+        <button class="chip" data-filter-year="2022" type="button">2022</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Thème :</strong>
+        <button class="chip active" data-filter-theme="all" type="button">Tous</button>
+        <button class="chip" data-filter-theme="archi" type="button">Styles archi / Agile</button>
+        <button class="chip" data-filter-theme="patterns" type="button">Patrons GoF</button>
+        <button class="chip" data-filter-theme="solid" type="button">SOLID</button>
+        <button class="chip" data-filter-theme="uml" type="button">UML (Classes / Seq / Pkg)</button>
+      </div>
+      <div class="filter-row" style="justify-content:space-between;">
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+          <strong style="font-size:0.8rem; color:var(--muted);">Statut :</strong>
+          <button class="chip active" data-filter-status="all" type="button">Toutes</button>
+          <button class="chip" data-filter-status="todo" type="button">À faire</button>
+          <button class="chip" data-filter-status="review" type="button">À revoir</button>
+          <button class="chip" data-filter-status="ok" type="button">Maîtrisées</button>
+        </div>
+        <span style="font-size:0.8rem; font-weight:700; color:var(--primary);" id="filterCount">19 / 19 fiche(s) affichée(s)</span>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState">Aucune question ne correspond à vos filtres.</div>
+
+    <!-- ==================== EXAMEN 2026 ==================== -->
+    <section class="exam-group" id="exam-2026">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 15 janvier 2026</h2>
+          <div class="sub">Source : <code>Exams M2/exams m2 25-26.pdf</code> (p. 18–19) · Durée 1h30 · Ex1 (5) + Ex2 (9) + Ex3 (6) = 20 pts</div>
+        </div>
+        <span class="badge badge-blue">2026 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2026-ex1" data-year="2026" data-theme="archi">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 1 · 5 pts</span><span class="badge badge-teal">Styles architecturaux</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Indiquez et justifiez le style architectural recommandé pour chaque situation :<br>
+          <strong>Situation 1 (2,5 pts) :</strong> Startup, MVP réservation en 3 mois, 3 développeurs, livrer vite, itérer fréquemment, possibilité de découpage futur.<br>
+          <strong>Situation 2 (2,5 pts) :</strong> Grande plateforme e-commerce internationale, plusieurs équipes en parallèle (catalogue, panier, paiement, recherche), pics saisonniers, autonomie des équipes.
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ul>
+              <li><strong>Situation 1 → Monolithe modulaire (architecture en couches structurée par modules métier) :</strong> pour 3 développeurs et un délai de 3 mois, un monolithe modulaire évite la complexité distribuée (réseau, déploiement, observabilité), accélère les itérations et le débogage, et ses frontières de modules bien définies permettent d'extraire facilement des microservices plus tard si le produit grandit.</li>
+              <li><strong>Situation 2 → Architecture Microservices :</strong> chaque domaine métier (Catalogue, Panier, Paiement, Recherche) devient un service autonome, développé et déployé indépendamment par une équipe dédiée (conforme à la loi de Conway). Permet une <strong>scalabilité ciblée</strong> (ex. scaler uniquement Paiement/Recherche lors des pics saisonniers), l'autonomie technologique et la résilience.</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>Architecture_logicielle___Les modéles darchitectures.pdf</code> &amp; <code>Introduction--AL--Rania.pdf</code> (complément <em>monolithe modulaire</em>).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex2-q1" data-year="2026" data-theme="uml">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 2 · Q1 (3 pts)</span><span class="badge badge-teal">UML Classes</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Code fourni : <code>interface Action</code>, <code>abstract class Dialogue</code> (méthodes <code>creerBouton()</code>, <code>afficher()</code>, <code>fermerDialogue()</code>), <code>interface Bouton</code>, classes <code>BoutonWindows</code> et <code>BoutonHTML</code>.<br><strong>Question 1 :</strong> Réaliser le diagramme UML de classes correspondant à ce code.</div>
+        <div class="q-answer-wrap">
+          <div class="inline-figure">
+            <svg viewBox="0 0 680 310" width="680" role="img" aria-label="Diagramme UML Dialogue Bouton Action">
+              <defs>
+                <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M 1 1 L 11 6 L 1 11 z" fill="#fff" stroke="#0f172a" stroke-width="1.5"/></marker>
+                <marker id="openArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#0f172a" stroke-width="1.5"/></marker>
+              </defs>
+              <!-- Dialogue -->
+              <g font-size="11" font-family="system-ui, sans-serif">
+                <rect x="20" y="30" width="210" height="96" rx="4" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+                <line x1="20" y1="62" x2="230" y2="62" stroke="#1e3a8a"/>
+                <text x="125" y="45" text-anchor="middle" font-size="9.5" fill="#1e40af">&laquo;abstract&raquo;</text>
+                <text x="125" y="57" text-anchor="middle" font-weight="700" font-style="italic" fill="#0f172a">Dialogue</text>
+                <text x="30" y="79" font-style="italic">+ creerBouton(): Bouton</text>
+                <text x="30" y="96">+ afficher(): void</text>
+                <text x="30" y="113"># fermerDialogue(): void</text>
+
+                <!-- Bouton interface -->
+                <rect x="330" y="30" width="210" height="80" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+                <line x1="330" y1="62" x2="540" y2="62" stroke="#15803d"/>
+                <text x="435" y="45" text-anchor="middle" font-size="9.5" fill="#166534">&laquo;interface&raquo;</text>
+                <text x="435" y="57" text-anchor="middle" font-weight="700" fill="#0f172a">Bouton</text>
+                <text x="340" y="80">+ afficher(): void</text>
+                <text x="340" y="97">+ ajouterAction(a: Action): void</text>
+
+                <!-- Action interface -->
+                <rect x="570" y="185" width="98" height="68" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+                <line x1="570" y1="217" x2="668" y2="217" stroke="#b45309"/>
+                <text x="619" y="200" text-anchor="middle" font-size="9" fill="#92400e">&laquo;interface&raquo;</text>
+                <text x="619" y="212" text-anchor="middle" font-weight="700" fill="#0f172a">Action</text>
+                <text x="577" y="236" font-size="10">+ executer()</text>
+
+                <!-- BoutonWindows -->
+                <rect x="240" y="190" width="145" height="72" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+                <line x1="240" y1="214" x2="385" y2="214" stroke="#334155"/>
+                <text x="312" y="206" text-anchor="middle" font-weight="700">BoutonWindows</text>
+                <text x="248" y="232" font-size="10">+ afficher()</text>
+                <text x="248" y="248" font-size="10">+ ajouterAction(Action)</text>
+
+                <!-- BoutonHTML -->
+                <rect x="405" y="190" width="145" height="72" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+                <line x1="405" y1="214" x2="550" y2="214" stroke="#334155"/>
+                <text x="477" y="206" text-anchor="middle" font-weight="700">BoutonHTML</text>
+                <text x="413" y="232" font-size="10">+ afficher()</text>
+                <text x="413" y="248" font-size="10">+ ajouterAction(Action)</text>
+
+                <!-- Anonymous note -->
+                <rect x="20" y="195" width="190" height="58" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-dasharray="4 3"/>
+                <text x="30" y="213" font-size="10" font-weight="700" fill="#9a3412">Classe anonyme dans afficher()</text>
+                <text x="30" y="229" font-size="9.5" fill="#7c2d12">implémente Action et appelle</text>
+                <text x="30" y="242" font-size="9.5" fill="#7c2d12">fermerDialogue()</text>
+              </g>
+              <!-- Arrows -->
+              <line x1="230" y1="70" x2="328" y2="70" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#openArr)"/>
+              <text x="279" y="63" text-anchor="middle" font-size="9.5" fill="var(--muted)">&laquo;creates/uses&raquo;</text>
+
+              <line x1="312" y1="190" x2="405" y2="112" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#tri)"/>
+              <line x1="477" y1="190" x2="455" y2="112" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#tri)"/>
+
+              <line x1="540" y1="78" x2="619" y2="183" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#openArr)"/>
+              <text x="605" y="128" font-size="9.5" fill="var(--muted)">&laquo;uses&raquo;</text>
+
+              <line x1="125" y1="126" x2="125" y2="195" stroke="#ea580c" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <path d="M 125 253 L 125 288 L 619 288 L 619 255" fill="none" stroke="#ea580c" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#tri)"/>
+            </svg>
+            <figcaption>Diagramme UML fidèle au code de l'énoncé 2026 Ex 2 (sans inventer les sous-classes <code>DialogueWindows</code>/<code>DialogueHTML</code> qui n'existent pas dans l'extrait ; à ajouter en Q3 pour montrer l'extension Factory Method !).</figcaption>
+          </div>
+          <div class="source-line">📚 Source : code de l'examen <code>exams m2 25-26.pdf</code> p. 18–19.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex2-q2" data-year="2026" data-theme="solid">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 2 · Q2 (3 pts)</span><span class="badge badge-teal">Analyse SOLID</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>Question 2 :</strong> Analyser si le code respecte les principes <strong>SOLID</strong> de bonne conception et justifier votre réponse.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue (analyse principe par principe)</strong>
+            <ul>
+              <li><strong>SRP (Single Responsibility) — globalement respecté</strong> (nuance : <code>Dialogue</code> gère la logique du dialogue ; l'instanciation concrète est déléguée via <code>creerBouton()</code>. <em>Nuance :</em> la liaison de l'action de fermeture pourrait être externalisée si la logique devient complexe).</li>
+              <li><strong>OCP (Open/Closed) — RESPECTÉ :</strong> pour ajouter un nouveau type de bouton (ex. <code>BoutonMac</code>) et son dialogue (<code>DialogueMac</code>), il suffit d'<em>étendre</em> <code>Bouton</code> et <code>Dialogue</code> sans modifier le code existant.</li>
+              <li><strong>LSP (Liskov Substitution) — RESPECTÉ :</strong> <code>BoutonWindows</code> et <code>BoutonHTML</code> sont interchangeables partout où un <code>Bouton</code> est attendu.</li>
+              <li><strong>ISP (Interface Segregation) — RESPECTÉ :</strong> <code>Action</code> (1 méthode) et <code>Bouton</code> (2 méthodes) sont courtes, ciblées et cohérentes.</li>
+              <li><strong>DIP (Dependency Inversion) — RESPECTÉ :</strong> <code>Dialogue.afficher()</code> dépend uniquement des abstractions <code>Bouton</code> et <code>Action</code>, jamais de <code>BoutonWindows</code> ou <code>BoutonHTML</code>.</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>Principes SOLID.pdf</code> &amp; <code>Correction activité SOLID.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex2-q3" data-year="2026" data-theme="patterns">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 2 · Q3 (3 pts)</span><span class="badge badge-teal">Factory Method</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>Question 3 :</strong> Identifier le patron de conception utilisé dans ce code et expliquer comment il est appliqué.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            Il s'agit du patron de création <strong>Factory Method (Fabrique)</strong>.<br>
+            <strong>Application dans le code :</strong>
+            <ul>
+              <li><strong>Creator</strong> : <code>abstract class Dialogue</code> déclare la méthode fabrique abstraite <code>creerBouton(): Bouton</code> et l'utilise dans <code>afficher()</code> sans connaître la classe concrète créée.</li>
+              <li><strong>Product</strong> : <code>interface Bouton</code> définit le contrat commun des objets créés.</li>
+              <li><strong>ConcreteProducts</strong> : <code>BoutonWindows</code> et <code>BoutonHTML</code> implémentent <code>Bouton</code>.</li>
+              <li><strong>ConcreteCreators (à ajouter à l'usage)</strong> : ex. <code>DialogueWindows</code> retournant <code>new BoutonWindows()</code> et <code>DialogueHTML</code> retournant <code>new BoutonHTML()</code>.</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>Fcatory patterns-Observer.pdf</code> &amp; <code>Factory pattern Exemple--Exeercice 1 activité.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex3-q1" data-year="2026" data-theme="patterns">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 3 · Q1 (2 pts)</span><span class="badge badge-teal">Abstract Factory</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Application de dispositifs médicaux (module de mesure, unité d'affichage, module de communication) variant selon le marché (Europe/CE vs États-Unis/FDA). Créer les composants sans connaître leurs classes concrètes et faciliter l'ajout de nouveaux marchés sans modifier le code existant.<br><strong>Question 1 :</strong> Quel patron est le plus adapté ? Justifier.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            Le patron <strong>Abstract Factory (Fabrique Abstraite)</strong>.<br>
+            <strong>Justification :</strong> il s'agit de créer des <strong>familles complètes d'objets liés et cohérents</strong> (<em>Mesure + Affichage + Communication</em> spécifiques à un même marché réglementaire : CE ou FDA) sans coupler le code client aux classes concrètes. Ajouter un nouveau marché (ex. Japon) consiste uniquement à créer une nouvelle fabrique concrète (respect d'<strong>OCP</strong> et <strong>DIP</strong>).
+          </div>
+          <div class="source-line">📚 Source : <code>Fcatory patterns-Observer.pdf</code> (comparaison Factory Method vs Abstract Factory).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex3-q2" data-year="2026" data-theme="patterns,uml">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 3 · Q2 (4 pts)</span><span class="badge badge-teal">UML Abstract Factory</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>Question 2 :</strong> Proposer un diagramme de classes modélisant le système de dispositifs médicaux (Europe/CE &amp; USA/FDA).</div>
+        <div class="q-answer-wrap">
+          <div class="inline-figure">
+            <svg viewBox="0 0 700 285" width="700" role="img" aria-label="Abstract Factory Dispositifs médicaux CE et FDA">
+              <defs>
+                <marker id="tri2" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1 1 L 11 6 L 1 11 z" fill="#fff" stroke="#0f172a" stroke-width="1.4"/></marker>
+                <marker id="openArr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#b45309" stroke-width="1.5"/></marker>
+              </defs>
+              <g font-size="10" font-family="system-ui, sans-serif">
+                <!-- Abstract Factory -->
+                <rect x="20" y="18" width="225" height="90" rx="4" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+                <line x1="20" y1="46" x2="245" y2="46" stroke="#1e3a8a"/>
+                <text x="132" y="31" text-anchor="middle" font-size="9" fill="#1e40af">&laquo;interface&raquo;</text>
+                <text x="132" y="42" text-anchor="middle" font-weight="700" fill="#0f172a">DispositifFactory</text>
+                <text x="28" y="63">+ creerMesure(): ModuleMesure</text>
+                <text x="28" y="79">+ creerAffichage(): UniteAffichage</text>
+                <text x="28" y="95">+ creerComm(): ModuleComm</text>
+
+                <!-- Concrete Factories -->
+                <rect x="10" y="160" width="120" height="58" rx="4" fill="#f1f5f9" stroke="#334155"/>
+                <text x="70" y="180" text-anchor="middle" font-weight="700">EuropeCEFactory</text>
+                <text x="70" y="198" text-anchor="middle" font-size="9" fill="var(--muted)">crée produits CE</text>
+
+                <rect x="142" y="160" width="120" height="58" rx="4" fill="#f1f5f9" stroke="#334155"/>
+                <text x="202" y="180" text-anchor="middle" font-weight="700">USAFDAFactory</text>
+                <text x="202" y="198" text-anchor="middle" font-size="9" fill="var(--muted)">crée produits FDA</text>
+
+                <!-- 3 Product Interfaces -->
+                <rect x="305" y="18" width="118" height="44" rx="4" fill="#dcfce7" stroke="#15803d"/>
+                <text x="364" y="33" text-anchor="middle" font-size="8.5" fill="#166534">&laquo;interface&raquo;</text>
+                <text x="364" y="48" text-anchor="middle" font-weight="700">ModuleMesure</text>
+
+                <rect x="438" y="18" width="118" height="44" rx="4" fill="#dcfce7" stroke="#15803d"/>
+                <text x="497" y="33" text-anchor="middle" font-size="8.5" fill="#166534">&laquo;interface&raquo;</text>
+                <text x="497" y="48" text-anchor="middle" font-weight="700">UniteAffichage</text>
+
+                <rect x="571" y="18" width="118" height="44" rx="4" fill="#dcfce7" stroke="#15803d"/>
+                <text x="630" y="33" text-anchor="middle" font-size="8.5" fill="#166534">&laquo;interface&raquo;</text>
+                <text x="630" y="48" text-anchor="middle" font-weight="700">ModuleComm</text>
+
+                <!-- Concrete Products CE -->
+                <rect x="305" y="110" width="118" height="34" rx="4" fill="#f1f5f9" stroke="#334155"/><text x="364" y="131" text-anchor="middle">MesureCE</text>
+                <rect x="438" y="110" width="118" height="34" rx="4" fill="#f1f5f9" stroke="#334155"/><text x="497" y="131" text-anchor="middle">AffichageEU</text>
+                <rect x="571" y="110" width="118" height="34" rx="4" fill="#f1f5f9" stroke="#334155"/><text x="630" y="131" text-anchor="middle">CommEU</text>
+
+                <!-- Concrete Products FDA -->
+                <rect x="305" y="165" width="118" height="34" rx="4" fill="#f1f5f9" stroke="#334155"/><text x="364" y="186" text-anchor="middle">MesureFDA</text>
+                <rect x="438" y="165" width="118" height="34" rx="4" fill="#f1f5f9" stroke="#334155"/><text x="497" y="186" text-anchor="middle">AffichageUS</text>
+                <rect x="571" y="165" width="118" height="34" rx="4" fill="#f1f5f9" stroke="#334155"/><text x="630" y="186" text-anchor="middle">CommUS</text>
+
+                <!-- Client -->
+                <rect x="385" y="232" width="220" height="40" rx="4" fill="#fef3c7" stroke="#b45309"/>
+                <text x="495" y="250" text-anchor="middle" font-weight="700" fill="#92400e">DispositifMedical (Client)</text>
+                <text x="495" y="264" text-anchor="middle" font-size="9" fill="#78350f">utilise uniquement les interfaces</text>
+              </g>
+              <!-- Realizations -->
+              <line x1="70" y1="160" x2="110" y2="110" stroke="#0f172a" stroke-dasharray="4 3" marker-end="url(#tri2)"/>
+              <line x1="202" y1="160" x2="155" y2="110" stroke="#0f172a" stroke-dasharray="4 3" marker-end="url(#tri2)"/>
+              <line x1="364" y1="110" x2="364" y2="64" stroke="#0f172a" stroke-dasharray="4 3" marker-end="url(#tri2)"/>
+              <line x1="497" y1="110" x2="497" y2="64" stroke="#0f172a" stroke-dasharray="4 3" marker-end="url(#tri2)"/>
+              <line x1="630" y1="110" x2="630" y2="64" stroke="#0f172a" stroke-dasharray="4 3" marker-end="url(#tri2)"/>
+              <path d="M 305 182 L 292 182 L 292 40 L 303 40" fill="none" stroke="#0f172a" stroke-dasharray="4 3" marker-end="url(#tri2)"/>
+              <path d="M 438 182 L 428 182 L 428 40 L 436 40" fill="none" stroke="#0f172a" stroke-dasharray="4 3" marker-end="url(#tri2)"/>
+              <path d="M 571 182 L 561 182 L 561 40 L 569 40" fill="none" stroke="#0f172a" stroke-dasharray="4 3" marker-end="url(#tri2)"/>
+              <!-- Client -> Factory -->
+              <path d="M 385 252 L 270 252 L 270 80 L 247 80" fill="none" stroke="#b45309" stroke-width="1.4" marker-end="url(#openArr2)"/>
+            </svg>
+            <figcaption>Patron <strong>Abstract Factory</strong> appliqué aux dispositifs médicaux (même structure que <code>2024 Ex 2</code> &amp; <code>2022 Ex 2</code> sur les voitures EU/US !).</figcaption>
+          </div>
+          <div class="source-line">📚 Source : <code>Fcatory patterns-Observer.pdf</code>.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2025 ==================== -->
+    <section class="exam-group" id="exam-2025">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 16 janvier 2025</h2>
+          <div class="sub">Source : <code>Exams M2/Modilisation ✅/dv 2025 -1.jpeg</code> &amp; <code>dv 2025 -2.jpeg</code> · Ex1 (6) + Ex2 (8) + Ex3 (6) = 20 pts</div>
+        </div>
+        <span class="badge badge-blue">2025 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2025-ex1" data-year="2025" data-theme="archi">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 1 · 6 pts</span><span class="badge badge-teal">Archi / Agile</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          1. Expliquer les <strong>anti-patterns</strong>. Donner un exemple d'anti-pattern architectural et son principe. (2 pts)<br>
+          2. En agile, l'architecture est à la fois <strong>intentionnelle et émergente</strong>. Expliquer. (2 pts)<br>
+          3. Comment évaluer la <strong>qualité</strong> d'une architecture logicielle tout au long du projet ? (2 pts)
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Anti-pattern</strong> : solution fréquemment adoptée qui paraît séduisante au départ mais produit à terme des conséquences négatives (dette technique, rigidité, maintenance difficile). <strong>Exemple :</strong> <em>Big Ball of Mud</em> (absence de structure, couplage fort généralisé) ou <em>Spaghetti Code</em> / <em>God Object</em> (une classe/module central qui fait tout).</li>
+              <li><strong>Intentionnelle</strong> : on définit dès le début une vision et des décisions structurantes (ex. styles, couches, sécurité, scalabilité — le « juste assez » d'architecture). <strong>Émergente</strong> : les détails architecturaux évoluent et s'affinent au fil des sprints à mesure que les besoins se précisent, par refactoring continu.</li>
+              <li><strong>Évaluation continue :</strong> revues d'architecture par les pairs, analyse des attributs de qualité (performance, sécurité, maintenabilité, scalabilité — ex. méthode <strong>ATAM</strong>), métriques statiques (couplage, cohésion, complexité cyclomatique, SonarQube), tests d'architecture automatisés et boucles de feedback/tests de charge réguliers.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Introduction--AL--Rania.pdf</code> &amp; <code>Architecture_logicielle___Les modéles darchitectures.pdf</code> (complément <em>ATAM / SonarQube</em>).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex2-q1-2" data-year="2025" data-theme="patterns,uml">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 2 · Q1–Q2 (4 pts)</span><span class="badge badge-teal">Factory Method</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Commandes de plusieurs types (<code>CommandeStandard</code>, <code>CommandeExpress</code> avec frais supplémentaires), choisies dynamiquement sans connaître les détails de création.<br>1. Patron adapté + justification. 2. Diagramme de classes UML.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <strong>Patron : Factory Method (ou Simple Factory).</strong> Permet de déléguer la création des objets <code>Commande</code> concrètes à une fabrique, afin de découpler l'application cliente des classes <code>CommandeStandard</code> et <code>CommandeExpress</code> et de faciliter l'ajout de nouveaux types (ex. <code>CommandeInternationale</code>) sans modifier le code client.
+          </div>
+          <div class="inline-figure">
+            <svg viewBox="0 0 600 185" width="600" role="img" aria-label="Factory Method Commande">
+              <defs>
+                <marker id="tri3" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1 1 L 11 6 L 1 11 z" fill="#fff" stroke="#0f172a" stroke-width="1.4"/></marker>
+                <marker id="openArr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#0f172a" stroke-width="1.5"/></marker>
+              </defs>
+              <g font-size="10.5" font-family="system-ui, sans-serif">
+                <rect x="20" y="18" width="210" height="58" rx="4" fill="#dbeafe" stroke="#1e3a8a"/>
+                <text x="125" y="34" text-anchor="middle" font-size="9" fill="#1e40af">&laquo;abstract&raquo;</text>
+                <text x="125" y="47" text-anchor="middle" font-weight="700" font-style="italic">CommandeFactory</text>
+                <text x="30" y="65" font-style="italic">+ creerCommande(): Commande</text>
+
+                <rect x="10" y="118" width="120" height="44" rx="4" fill="#f1f5f9" stroke="#334155"/><text x="70" y="144" text-anchor="middle" font-weight="700" font-size="9.5">StandardFactory</text>
+                <rect x="142" y="118" width="120" height="44" rx="4" fill="#f1f5f9" stroke="#334155"/><text x="202" y="144" text-anchor="middle" font-weight="700" font-size="9.5">ExpressFactory</text>
+
+                <rect x="340" y="18" width="220" height="58" rx="4" fill="#dcfce7" stroke="#15803d"/>
+                <text x="450" y="34" text-anchor="middle" font-size="9" fill="#166534">&laquo;interface&raquo;</text>
+                <text x="450" y="47" text-anchor="middle" font-weight="700">Commande</text>
+                <text x="350" y="65">+ calculerTotal(): double</text>
+
+                <rect x="315" y="118" width="130" height="44" rx="4" fill="#f1f5f9" stroke="#334155"/><text x="380" y="144" text-anchor="middle" font-weight="700" font-size="9.5">CommandeStandard</text>
+                <rect x="458" y="118" width="130" height="44" rx="4" fill="#f1f5f9" stroke="#334155"/><text x="523" y="144" text-anchor="middle" font-weight="700" font-size="9.5">CommandeExpress</text>
+              </g>
+              <line x1="230" y1="47" x2="338" y2="47" stroke="#0f172a" stroke-dasharray="5 3" marker-end="url(#openArr3)"/>
+              <line x1="70" y1="118" x2="105" y2="78" stroke="#0f172a" marker-end="url(#tri3)"/>
+              <line x1="202" y1="118" x2="155" y2="78" stroke="#0f172a" marker-end="url(#tri3)"/>
+              <line x1="380" y1="118" x2="430" y2="78" stroke="#0f172a" stroke-dasharray="4 3" marker-end="url(#tri3)"/>
+              <line x1="523" y1="118" x2="475" y2="78" stroke="#0f172a" stroke-dasharray="4 3" marker-end="url(#tri3)"/>
+            </svg>
+            <figcaption>Patron <strong>Factory Method</strong> — Création dynamique de commandes.</figcaption>
+          </div>
+          <div class="source-line">📚 Source : <code>Fcatory patterns-Observer.pdf</code> &amp; <code>Activité Patterns.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex2-q3-4" data-year="2025" data-theme="patterns,uml">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 2 · Q3–Q4 (4 pts)</span><span class="badge badge-teal">Observer</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Notifier l'utilisateur via email, SMS ou push lorsqu'une commande est créée, en ajoutant/retirant dynamiquement des canaux sans modifier la logique existante.<br>3. Patron adapté + justification. 4. Diagramme de classes UML.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <strong>Patron : Observer (Observateur).</strong> Définit une relation un-à-plusieurs entre un <em>Sujet</em> (<code>GestionCommande</code>) et des <em>Observateurs</em> (<code>NotificationObserver</code>). On peut abonner (<code>attach</code>) ou désabonner (<code>detach</code>) dynamiquement des canaux (email, SMS, push) et notifier tout le monde via <code>notifyObservers()</code> sans toucher au cœur métier.
+          </div>
+          <div class="inline-figure">
+            <svg viewBox="0 0 640 190" width="640" role="img" aria-label="Patron Observer Notifications">
+              <defs>
+                <marker id="tri4" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1 1 L 11 6 L 1 11 z" fill="#fff" stroke="#0f172a" stroke-width="1.4"/></marker>
+                <marker id="openArr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#0f172a" stroke-width="1.5"/></marker>
+              </defs>
+              <g font-size="10" font-family="system-ui, sans-serif">
+                <rect x="20" y="20" width="230" height="92" rx="4" fill="#dbeafe" stroke="#1e3a8a"/>
+                <line x1="20" y1="44" x2="250" y2="44" stroke="#1e3a8a"/>
+                <text x="135" y="36" text-anchor="middle" font-weight="700">GestionCommande (Subject)</text>
+                <text x="30" y="61">- observers: List&lt;Observer&gt;</text>
+                <text x="30" y="77">+ ajouterObserver(o: Observer)</text>
+                <text x="30" y="92">+ retirerObserver(o: Observer)</text>
+                <text x="30" y="106">+ notifierObservers(c: Commande)</text>
+
+                <rect x="360" y="20" width="220" height="60" rx="4" fill="#dcfce7" stroke="#15803d"/>
+                <line x1="360" y1="48" x2="580" y2="48" stroke="#15803d"/>
+                <text x="470" y="33" text-anchor="middle" font-size="9" fill="#166534">&laquo;interface&raquo;</text>
+                <text x="470" y="44" text-anchor="middle" font-weight="700">Observer</text>
+                <text x="370" y="67">+ notifier(c: Commande): void</text>
+
+                <rect x="290" y="128" width="110" height="40" rx="4" fill="#f1f5f9" stroke="#334155"/><text x="345" y="152" text-anchor="middle" font-weight="700" font-size="9.5">EmailNotifier</text>
+                <rect x="415" y="128" width="110" height="40" rx="4" fill="#f1f5f9" stroke="#334155"/><text x="470" y="152" text-anchor="middle" font-weight="700" font-size="9.5">SMSNotifier</text>
+                <rect x="540" y="128" width="90" height="40" rx="4" fill="#f1f5f9" stroke="#334155"/><text x="585" y="152" text-anchor="middle" font-weight="700" font-size="9.5">PushNotifier</text>
+              </g>
+              <line x1="250" y1="50" x2="358" y2="50" stroke="#0f172a" stroke-width="1.5" marker-end="url(#openArr4)"/>
+              <text x="304" y="43" text-anchor="middle" font-size="9.5">0..*</text>
+              <line x1="345" y1="128" x2="430" y2="82" stroke="#0f172a" stroke-dasharray="4 3" marker-end="url(#tri4)"/>
+              <line x1="470" y1="128" x2="470" y2="82" stroke="#0f172a" stroke-dasharray="4 3" marker-end="url(#tri4)"/>
+              <line x1="585" y1="128" x2="510" y2="82" stroke="#0f172a" stroke-dasharray="4 3" marker-end="url(#tri4)"/>
+            </svg>
+            <figcaption>Patron <strong>Observer</strong> appliqué aux canaux de notification.</figcaption>
+          </div>
+          <div class="source-line">📚 Source : <code>Fcatory patterns-Observer.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex3" data-year="2025" data-theme="solid">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 3 · 6 pts</span><span class="badge badge-teal">SOLID / SRP</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Classe <code>Vehicle</code> contenant : données (<code>model</code>, <code>year</code>), <code>ComuputeMaintenanceCost(int current)</code> et <code>generateReport(int current)</code>.<br>
+          1. Expliquer SRP (1,5 pt). 2. Est-il respecté ? Justifier (1,5 pt). 3. Refactoriser en Java (3 pts).
+        </div>
+        <div class="q-answer-wrap">
+          <div class="warn-box"><strong class="lbl">🐛 Coquilles / bug repérés dans l'énoncé 2025 Ex 3</strong>
+            <code>else if (make.equals("Ford"))</code> utilise une variable <strong><code>make</code> non déclarée</strong> (à remplacer par <code>model</code>) ; fautes de frappe <code>"Peugeoat"</code> → <code>"Peugeot"</code> et <code>ComuputeMaintenanceCost</code> → <code>computeMaintenanceCost</code>.</div>
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <p style="margin:0 0 0.3rem;"><strong>1. SRP :</strong> une classe ne doit avoir qu'<strong>une seule responsabilité</strong> (c.-à-d. une seule raison de changer).</p>
+            <p style="margin:0 0 0.3rem;"><strong>2. NON, violé :</strong> <code>Vehicle</code> cumule <strong>3 responsabilités</strong> distinctes : ① stocker les données métier (<code>model</code>, <code>year</code>) ; ② calculer le coût de maintenance (logique métier tarifaire) ; ③ formater/générer le rapport (présentation).</p>
+            <p style="margin:0 0 0.25rem;"><strong>3. Refactorisation Java (3 classes distinctes) :</strong></p>
+            <pre><code>// 1. Modèle de données pur
+public class Vehicle {
+    private String model;
+    private int year;
+    public Vehicle(String model, int year) { this.model = model; this.year = year; }
+    public String getModel() { return model; }
+    public int getYear() { return year; }
+}
+
+// 2. Calcul du coût de maintenance
+public class MaintenanceCostCalculator {
+    public double computeMaintenanceCost(Vehicle v, int current) {
+        String model = v.getModel();
+        if ("Peugeot".equals(model)) return (current - v.getYear()) * 0.1;
+        if ("Ford".equals(model))    return (current - v.getYear()) * 0.15;
+        return (current - v.getYear()) * 0.2;
+    }
+}
+
+// 3. Génération du rapport
+public class VehicleReportGenerator {
+    private final MaintenanceCostCalculator calculator = new MaintenanceCostCalculator();
+    public String generateReport(Vehicle v, int current) {
+        double cost = calculator.computeMaintenanceCost(v, current);
+        return v.getYear() + " " + v.getModel() + ", Maintenance Cost: " + cost;
+    }
+}</code></pre>
+          </div>
+          <div class="source-line">📚 Source : <code>Principes SOLID.pdf</code> &amp; <code>Correction activité SOLID.pdf</code>.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2024 ==================== -->
+    <section class="exam-group" id="exam-2024">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 13 janvier 2024</h2>
+          <div class="sub">Source : <code>Modélisation et Architecture logicielles-Principale-2024.pdf</code> (2 p.) · Ex1 (9) + Ex2 (6) + Ex3 (5) = 20 pts</div>
+        </div>
+        <span class="badge badge-blue">2024 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2024-ex1" data-year="2024" data-theme="archi">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 1 · 9 pts</span><span class="badge badge-teal">Architecture</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          1. Architecture agile : intentionnelle et émergente. (2 pts)<br>
+          2. Comment l'absence de définition claire de l'architecture affecte-t-elle la productivité ? (2 pts)<br>
+          3. Architecture en couches : principe + 2 avantages. (3 pts)<br>
+          4. Intérêt de séparer la création des objets de leur utilisation. (2 pts)
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li>Voir <code>2025 Ex 1 Q2</code> : vision initiale structurante (intentionnelle) + affinement itératif à chaque sprint (émergente).</li>
+              <li>Forte dette technique, effets de bord (bugs en cascade à chaque modification), code dupliqué, difficulté à travailler en parallèle, baisse continue de la vélocité et coûts de maintenance explosifs.</li>
+              <li><strong>Principe :</strong> découper le système en couches horizontales indépendantes (Présentation → Métier/Service → Accès données/Persistance) où chaque couche n'interagit qu'avec la couche immédiatement inférieure.<br><strong>2 avantages :</strong> ① <em>Maintenabilité / évolutivité</em> (changer la BD ou l'UI sans impacter le métier) ; ② <em>Réutilisabilité &amp; testabilité</em> (tests unitaires par couche avec mocks).</li>
+              <li>Réduit le couplage fort (le client ne dépend que d'interfaces), facilite le changement d'implémentation, la testabilité (injection de mocks), le respect de <strong>DIP / OCP</strong> et la réutilisation (principe des patrons de création GoF).</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Architecture_logicielle___Les modéles darchitectures.pdf</code> &amp; <code>Patrons de conception - Introduction + Singleton.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex2" data-year="2024" data-theme="patterns,uml">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 2 · 6 pts</span><span class="badge badge-teal">Abstract Factory</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Assemblage de voitures pour marchés européen (moteur 110ch, roues EU) et américain (moteur 200ch, roues US). Créer les composants sans connaître leurs classes concrètes.<br>1. Patron adapté + justification. 2. Diagramme de classes UML.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <strong>Abstract Factory (Fabrique Abstraite)</strong> — exactement la même structure que <code>2026 Ex 3</code> (voir schéma SVG ci-dessus) :<br>
+            • <code>VoitureFactory</code> (interface) : <code>creerMoteur(): Moteur</code>, <code>creerRoues(): Roues</code>.<br>
+            • Fabriques concrètes : <code>EuropeVoitureFactory</code> (→ <code>Moteur110ch</code>, <code>RouesEU</code>) et <code>USVoitureFactory</code> (→ <code>Moteur200ch</code>, <code>RouesUS</code>).<br>
+            • Interfaces produits : <code>Moteur</code> et <code>Roues</code>. Client : <code>AssembleurVoiture</code> (ne dépend que des interfaces).
+          </div>
+          <div class="source-line">📚 Source : <code>Fcatory patterns-Observer.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex3" data-year="2024" data-theme="solid">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 3 · 5 pts</span><span class="badge badge-teal">SOLID / SRP</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Classe <code>Customer</code> contenant <code>Id</code>, <code>Name</code>, <code>Active</code>, <code>ActivateCustomer()</code>, <code>InactivateCustomer()</code> ET <code>AddCustomer()</code>, <code>DeleteCustomer()</code> (accès BD).<br>1. Quel principe SOLID est violé ? 2. Refactoriser.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <strong>1. Principe violé : SRP (Single Responsibility Principle).</strong> <code>Customer</code> mélange la logique métier/état du client (<code>Activate/Inactivate</code>) et la <strong>persistance base de données</strong> (<code>Add/Delete</code>). Elle a donc deux raisons de changer (règles métier ou changement de SGBD).<br>
+            <strong>2. Refactorisation :</strong>
+            <pre><code>// 1. Entité métier pure
+public class Customer {
+    private int id;
+    private String name;
+    private boolean active;
+    public void activate()   { this.active = true; }
+    public void inactivate() { this.active = false; }
+    // getters/setters
+}
+
+// 2. Couche persistance (Repository / DAO)
+public class CustomerRepository {
+    public void addCustomer(Customer c)    { /* INSERT BD */ }
+    public void deleteCustomer(Customer c) { /* DELETE BD */ }
+}</code></pre>
+          </div>
+          <div class="source-line">📚 Source : <code>Principes SOLID.pdf</code> &amp; <code>Corerction Activité SOLID.pdf</code>.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2023 ==================== -->
+    <section class="exam-group" id="exam-2023">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 15 janvier 2023</h2>
+          <div class="sub">Source : <code>Modélisation et Architecture logicielles-Principale-2023.pdf</code> (2 p.) · Ex1 Bibliothèque (13) + Ex2 Composite (7) = 20 pts</div>
+        </div>
+        <span class="badge badge-blue">2023 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2023-ex1-q1-3" data-year="2023" data-theme="uml">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 1 · Q1–Q3</span><span class="badge badge-teal">UML Classes &amp; Packages</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Système de gestion de bibliothèque (adhésion + 2 relances, prêt, réservation) :<br>1. Diagramme des classes métier (cardinalités + relations). 2. Découpage en packages métier + dépendances. 3. Revoir les choix de conception si nécessaire.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ul>
+              <li><strong>Classes métier clés :</strong> <code>Client</code> (id, nom, prenom, adresse, raisonSociale, fonction, estAdherent), <code>Employe</code> (id, nom, prenom), <code>Adhesion</code> (id, dateDemande, statut, dateAccord, nbRelances), <code>Cotisation</code> (montant, dateLimite, datePaiement, statut), <code>CarteAdherent</code> (numCarte, dateEmission), <code>Livre</code> (isbn, titre, auteur, disponible), <code>Emprunt</code> (dateEmprunt, dateRetourPrevue, dateRetourEffective), <code>Reservation</code> (dateResa, statut).</li>
+              <li><strong>Cardinalités principales :</strong> <code>Client 1 — 0..* Adhesion</code> ; <code>Adhesion 1 — 0..1 Cotisation</code> ; <code>Adhesion 1 — 0..1 CarteAdherent</code> ; <code>Client 1 — 0..* Emprunt * — 1 Livre</code> ; <code>Client 1 — 0..* Reservation * — 1 Livre</code> ; <code>Employe 1 — 0..* Adhesion / Emprunt / Reservation</code>.</li>
+              <li><strong>Découpage en packages métier (sans dépendances cycliques) :</strong> <code>pkg_Adhesion</code> (Client, Adhesion, Cotisation, CarteAdherent), <code>pkg_Catalogue</code> (Livre), <code>pkg_PretReservation</code> (Emprunt, Reservation, dépend de <code>pkg_Adhesion</code> et <code>pkg_Catalogue</code>).</li>
+            </ul>
+          </div>
+          <div class="warn-box"><strong class="lbl">📝 Critique constructive du brouillon fourni (<code>diagramme de classe.jpg</code>)</strong>
+            Votre brouillon identifie bien les 6 classes principales, mais : (1) la cardinalité <code>Client — Adhesion</code> est mieux en <code>1..*</code> (ou <code>0..*</code>) pour historiser les réinscriptions ; (2) il manque les classes/concepts <code>Cotisation</code> et <code>CarteAdherent</code> (ou au moins l'attribut <code>nbRelances</code>) ; (3) <code>Adhesion</code> devrait relier <code>Employe</code> à <code>Client</code> clairement et éviter les méthodes redondantes des deux côtés.</div>
+          <div class="source-line">📚 Source : sujet <code>Modélisation-2023.pdf</code> p. 1–2 &amp; brouillon <code>diagramme de classe.jpg</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2023-ex1-q4-5" data-year="2023" data-theme="uml,archi">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 1 · Q4–Q5</span><span class="badge badge-teal">MVC &amp; Séquence</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">4. Principe du patron <strong>MVC</strong> + diagramme de packages + dépendances.<br>5. Diagramme de <strong>séquence niveau conception</strong> : scénario nominal d'emprunt d'un livre respectant l'architecture MVC.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <strong>4. MVC :</strong> sépare l'application web en 3 packages : <strong><code>Model</code></strong> (entités métier + logique/BD, indépendant de la vue), <strong><code>View</code></strong> (interfaces web HTML/UI), et <strong><code>Controller</code></strong> (reçoit les requêtes HTTP, appelle le <code>Model</code>, choisit la <code>View</code>).<br>
+            Dépendances : <code>Controller → Model</code> et <code>Controller → View</code> ; éventuellement <code>View → Model</code> (en lecture seule, ou DTO). <strong>Le <code>Model</code> ne dépend jamais de <code>View</code> ni de <code>Controller</code>.</strong>
+          </div>
+          <div class="inline-figure">
+            <svg viewBox="0 0 640 215" width="640" role="img" aria-label="Diagramme de séquence MVC emprunt d'un livre">
+              <defs><marker id="seqArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a"/></marker></defs>
+              <g font-size="10.5" font-weight="700" text-anchor="middle">
+                <rect x="20" y="12" width="100" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="70" y="31" fill="#92400e">Employé</text>
+                <rect x="160" y="12" width="110" height="30" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="215" y="31" fill="#1e3a8a">View (UI)</text>
+                <rect x="315" y="12" width="120" height="30" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="375" y="31" fill="#14532d">EmpruntCtrl</text>
+                <rect x="480" y="12" width="140" height="30" rx="6" fill="#e0e7ff" stroke="#4f46e5"/><text x="550" y="31" fill="#312e81">Model (Client/Livre)</text>
+              </g>
+              <g stroke="#94a3b8" stroke-dasharray="4 4">
+                <line x1="70" y1="42" x2="70" y2="205"/><line x1="215" y1="42" x2="215" y2="205"/>
+                <line x1="375" y1="42" x2="375" y2="205"/><line x1="550" y1="42" x2="550" y2="205"/>
+              </g>
+              <g font-size="9.5" fill="var(--text)">
+                <line x1="70" y1="68" x2="213" y2="68" stroke="#0f172a" stroke-width="1.4" marker-end="url(#seqArr)"/><text x="142" y="63" text-anchor="middle">1. saisirEmprunt(idClient, livre)</text>
+                <line x1="215" y1="92" x2="373" y2="92" stroke="#0f172a" stroke-width="1.4" marker-end="url(#seqArr)"/><text x="295" y="87" text-anchor="middle">2. demanderEmprunt(idClient, livre)</text>
+                <line x1="375" y1="116" x2="548" y2="116" stroke="#0f172a" stroke-width="1.4" marker-end="url(#seqArr)"/><text x="462" y="111" text-anchor="middle">3. verifierClient(idClient) &amp; estDisponible(livre)</text>
+                <line x1="548" y1="138" x2="377" y2="138" stroke="#475569" stroke-dasharray="4 3" marker-end="url(#seqArr)"/><text x="462" y="133" text-anchor="middle">4. OK (valide &amp; disponible)</text>
+                <line x1="375" y1="162" x2="548" y2="162" stroke="#0f172a" stroke-width="1.4" marker-end="url(#seqArr)"/><text x="462" y="157" text-anchor="middle">5. creerEmprunt() &amp; marquerIndisponible()</text>
+                <line x1="373" y1="186" x2="217" y2="186" stroke="#475569" stroke-dasharray="4 3" marker-end="url(#seqArr)"/><text x="295" y="181" text-anchor="middle">6. afficherConfirmation(emprunt)</text>
+              </g>
+            </svg>
+            <figcaption>Séquence nominale d'emprunt d'un livre respectant MVC.</figcaption>
+          </div>
+          <div class="source-line">📚 Source : <code>Architecture_logicielle___Les modéles darchitectures.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2023-ex2" data-year="2023" data-theme="patterns,uml">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 2 · 7 pts</span><span class="badge badge-teal">Composite</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Tâches hiérarchiques : <code>Tache</code> (<code>getNom()</code>, <code>getCout()</code>), <code>TacheElementaire</code> et <code>TacheComplexe</code> (composée de sous-tâches, <code>ajouter(Tache)</code>, <code>supprimer(Tache)</code>, coût = somme des sous-tâches).<br>1. Patron adapté + explication (2 pts). 2. Compléter FIG. 1 (5 pts).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <strong>Patron : Composite (structurel).</strong> Permet de représenter une hiérarchie arborescente « tout/partie » et de manipuler uniformément une <code>TacheElementaire</code> (feuille) et une <code>TacheComplexe</code> (composite) via la même interface <code>Tache</code>. L'appel <code>getCout()</code> sur une tâche complexe additionne récursivement <code>t.getCout()</code> de ses sous-tâches.
+          </div>
+          <div class="inline-figure">
+            <svg viewBox="0 0 600 230" width="600" role="img" aria-label="Patron Composite Taches">
+              <defs>
+                <marker id="tri5" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1 1 L 11 6 L 1 11 z" fill="#fff" stroke="#0f172a" stroke-width="1.4"/></marker>
+                <marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#fff" stroke="#0f172a" stroke-width="1.4"/></marker>
+                <marker id="openArr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#0f172a" stroke-width="1.5"/></marker>
+              </defs>
+              <g font-size="10.5" font-family="system-ui, sans-serif">
+                <rect x="200" y="16" width="180" height="68" rx="4" fill="#dbeafe" stroke="#1e3a8a"/>
+                <line x1="200" y1="45" x2="380" y2="45" stroke="#1e3a8a"/>
+                <text x="290" y="30" text-anchor="middle" font-size="9" fill="#1e40af">&laquo;interface&raquo;</text>
+                <text x="290" y="41" text-anchor="middle" font-weight="700">Tache</text>
+                <text x="210" y="61">+ getNom(): String</text>
+                <text x="210" y="76">+ getCout(): int</text>
+
+                <rect x="40" y="130" width="180" height="82" rx="4" fill="#f1f5f9" stroke="#334155"/>
+                <line x1="40" y1="154" x2="220" y2="154" stroke="#334155"/>
+                <text x="130" y="146" text-anchor="middle" font-weight="700">TacheElementaire</text>
+                <text x="50" y="170" font-size="10">- nom: String</text>
+                <text x="50" y="184" font-size="10">- cout: int</text>
+                <text x="50" y="200" font-size="10">+ getNom(), getCout()</text>
+
+                <rect x="330" y="122" width="215" height="94" rx="4" fill="#dcfce7" stroke="#15803d"/>
+                <line x1="330" y1="146" x2="545" y2="146" stroke="#15803d"/>
+                <text x="437" y="138" text-anchor="middle" font-weight="700">TacheComplexe</text>
+                <text x="340" y="162" font-size="10">- nom: String</text>
+                <text x="340" y="176" font-size="10">- sousTaches: List&lt;Tache&gt;</text>
+                <text x="340" y="191" font-size="10">+ ajouter(t: Tache) / supprimer(t)</text>
+                <text x="340" y="206" font-size="10">+ getNom(), getCout(): int (Σ)</text>
+              </g>
+              <line x1="130" y1="130" x2="245" y2="85" stroke="#0f172a" stroke-dasharray="4 3" marker-end="url(#tri5)"/>
+              <line x1="437" y1="122" x2="340" y2="85" stroke="#0f172a" stroke-dasharray="4 3" marker-end="url(#tri5)"/>
+              <!-- Aggregation/Composition TacheComplexe <>---* Tache -->
+              <path d="M 545 168 L 575 168 L 575 50 L 382 50" fill="none" stroke="#0f172a" stroke-width="1.6" marker-start="url(#dia)" marker-end="url(#openArr5)"/>
+              <text x="415" y="43" font-size="10" font-weight="700">0..*</text>
+              <text x="556" y="108" font-size="9" fill="var(--muted)" transform="rotate(-90 556 108)">sousTaches</text>
+            </svg>
+            <figcaption>Modèle <strong>Composite</strong> complété à partir de la FIG. 1 (ne pas oublier la relation d'agrégation <code>TacheComplexe ◇→ 0..* Tache</code> !).</figcaption>
+          </div>
+          <div class="source-line">📚 Source : <code>Patrons de conception</code> (patron Composite — <em>Hors cours PDF détaillé, classique GoF</em>).</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2022 ==================== -->
+    <section class="exam-group" id="exam-2022">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — Janvier 2022</h2>
+          <div class="sub">Source : <code>Modélisation et Architecture logicielles-Principale-2022.pdf</code> (1 photo double page) · Ex1 Train (12) + Ex2 Abstract Factory (8)</div>
+        </div>
+        <span class="badge badge-blue">2022 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2022-ex1-q1-3" data-year="2022" data-theme="uml">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 1 · Q1–Q3</span><span class="badge badge-teal">UML Classes &amp; Packages</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Système de réservation de train : compagnies, trains (ouvert/fermé à la réservation, gare départ/arrivée, dates/heures, arrêts), gares (desservant 1..* villes), clients (authentifiés), passagers, réservations (1 train, 1 passager, annulée/confirmée, paiement).<br>1. Diagramme des classes métier. 2. Découpage en packages métier. 3. Revoir la conception.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ul>
+              <li><strong>Classes métier :</strong> <code>Compagnie</code> (1 — 0..* <code>Train</code>), <code>Train</code> (id, ouvert, dateDepart, heureDepart, dateArrivee, heureArrivee), <code>Gare</code> (nom — 2 associations avec <code>Train</code> : <em>gareDepart</em> et <em>gareArrivee</em>), <code>Arret</code> (classe d'association entre <code>Train</code> et <code>Gare</code> : <code>heureArrivee</code>, <code>heureDepart</code>), <code>Ville</code> (<code>Gare * — 1..* Ville</code>), <code>Client</code> (authentification — 1 — 0..* <code>Reservation</code>), <code>Passager</code> (1 — 0..* <code>Reservation</code>), <code>Reservation</code> (numResa, statut, date — * — 1 <code>Train</code>), <code>Paiement</code> (<code>Reservation 1 — 0..1 Paiement</code>).</li>
+              <li><strong>Packages métier :</strong> <code>pkg_Transport</code> (Compagnie, Train, Gare, Arret, Ville) et <code>pkg_Reservation</code> (Client, Passager, Reservation, Paiement → dépend de <code>pkg_Transport</code>).</li>
+              <li><strong>Revue de conception :</strong> transformer l'association multiple <code>Train — Gare</code> en classe d'association <code>Arret</code>, et introduire une énumération <code>StatutReservation {EN_ATTENTE, CONFIRMEE, ANNULEE}</code>.</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : sujet <code>Modélisation-2022.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2022-ex1-q4-5" data-year="2022" data-theme="uml,archi">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 1 · Q4–Q5</span><span class="badge badge-teal">MVC &amp; Séquence</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">4. Principe du patron <strong>MVC</strong> + diagramme de packages + dépendances.<br>5. Diagramme de <strong>séquence niveau conception</strong> : création d'une réservation (scénario nominal).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <strong>4.</strong> Même architecture MVC que <code>2023 Ex 1 Q4</code> (<code>Controller → Model</code>, <code>Controller → View</code>, <code>Model</code> indépendant).<br>
+            <strong>5. Enchaînement nominal du diagramme de séquence :</strong><br>
+            <code>Client → View : choisirTrainEtPassager()</code> → <code>View → ReservationCtrl : creerReservation(idClient, idTrain, passager)</code> → <code>Ctrl → Model : verifierAuth(idClient)</code> → <code>Ctrl → Train : estOuvert()</code> → <code>Ctrl → Reservation : new Reservation(passager, train)</code> → <code>Ctrl → Paiement : payer(montant)</code> → <code>Reservation : confirmer()</code> → <code>Ctrl → View : afficherConfirmation()</code>.
+          </div>
+          <div class="source-line">📚 Source : <code>Architecture_logicielle___Les modéles darchitectures.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2022-ex2" data-year="2022" data-theme="patterns,uml">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Ex 2 · 8 pts</span><span class="badge badge-teal">Abstract Factory</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Intérêt de séparer la création des objets de leur utilisation.<br>2. Assemblage de voitures marchés européen (110ch) et américain (200ch) : (a) patron adapté ; (b) diagramme de classes UML.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <strong>Énoncé repris à l'identique en 2024 !</strong> Voir <code>2024-ex1</code> (Q4 : découplage, DIP/OCP, testabilité) et <code>2024-ex2</code> (patron <strong>Abstract Factory</strong> : <code>VoitureFactory</code>, <code>EuropeVoitureFactory</code>, <code>USVoitureFactory</code>, <code>Moteur</code>, <code>Roues</code>).
+          </div>
+          <div class="source-line">📚 Source : <code>Fcatory patterns-Observer.pdf</code>.</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Révision Master MP2L · Matière 4/8 : <strong>Modélisation et Architecture logicielles</strong> · <a href="dos.html">← 3. DOS</a> · <a href="index.html">Accueil</a>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

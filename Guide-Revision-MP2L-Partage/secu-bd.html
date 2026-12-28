@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8. Sécurité des BD et des applications Web — Examens corrigés MP2L</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-subject="secubd">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">MP2L · M2</span>
+        <span>Sécurité BD &amp; Web</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a class="nav-link" href="index.html">← Accueil</a>
+        <a class="nav-link" href="qa.html">1. QA</a>
+        <a class="nav-link" href="cloud.html">2. Cloud</a>
+        <a class="nav-link" href="dos.html">3. DOS</a>
+        <a class="nav-link" href="modelisation.html">4. Modélisation</a>
+        <a class="nav-link" href="android.html">5. Android</a>
+        <a class="nav-link" href="mldl.html">6. ML/DL</a>
+        <a class="nav-link" href="secu-app.html">7. Sécu App</a>
+        <a class="nav-link active" href="secu-bd.html">8. Sécu BD</a>
+      </nav>
+      <button class="btn btn-sm" id="themeToggle" type="button">🌙 Sombre</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Priorité #8 · Jour 1 (Janvier 2027) · UE 15 · Coeff 1 · Mme Mhenni Sourour</span>
+      <h1>Sécurité des bases de données et des applications Web</h1>
+      <p>Correction <strong>100 % originale</strong> (aucun corrigé n'existait dans vos fichiers !) des <strong>3 examens (2021, 2022 et 2024 — 100 questions)</strong>, vérifiée mot pour mot contre vos 4 chapitres officiels : Fondamentaux, Cryptographie / PKI / Certificats X.509, VPN (L2F, PPTP, L2TP, GRE, IPSec) et SSL/TLS.</p>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>3 examens</strong><span>Principales 2021, 2022, 2024</span></div>
+        <div class="stat-box"><strong>100 questions</strong><span>40 + 20 + 40 traitées</span></div>
+        <div class="stat-box"><strong>2 schémas 2D</strong><span>TLS Handshake &amp; Record</span></div>
+        <div class="stat-box"><strong>8/8 complet !</strong><span>Portail terminé à 100 %</span></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title">
+        <span>🎯 Votre progression sur cette matière</span>
+        <span class="badge badge-blue" id="subjectProgressText">0 / 10 maîtrisées (0 %)</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="subjectProgressBar"></div></div>
+      <div class="warn-box" style="margin:0.75rem 0 0;">
+        <strong class="lbl">🚨 Nombreux surlignages jaunes erronés dans <code>Securité-Bd-principale-2021.pdf</code> !</strong>
+        Les réponses surlignées par un étudiant sur le PDF 2021 contiennent plusieurs erreurs critiques (ex. <code>Q6</code> L2TP, <code>Q16</code> 3 services et non 2, <code>Q17</code> clé publique et non privée, <code>Q27</code> un seul sens, <code>Q29</code> 3 services IPSec, <code>Q30</code> Record Protocol, <code>Q34</code> Record Protocol, <code>Q38</code> plusieurs fonctions MD5+SHA plusieurs fois, <code>Q39</code> MAC chiffré). Toutes sont <strong>explicitement corrigées</strong> ici d'après les 4 chapitres du cours.
+      </div>
+    </section>
+
+    <!-- Synthèse visuelle TLS + VPN -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>🧠 Synthèse visuelle : SSL/TLS Handshake, Record Protocol &amp; VPN</span>
+        <span class="badge badge-teal">Tombe dans 3/3 examens</span>
+      </div>
+      <details class="summary-block" open>
+        <summary>1. Déroulement complet d'un Handshake SSL/TLS &amp; Pipeline TLS Record Protocol</summary>
+        <div class="grid-2" style="align-items:center;">
+          <div class="inline-figure" style="margin:0;">
+            <svg viewBox="0 0 470 250" width="470" role="img" aria-label="Séquence TLS Handshake">
+              <defs><marker id="ta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e3a8a"/></marker></defs>
+              <g font-size="11" font-weight="700" text-anchor="middle">
+                <rect x="30" y="10" width="90" height="28" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="75" y="28" fill="#1e3a8a">Client</text>
+                <rect x="350" y="10" width="90" height="28" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="395" y="28" fill="#14532d">Serveur</text>
+              </g>
+              <line x1="75" y1="38" x2="75" y2="238" stroke="#94a3b8" stroke-dasharray="4 4"/>
+              <line x1="395" y1="38" x2="395" y2="238" stroke="#94a3b8" stroke-dasharray="4 4"/>
+              <g font-size="9.5" fill="var(--text)">
+                <line x1="75" y1="58" x2="392" y2="58" stroke="#1e3a8a" marker-end="url(#ta)"/><text x="235" y="53" text-anchor="middle">1. ClientHello (version, ClientRandom, CipherSuites)</text>
+                <line x1="395" y1="84" x2="78" y2="84" stroke="#15803d" marker-end="url(#ta)"/><text x="235" y="79" text-anchor="middle">2. ServerHello (choix CipherSuite, ServerRandom)</text>
+                <line x1="395" y1="110" x2="78" y2="110" stroke="#15803d" marker-end="url(#ta)"/><text x="235" y="105" text-anchor="middle">3. Certificate (X.509 incluant KpubS)</text>
+                <line x1="395" y1="136" x2="78" y2="136" stroke="#15803d" marker-end="url(#ta)"/><text x="235" y="131" text-anchor="middle">4. ServerHelloDone (fin des msg serveur initiaux)</text>
+                <line x1="75" y1="164" x2="392" y2="164" stroke="#1e3a8a" marker-end="url(#ta)"/><text x="235" y="159" text-anchor="middle">5. ClientKeyExchange ({preMasterKey} chiffrée KpubS)</text>
+                <line x1="75" y1="190" x2="392" y2="190" stroke="#d97706" marker-end="url(#ta)"/><text x="235" y="185" text-anchor="middle">6. ChangeCipherSpec + Finished (6 clés dérivées)</text>
+                <line x1="395" y1="214" x2="78" y2="214" stroke="#d97706" marker-end="url(#ta)"/><text x="235" y="209" text-anchor="middle">7. ChangeCipherSpec + Finished</text>
+                <rect x="95" y="224" width="280" height="20" rx="5" fill="#ccfbf1" stroke="#0f766e"/>
+                <text x="235" y="238" text-anchor="middle" font-weight="700" fill="#134e4a">8. TLS Record Protocol (AES/CBC + HMAC)</text>
+              </g>
+            </svg>
+            <figcaption><code>chap 4 - SSL-TLS.pdf</code>, p. 10–12 &amp; p. 27.</figcaption>
+          </div>
+          <div class="inline-figure" style="margin:0;">
+            <svg viewBox="0 0 470 155" width="470" role="img" aria-label="Pipeline TLS Record Protocol">
+              <g font-size="9.5" font-weight="700" text-anchor="middle">
+                <rect x="10" y="38" width="80" height="54" rx="7" fill="#dbeafe" stroke="#2563eb"/><text x="50" y="61" fill="#1e3a8a">1. Donnée</text><text x="50" y="75" font-size="8.5" fill="#1e40af">Fragmentation</text>
+                <rect x="104" y="38" width="80" height="54" rx="7" fill="#e0e7ff" stroke="#4f46e5"/><text x="144" y="61" fill="#312e81">2. Compress.</text><text x="144" y="75" font-size="8.5" fill="#3730a3">algo négocié</text>
+                <rect x="198" y="38" width="80" height="54" rx="7" fill="#fef3c7" stroke="#d97706"/><text x="238" y="61" fill="#92400e">3. HMAC</text><text x="238" y="75" font-size="8.5" fill="#78350f">MAC client/srv</text>
+                <rect x="292" y="38" width="80" height="54" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="332" y="61" fill="#14532d">4. Chiffrer</text><text x="332" y="75" font-size="8.5" fill="#166534">Cipher + IV</text>
+                <rect x="386" y="38" width="74" height="54" rx="7" fill="#fee2e2" stroke="#dc2626"/><text x="423" y="61" fill="#991b1b">5. En-tête</text><text x="423" y="75" font-size="8.5" fill="#7f1d1d">TLS (en clair)</text>
+              </g>
+              <g stroke="#475569" stroke-width="2">
+                <line x1="90" y1="65" x2="104" y2="65"/><line x1="184" y1="65" x2="198" y2="65"/>
+                <line x1="278" y1="65" x2="292" y2="65"/><line x1="372" y1="65" x2="386" y2="65"/>
+              </g>
+              <text x="235" y="120" text-anchor="middle" font-size="9.5" fill="var(--muted)">Le MAC est <strong>chiffré</strong> avec le bloc compressé ; l'en-tête TLS Record reste non chiffré.</text>
+              <text x="235" y="136" text-anchor="middle" font-size="9.5" fill="var(--muted)">6 clés dérivées de MasterKey : Client/Server MAC · Client/Server Cipher · Client/Server IV</text>
+            </svg>
+            <figcaption>Étapes ordonnées du <strong>TLS Record Protocol</strong> (<code>chap 4</code>, p. 18 &amp; p. 27).</figcaption>
+          </div>
+        </div>
+      </details>
+
+      <details class="summary-block">
+        <summary>2. Comparatif des protocoles VPN (Couche OSI, trafic &amp; sécurité — <code>chap 3</code> p. 6–16)</summary>
+        <div class="table-wrap" style="margin:0;">
+          <table>
+            <thead><tr><th>Protocole</th><th>Couche OSI</th><th>Trafic supporté</th><th>Sécurité native (chiffr./intégrité)</th><th>Remarque d'examen</th></tr></thead>
+            <tbody>
+              <tr><td><strong>L2TP</strong></td><td>Couche 2 (Liaison)</td><td>Multiprotocole · Unicast / Multicast / Broadcast</td><td><strong>Aucune</strong> (lisible au sniffer)</td><td>Combinaison de <strong>Cisco L2F + Microsoft PPTP</strong> ; compatible L2F (l'inverse non)</td></tr>
+              <tr><td><strong>GRE</strong></td><td>Couche 2 (cours p. 6*)</td><td>Multiprotocole · Unicast / Multicast / Broadcast</td><td><strong>Aucune</strong> (lisible au sniffer)</td><td>Idéal VPN site-à-site multicast ; *RFC standard = couche 3 (encapsulation IP)</td></tr>
+              <tr><td><strong>IPSec</strong></td><td>Couche 3 (Réseau)</td><td><strong>IP Unicast uniquement</strong></td><td><strong>3 services :</strong> Confid., Intégrité, Auth.</td><td>Combiné à L2TP/GRE pour chiffrer le multicast ou le non-IP</td></tr>
+              <tr><td><strong>SSL / TLS</strong></td><td>Couche 4 (Transport)</td><td>Flux TCP (HTTPS, FTPS, SMTPS)</td><td>Confid., Intégrité, Auth. (+ option client)</td><td>Dernière version cours : TLS 1.2 (SSLv3 ≈ TLSv1)</td></tr>
+              <tr><td><strong>SSH</strong></td><td>Couche 7 (Application)</td><td>Administration / config distante</td><td>Confid., Intégrité, Auth.</td><td>Protocole pour administrer et configurer des serveurs/apps</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- Galerie photos -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>📷 Photos des sujets d'examen originaux + diapositives clés (cliquez pour zoomer)</span>
+        <span class="badge badge-gray">15 images</span>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card" data-lightbox data-caption="Sécu BD 2024 — p. 1–2 (Q1–Q13)"><img src="assets/img/secubd/exam_sbd_2024_p1.jpg" alt="SBD 2024 p1"><figcaption>2024 · p. 1–2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécu BD 2024 — p. 3–4 (Q13–Q25)"><img src="assets/img/secubd/exam_sbd_2024_p2.jpg" alt="SBD 2024 p2"><figcaption>2024 · p. 3–4</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécu BD 2024 — p. 5–6 (Q25–Q40)"><img src="assets/img/secubd/exam_sbd_2024_p3.jpg" alt="SBD 2024 p3"><figcaption>2024 · p. 5–6</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécu BD 2022 — p. 1/2 (Q1–Q8)"><img src="assets/img/secubd/exam_sbd_2022_p1.jpg" alt="SBD 2022 p1"><figcaption>2022 · p. 1/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécu BD 2022 — p. 2/2 (Q9–Q20)"><img src="assets/img/secubd/exam_sbd_2022_p2.jpg" alt="SBD 2022 p2"><figcaption>2022 · p. 2/2</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécu BD 2021 — p. 1/7 (Q1–Q3)"><img src="assets/img/secubd/exam_sbd_2021_p1.jpg" alt="SBD 2021 p1"><figcaption>2021 · p. 1/7</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécu BD 2021 — p. 2/7 (Q4–Q11)"><img src="assets/img/secubd/exam_sbd_2021_p2.jpg" alt="SBD 2021 p2"><figcaption>2021 · p. 2/7</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécu BD 2021 — p. 3/7 (Q11–Q16)"><img src="assets/img/secubd/exam_sbd_2021_p3.jpg" alt="SBD 2021 p3"><figcaption>2021 · p. 3/7</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécu BD 2021 — p. 4/7 (Schéma + Q17–Q21)"><img src="assets/img/secubd/exam_sbd_2021_p4.jpg" alt="SBD 2021 p4"><figcaption>2021 · p. 4/7</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécu BD 2021 — p. 5/7 (Q22–Q25)"><img src="assets/img/secubd/exam_sbd_2021_p5.jpg" alt="SBD 2021 p5"><figcaption>2021 · p. 5/7</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécu BD 2021 — p. 6/7 (Q26–Q34)"><img src="assets/img/secubd/exam_sbd_2021_p6.jpg" alt="SBD 2021 p6"><figcaption>2021 · p. 6/7</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécu BD 2021 — p. 7/7 (Q34–Q40)"><img src="assets/img/secubd/exam_sbd_2021_p7.jpg" alt="SBD 2021 p7"><figcaption>2021 · p. 7/7</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Slide : chap 4 — Handshake TLS"><img src="assets/img/secubd/slide_tls_handshake.png" alt="Slide TLS"><figcaption>Cours Ch. 4 (TLS)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Slide : chap 4 — Record Protocol"><img src="assets/img/secubd/slide_tls_record.png" alt="Slide Record"><figcaption>Cours Ch. 4 (Record)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Slide : chap 3 — Choix VPN"><img src="assets/img/secubd/slide_vpn_choice.png" alt="Slide VPN"><figcaption>Cours Ch. 3 (VPN)</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Filtres -->
+    <div class="filter-bar" role="region" aria-label="Filtres Sécu BD">
+      <div class="filter-row">
+        <input type="search" class="search-input" id="searchInput" placeholder="🔎 Rechercher (ex : SSL, TLS, Record, Handshake, L2TP, GRE, IPSec, L2F, X.509, HMAC, IV, DoS, MSP...)">
+        <button class="btn btn-sm" id="hideAllBtn" type="button">🙈 Masquer réponses</button>
+        <button class="btn btn-sm btn-primary" id="showAllBtn" type="button">👁 Tout afficher</button>
+        <button class="btn btn-sm" id="resetFiltersBtn" type="button">↺ Réinitialiser</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Année :</strong>
+        <button class="chip active" data-filter-year="all" type="button">Toutes</button>
+        <button class="chip" data-filter-year="2024" type="button">2024 (40 QCM)</button>
+        <button class="chip" data-filter-year="2022" type="button">2022 (20 q.)</button>
+        <button class="chip" data-filter-year="2021" type="button">2021 (40 QCM)</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Thème :</strong>
+        <button class="chip active" data-filter-theme="all" type="button">Tous</button>
+        <button class="chip" data-filter-theme="fond" type="button">Fondamentaux / Crypto / PKI</button>
+        <button class="chip" data-filter-theme="vpn" type="button">VPN / Tunneling</button>
+        <button class="chip" data-filter-theme="tls" type="button">SSL / TLS</button>
+      </div>
+      <div class="filter-row" style="justify-content:space-between;">
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+          <strong style="font-size:0.8rem; color:var(--muted);">Statut :</strong>
+          <button class="chip active" data-filter-status="all" type="button">Toutes</button>
+          <button class="chip" data-filter-status="todo" type="button">À faire</button>
+          <button class="chip" data-filter-status="review" type="button">À revoir</button>
+          <button class="chip" data-filter-status="ok" type="button">Maîtrisées</button>
+        </div>
+        <span style="font-size:0.8rem; font-weight:700; color:var(--primary);" id="filterCount">10 / 10 fiche(s) affichée(s)</span>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState">Aucune question ne correspond à vos filtres.</div>
+
+    <!-- ==================== EXAMEN 2024 ==================== -->
+    <section class="exam-group" id="exam-2024">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 13 janvier 2024 (40 QCM × 0,5 pt = 20 pts)</h2>
+          <div class="sub">Source : <code>Securité-Bd-principale-2024.pdf</code> · Une ou plusieurs réponses possibles · Une fausse annule une juste</div>
+        </div>
+        <span class="badge badge-blue">2024 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2024-q1-10" data-year="2024" data-theme="fond,vpn,tls">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Q1 → Q10</span><span class="badge badge-teal">Bases / PKI / VPN</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>2024 — Questions 1 à 10</strong> (définitions sécurité, TLS intégrité, pare-feu, MSP, hachage cohérent, vieux Windows tunneling, identité certificat, X.509, n° série).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Corrigé Q1 → Q10 (vérifié contre les 4 chapitres)</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;"><table><thead><tr><th>Q</th><th>Réponse(s)</th><th>Source &amp; justification</th></tr></thead><tbody>
+              <tr><td>Q1</td><td><strong>b) les services de sécurité</strong></td><td>Définition mot pour mot (<code>chap 1</code>, p. 7).</td></tr>
+              <tr><td>Q2</td><td><strong>b) TLS Record Protocol</strong></td><td>Assure confidentialité &amp; intégrité des échanges (<code>chap 4</code>, p. 7–8).</td></tr>
+              <tr><td>Q3</td><td><strong>b) réseau &amp; c) transport</strong></td><td>« Filtrage généralement au niveau réseau et transport » (<code>chap 1</code>, p. 10).</td></tr>
+              <tr><td>Q4</td><td><strong>a) vrai</strong></td><td>MSP / CA / Enrollment protègent les identités (<code>chap 2</code>, p. 2).</td></tr>
+              <tr><td>Q5</td><td><strong>b) même empreinte à T<sub>0</sub> et T<sub>1</sub></strong></td><td>Un même message produit toujours le même condensat (<code>chap 2</code>, p. 8).</td></tr>
+              <tr><td>Q6</td><td><strong>d) PPTP</strong></td><td>Microsoft supportait PPTP avant Windows NT/2000 (<code>chap 3</code>, p. 11).</td></tr>
+              <tr><td>Q7</td><td><strong>a) l'entité disposant du certificat</strong></td><td>Signé par la CA, atteste l'identité du titulaire (<code>chap 2</code>, p. 11–12).</td></tr>
+              <tr><td>Q8</td><td><strong>b) Identities</strong></td><td><code>chap 2</code>, p. 2 mot pour mot.</td></tr>
+              <tr><td>Q9</td><td><strong>d) X.509</strong></td><td>Format standard des certificats numériques (<code>chap 2</code>, p. 11).</td></tr>
+              <tr><td>Q10</td><td><strong>b) le certificat lui-même</strong></td><td>« Identifie le certificat de manière unique » (<code>chap 2</code>, p. 13).</td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-q11-20" data-year="2024" data-theme="fond,vpn,tls">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Q11 → Q20</span><span class="badge badge-teal">DoS / Signature / Certif.</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>2024 — Questions 11 à 20</strong> (déni d'accès app, similarité empreintes, data at rest, certif. client, fin TLS, schéma signature, clé publique, alerte certif., émetteur, VPN site-to-site).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Corrigé Q11 → Q20</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;"><table><thead><tr><th>Q</th><th>Réponse(s)</th><th>Source &amp; justification</th></tr></thead><tbody>
+              <tr><td>Q11</td><td><strong>b) Déni d'accès à l'application</strong></td><td>Cible « un service assuré par une application tournant sur un serveur web ».</td></tr>
+              <tr><td>Q12</td><td><strong>e) Aucune réponse n'est correcte</strong></td><td>Effet avalanche : la similarité de deux empreintes ne reflète rien sur les messages (<code>chap 4</code>, p. 21).</td></tr>
+              <tr><td>Q13</td><td><strong>c) Data at rest</strong></td><td><code>chap 2</code>, p. 2 mot pour mot.</td></tr>
+              <tr><td>Q14</td><td><strong>a) Vrai</strong></td><td>Authentification client optionnelle depuis SSLv3 (<code>chap 4</code>, p. 7 &amp; 12).</td></tr>
+              <tr><td>Q15</td><td><strong>b) Change Cipher Spec*</strong></td><td><em>*Nuance :</em> la négociation se termine par <code>ChangeCipherSpec</code> + <code>Finished</code> (non listé).</td></tr>
+              <tr><td>Q16</td><td><strong>c) 3 services de sécurité</strong></td><td>Authentification + Intégrité + Non-répudiation (<code>chap 2</code>, p. 7).</td></tr>
+              <tr><td>Q17</td><td><strong>a) vrai</strong></td><td>Le certificat lie une <strong>clé publique</strong> à une identité (<code>chap 2</code>, p. 9).</td></tr>
+              <tr><td>Q18</td><td><strong>a) et b)</strong></td><td>Connexion non certifiée → risque d'interception (vol) ou modification (MITM) (<code>chap 2</code>, p. 20–21).</td></tr>
+              <tr><td>Q19</td><td><strong>b) l'entité délivrant le certificat</strong></td><td>L'émetteur = l'autorité de certification CA (<code>chap 2</code>, p. 13).</td></tr>
+              <tr><td>Q20</td><td><strong>a) L2TP, b) GRE (+ c) IPSec)</strong></td><td>IPSec seul = unicast uniquement ; pour différents modes (multicast/broadcast) il faut L2TP ou GRE (+ IPSec pour chiffrer — <code>chap 3</code>, p. 12–16).</td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-q21-30" data-year="2024" data-theme="tls,vpn">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Q21 → Q30</span><span class="badge badge-teal">SSL/TLS &amp; VPN</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>2024 — Questions 21 à 30</strong> (sécuriser app web, L2TP/L2F, figure <code>Certificate</code>, figure <code>Server Hello Done</code>, web/email/FTP, <code>Server MAC</code>, <code>Client Cipher</code>, signature/mascarade, admin apps, <code>ALERT</code>).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Corrigé Q21 → Q30</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;"><table><thead><tr><th>Q</th><th>Réponse(s)</th><th>Source &amp; justification</th></tr></thead><tbody>
+              <tr><td>Q21</td><td><strong>c) SSL/TLS</strong></td><td>Protocole standard pour sécuriser les apps web (<code>chap 4</code>, p. 2).</td></tr>
+              <tr><td>Q22</td><td><strong>a) vrai</strong></td><td>L2TP est compatible avec L2F ; l'inverse est faux (<code>chap 3</code>, p. 11).</td></tr>
+              <tr><td>Q23</td><td><strong>a) Auth. serveur &amp; d) Param. publics</strong></td><td>Message <code>Certificate</code> : le serveur prouve son identité et envoie sa clé publique <code>KpubS</code> (<code>chap 4</code>, p. 12, 16).</td></tr>
+              <tr><td>Q24</td><td><strong>Ambiguïté énoncé*</strong></td><td><em>*D'après <code>chap 4</code> p. 12 :</em> <code>ServerHelloDone</code> indique la fin des messages initiaux du <strong>serveur</strong> et que <strong>le serveur attend la réponse du client</strong> (aucune option ne le dit exactement — <code>b</code> inverse client/serveur).</td></tr>
+              <tr><td>Q25</td><td><strong>d) SSL/TLS</strong></td><td>HTTP(S), SMTP(S), FTP(S) (<code>chap 4</code>, p. 2).</td></tr>
+              <tr><td>Q26</td><td><strong>b) faux</strong></td><td><code>Server MAC</code> est utilisée <strong>par le serveur</strong> (et <code>Client MAC</code> côté client — <code>chap 4</code>, p. 18).</td></tr>
+              <tr><td>Q27</td><td><strong>c) confidentialité dans un seul sens</strong></td><td><code>Client Cipher</code> chiffre uniquement Client → Serveur (<code>chap 4</code>, p. 18).</td></tr>
+              <tr><td>Q28</td><td><strong>a) vrai</strong></td><td>Authentification + non-répudiation contre usurpation/mascarade (<code>chap 1</code>, p. 10).</td></tr>
+              <tr><td>Q29</td><td><strong>e) SSH</strong></td><td>Administration et configuration sécurisées à distance.</td></tr>
+              <tr><td>Q30</td><td><strong>b) TLS Record Protocol</strong></td><td>Schéma <code>chap 4</code> p. 8 : <code>Record Layer</code> = traitement des erreurs (Alert).</td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-q31-40" data-year="2024" data-theme="tls,vpn">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Q31 → Q40</span><span class="badge badge-teal">Clés TLS &amp; Record</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>2024 — Questions 31 à 40</strong> (VPN sans client, <code>preMasterKey</code>, compatibilité, début confidentialité, <code>server IV</code>, incompatibilité serveur, clé racine, dérivation 6 clés, <code>Record Protocol</code>, choix niveau sécurité).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Corrigé Q31 → Q40</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;"><table><thead><tr><th>Q</th><th>Réponse(s)</th><th>Source &amp; justification</th></tr></thead><tbody>
+              <tr><td>Q31</td><td><strong>a) site to site access VPN</strong></td><td>Établi entre passerelles/routeurs, sans client logiciel sur chaque poste final.</td></tr>
+              <tr><td>Q32</td><td><strong>b) générée aléatoirement par le client</strong></td><td><code>chap 4</code>, p. 12 &amp; p. 17.</td></tr>
+              <tr><td>Q33</td><td><strong>b) faux</strong></td><td>Deux protocoles ne peuvent être combinés que s'ils sont compatibles.</td></tr>
+              <tr><td>Q34</td><td><strong>b) TLS Record Protocol</strong></td><td>Prend le relais après le Handshake pour chiffrer les données (<code>chap 4</code>, p. 7).</td></tr>
+              <tr><td>Q35</td><td><strong>b) donnée utilisée en mode CBC</strong></td><td>Vecteur d'initialisation serveur (<code>chap 4</code>, p. 18 &amp; 22).</td></tr>
+              <tr><td>Q36</td><td><strong>d) le serveur signale un échec</strong></td><td><code>chap 4</code>, p. 11 mot pour mot.</td></tr>
+              <tr><td>Q37</td><td><strong>b) appartient à l'autorité de confiance</strong></td><td>Clé publique racine / <em>root</em> de la CA (<code>chap 2</code>, p. 14).</td></tr>
+              <tr><td>Q38</td><td><strong>d) plusieurs fonctions, plusieurs fois</strong></td><td>MD5 et SHA appelées de façon itérative (<code>chap 4</code>, p. 24–25).</td></tr>
+              <tr><td>Q39</td><td><strong>b) L'entête MAC est chiffré avec le datagramme</strong></td><td>Le MAC est calculé sur la donnée compressée, puis l'ensemble est chiffré (<code>chap 4</code>, p. 27).</td></tr>
+              <tr><td>Q40</td><td><strong>c) Les deux entités client et serveur</strong></td><td>Négociation mutuelle dans <code>ClientHello</code> / <code>ServerHello</code> (<code>chap 4</code>, p. 11).</td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2022 ==================== -->
+    <section class="exam-group" id="exam-2022">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 2021-2022 (20 questions ouvertes)</h2>
+          <div class="sub">Source : <code>Securité-Bd-principale-2022.pdf</code> (2 p.) · Durée 1h30 · VPN, L2TP/GRE/IPSec, SSL/TLS</div>
+        </div>
+        <span class="badge badge-blue">2022 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2022-q1-10" data-year="2022" data-theme="vpn,tls">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Q1 → Q10</span><span class="badge badge-teal">VPN / SSL / Wireshark</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Questions ouvertes Q1 à Q10 (technique VPN, IP multicast, combinaison L2TP, compatibilité L2F/L2TP, figures <code>Certificate</code> &amp; <code>ServerHelloDone</code>, types de comm. L2TP, supervision IPSec, unité d'intégrité SSL, <code>Client Cipher</code>).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponses Q1 → Q10 (vérifiées sur <code>chap 3</code> &amp; <code>chap 4</code>)</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Tunneling</strong> (encapsulation, transmission, désencapsulation — <code>chap 3</code>, p. 5).</li>
+              <li><strong>L2TP ou GRE</strong> (IPSec seul ne gère pas le multicast — <code>chap 3</code>, p. 12–16).</li>
+              <li>Combinaison de <strong>Cisco L2F</strong> et <strong>Microsoft PPTP</strong> (<code>chap 3</code>, p. 11).</li>
+              <li><strong>Non</strong> : L2TP est compatible avec L2F, mais <strong>L2F n'est pas compatible avec L2TP</strong> (<code>chap 3</code>, p. 11).</li>
+              <li>Étape <strong><code>Certificate</code></strong> : le serveur envoie son certificat X.509 contenant sa clé publique <code>KpubS</code> pour s'authentifier (<code>chap 4</code>, p. 12, 16).</li>
+              <li>Étape <strong><code>ServerHelloDone</code></strong> : le serveur indique la fin de ses messages initiaux de négociation et attend la réponse du client (<code>ClientKeyExchange</code> — <code>chap 4</code>, p. 12).</li>
+              <li><strong>Oui</strong> : unicast, multicast et broadcast (<code>chap 3</code>, p. 12).</li>
+              <li>Parce qu'IPSec <strong>chiffre</strong> les paquets IP échangés (confidentialité native), rendant leur contenu illisible par un analyseur de trafic (contrairement à L2TP/GRE).</li>
+              <li>Le <strong>MAC / HMAC</strong> (<em>Message Authentication Code</em>, utilisant <code>Client MAC</code> ou <code>Server MAC</code> — <code>chap 4</code>, p. 18–19).</li>
+              <li>Clé secrète symétrique utilisée pour chiffrer les données dans le sens <strong>client → serveur</strong> (<code>chap 4</code>, p. 18).</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2022-q11-20" data-year="2022" data-theme="vpn,tls">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2022</span><span class="badge badge-gray">Q11 → Q20</span><span class="badge badge-teal">GRE / TLS Record</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Questions ouvertes Q11 à Q20 (nb max services VPN, services GRE, sous-protocole ALERT, version auth. client SSL/TLS, couche OSI GRE, combinaison de 2 protocoles VPN, début chiffrement TLS, <code>server IV</code>, nb fonctions hachage <code>preMasterKey</code>, étapes ordonnées <code>TLS Record Protocol</code>).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponses Q11 → Q20</strong>
+            <ol start="11" style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>3 services</strong> (confidentialité, intégrité, authentification — ex. IPSec, <code>chap 3</code>, p. 14).</li>
+              <li><strong>Aucun</strong> service de chiffrement ni d'intégrité (uniquement encapsulation/transport multiprotocole — <code>chap 3</code>, p. 13).</li>
+              <li><strong>TLS Record Protocol</strong> (couche basse qui gère le traitement des erreurs <code>ALERT</code> — <code>chap 4</code>, p. 8).</li>
+              <li>À partir de <strong>SSLv3.0</strong> (≈ TLSv1.0 — <code>chap 4</code>, p. 7).</li>
+              <li><strong>Couche 2 (Liaison)</strong> selon le support du cours (<code>chap 3</code>, p. 6 — *note : selon les RFC IETF, GRE est généralement classé couche 3*).</li>
+              <li><strong>Encapsulation multiple / double tunneling</strong> (ex. <code>L2TP over IPSec</code> ou <code>GRE over IPSec</code>).</li>
+              <li><strong>TLS Record Protocol</strong> (activé après le message <code>ChangeCipherSpec</code> du Handshake — <code>chap 4</code>, p. 7 &amp; 10).</li>
+              <li><strong>Vecteur d'initialisation</strong> utilisé par le serveur en mode de chiffrement symétrique <strong>CBC</strong> (<code>chap 4</code>, p. 18 &amp; 22).</li>
+              <li><strong>2 fonctions de hachage</strong> (<strong>MD5 et SHA</strong>, exécutées plusieurs fois — <code>chap 4</code>, p. 24–25).</li>
+              <li><strong>Étapes dans l'ordre du TLS Record Protocol</strong> (voir schéma SVG ci-dessus, <code>chap 4</code> p. 27) :
+                ① <strong>Fragmentation</strong> des données applicatives ;
+                ② <strong>Compression</strong> (algorithme négocié) ;
+                ③ <strong>Calcul du HMAC</strong> (avec <code>Client MAC</code> ou <code>Server MAC</code>) ;
+                ④ <strong>Chiffrement symétrique</strong> (avec <code>Cipher</code> + <code>IV</code> si CBC) ;
+                ⑤ <strong>Ajout de l'en-tête TLS Record</strong> (en clair) et transmission TCP.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2021 ==================== -->
+    <section class="exam-group" id="exam-2021">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — AU 2020-2021 (40 QCM × 0,5 pt = 20 pts)</h2>
+          <div class="sub">Source : <code>Securité-Bd-principale-2021.pdf</code> (7 p.) · Surlignages jaunes étudiants <strong>revérifiés et corrigés</strong></div>
+        </div>
+        <span class="badge badge-blue">2021 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2021-q1-10" data-year="2021" data-theme="fond,vpn,tls">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2021</span><span class="badge badge-gray">Q1 → Q10</span><span class="badge badge-red">Surlignages corrigés</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>2021 — Questions 1 à 10</strong> (définition moyens, erreurs SSL/TLS, contrôle d'accès, certif. identité, hachage sans collision, L2TP, identité certif., MSP, clé privée, contenu certif.).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Corrigé Q1 → Q10</strong>
+            <ul>
+              <li><strong>Q1 :</strong> <strong>c) les mécanismes de sécurité</strong> <em>(corrigé — le jaune mettait a) sécurité informatique, alors que <code>chap 1</code> p. 7 définit « moyens utilisés… en luttant contre les attaques » = mécanismes &amp; protocoles !)</em></li>
+              <li><strong>Q2 :</strong> <strong>b) TLS Record Protocol</strong> ✓ · <strong>Q3 :</strong> <strong>d) couche application</strong> <em>(corrigé — <code>chap 1</code> p. 10 : contrôle d'accès = niveau application, pas couche d'accès !)</em></li>
+              <li><strong>Q4 :</strong> <strong>a) vrai</strong> ✓ · <strong>Q5 :</strong> <em>Coquille d'énoncé :</em> aucune option n'écrit <code>M1 ≠ M2 ⇒ H(M1) ≠ H(M2)</code> (<code>d</code> écrit <code>M1 = M2</code>, ce qui décrit la cohérence ; le jaune sur <code>d</code> est discutable).</li>
+              <li><strong>Q6 :</strong> <strong>d) L2F et PPTP</strong> <em>(corrigé — le jaune mettait c) PPTP et GRE !)</em> · <strong>Q7 :</strong> <strong>a)</strong> ✓ · <strong>Q8 :</strong> <strong>b) Identities</strong> ✓ · <strong>Q9 :</strong> <strong>d) aucune réponse n'est correcte</strong> ✓ · <strong>Q10 :</strong> <strong>a) une signature</strong> (de la CA) ✓.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2021-q11-20" data-year="2021" data-theme="fond,vpn">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2021</span><span class="badge badge-gray">Q11 → Q20</span><span class="badge badge-red">Surlignages corrigés</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>2021 — Questions 11 à 20</strong> (DoS app, similarité empreintes, data at rest, résultat hachage, hachage+signature, schéma p.4, clé privée/certif., alerte certif., émetteur, VPN multicast).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Corrigé Q11 → Q20</strong>
+            <ul>
+              <li><strong>Q11 :</strong> <strong>b) Déni d'accès à l'application</strong> · <strong>Q12 :</strong> <strong>e) Aucune réponse</strong> <em>(corrigé — le jaune mettait a) !)</em> · <strong>Q13 :</strong> <strong>c) Data at rest</strong> ✓</li>
+              <li><strong>Q14 :</strong> <strong>b) texte d'entrée et d) caractéristique de H</strong> (pas de clé en hachage simple — jaune sur c) faux !)</li>
+              <li><strong>Q15 :</strong> <em>Hachage + signature =</em> authentification, <strong>intégrité</strong> et non-répudiation (pas confidentialité ! Les options a et b contiennent « confidentialité » par coquille).</li>
+              <li><strong>Q16 :</strong> <strong>c) 3 services de sécurité</strong> <em>(corrigé — le jaune mettait b) 2 !)</em> · <strong>Q17 :</strong> <strong>b) faux</strong> <em>(corrigé — répond à « clé <strong>publique</strong> », pas privée !)</em></li>
+              <li><strong>Q18 :</strong> <strong>a) et b)</strong> ✓ · <strong>Q19 :</strong> <strong>b) l'entité délivrant le certificat</strong> ✓ · <strong>Q20 :</strong> <strong>a) L2TP et b) GRE (« EGR »)</strong> <em>(IPSec seul ne fait pas de multicast — le jaune sur c) seul est incomplet !)</em></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2021-q21-30" data-year="2021" data-theme="tls,vpn">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2021</span><span class="badge badge-gray">Q21 → Q30</span><span class="badge badge-red">Surlignages corrigés</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>2021 — Questions 21 à 30</strong> (apps IP, compatibilité L2F/L2TP, figure <code>Certificate</code>, figure <code>ServerHelloDone</code>, web/email/FTP, <code>Server MAC</code>/CBC, <code>Client Cipher</code>, signature/répudiation, max services VPN, <code>ALERT</code>).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Corrigé Q21 → Q30</strong>
+            <ul>
+              <li><strong>Q21 :</strong> <strong>b) IPSec</strong> ✓ · <strong>Q22 :</strong> <strong>b) faux</strong> <em>(corrigé — c'est L2TP qui est compatible avec L2F, pas l'inverse ! <code>chap 3</code> p. 11)</em></li>
+              <li><strong>Q23 :</strong> <strong>a) et d)</strong> (envoi du certificat et clé publique du serveur) · <strong>Q24 :</strong> <em>ServerHelloDone</em> = fin des messages initiaux du serveur (<code>c</code> faux car la négociation n'est pas encore terminée).</li>
+              <li><strong>Q25 :</strong> <strong>d) SSL/TLS</strong> ✓ · <strong>Q26 :</strong> <strong>b) faux</strong> <em>(corrigé — HMAC, pas CBC !)</em> · <strong>Q27 :</strong> <strong>c) un seul sens</strong> <em>(corrigé — le jaune mettait d) !)</em></li>
+              <li><strong>Q28 :</strong> <strong>a) vrai</strong> ✓ · <strong>Q29 :</strong> <strong>b) 3 services</strong> <em>(corrigé — le jaune mettait d) 4 !)</em> · <strong>Q30 :</strong> <strong>b) TLS Record Protocol</strong> <em>(corrigé — le jaune mettait a) !)</em></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2021-q31-40" data-year="2021" data-theme="fond,vpn,tls">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2021</span><span class="badge badge-gray">Q31 → Q40</span><span class="badge badge-red">Surlignages corrigés</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>2021 — Questions 31 à 40</strong> (app cliente VPN, critères VPN, combinaison compatible, début confidentialité, <code>server IV</code>, définition sécurité informatique, clé racine, dérivation 6 clés, <code>Record Protocol</code>, décision niveau sécurité).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Corrigé Q31 → Q40</strong>
+            <ul>
+              <li><strong>Q31 :</strong> <strong>b) remote access VPN</strong> ✓ · <strong>Q32 :</strong> <strong>b) faux</strong> (dépend aussi de la sécurité, du trafic IP/non-IP, multicast…) · <strong>Q33 :</strong> <strong>a) vrai</strong> ✓</li>
+              <li><strong>Q34 :</strong> <strong>b) TLS Record Protocol</strong> <em>(corrigé — le jaune mettait a) !)</em> · <strong>Q35 :</strong> <strong>b) mode CBC</strong> ✓ · <strong>Q36 :</strong> <strong>c) la sécurité informatique</strong> ✓ (<code>chap 1</code>, p. 5 verbatim!)</li>
+              <li><strong>Q37 :</strong> <strong>b) autorité de confiance</strong> ✓ · <strong>Q38 :</strong> <strong>d) plusieurs fonctions, plusieurs fois</strong> <em>(corrigé — MD5+SHA itératives !)</em></li>
+              <li><strong>Q39 :</strong> <strong>b) L'entête MAC est chiffré avec le datagramme</strong> <em>(corrigé — le jaune mettait d) !)</em> · <strong>Q40 :</strong> <strong>c) Les deux entités client et serveur</strong> ✓</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Révision Master MP2L · Matière 8/8 : <strong>Sécurité des BD et des applications Web</strong> · <a href="secu-app.html">← 7. Sécu App</a> · <a href="index.html">Accueil</a> · 🎉 <strong>Portail complet 8/8 !</strong>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

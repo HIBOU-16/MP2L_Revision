@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5. Dév. App. Mobiles avec Android — Examens &amp; TD corrigés MP2L</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-subject="android">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">MP2L · M2</span>
+        <span>Android Mobile</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a class="nav-link" href="index.html">← Accueil</a>
+        <a class="nav-link" href="qa.html">1. QA</a>
+        <a class="nav-link" href="cloud.html">2. Cloud</a>
+        <a class="nav-link" href="dos.html">3. DOS</a>
+        <a class="nav-link" href="modelisation.html">4. Modélisation</a>
+        <a class="nav-link active" href="android.html">5. Android</a>
+        <a class="nav-link" href="mldl.html">6. ML/DL</a>
+        <a class="nav-link" href="secu-app.html">7. Sécu App</a>
+        <a class="nav-link" href="secu-bd.html">8. Sécu BD</a>
+      </nav>
+      <button class="btn btn-sm" id="themeToggle" type="button">🌙 Sombre</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Priorité #5 · Jour 2 (Janvier 2027) · UE 11 · Coeff 2 · Mme Imen Lassoued</span>
+      <h1>Développement d'Applications Mobiles avec Android</h1>
+      <p>Correction intégrale des <strong>3 examens (2023, 2024* et 2026)</strong> enrichie d'un <strong>pack bonus TD1 → TD4</strong> (conformément à votre demande), avec <strong>maquettes d'écrans Android SVG</strong>, schéma du cycle de vie et code XML/Java vérifié.</p>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>3 examens</strong><span>2023, 2024 (reclassé*), 2026</span></div>
+        <div class="stat-box"><strong>+ 4 TD bonus</strong><span>TD1, TD2, TD3, TD4 inclus</span></div>
+        <div class="stat-box"><strong>15 fiches</strong><span>100 % des questions traitées</span></div>
+        <div class="stat-box"><strong>3 maquettes UI</strong><span>Dessins XML en SVG 2D</span></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title">
+        <span>🎯 Votre progression sur cette matière</span>
+        <span class="badge badge-blue" id="subjectProgressText">0 / 15 maîtrisées (0 %)</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="subjectProgressBar"></div></div>
+      <div class="warn-box" style="margin:0.75rem 0 0;">
+        <strong class="lbl">📁 Fichier reclassé depuis <code>COURS M2</code></strong>
+        L'examen du <strong>10 janvier 2024</strong> (<code>examen_MP2L_2024_correction.pdf</code>) était rangé dans <code>COURS M2/.../Android/</code> au lieu de <code>Exams M2/Dev Mobile ✅/</code>. Il est bien intégré ici avec les corrections complètes des questions laissées vides (Ex1 Q6–Q9).
+      </div>
+    </section>
+
+    <!-- Synthèse + Cycle de vie SVG -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>🧠 Synthèse des notions clés &amp; Cycle de vie d'une Activité</span>
+        <span class="badge badge-teal">Indispensables à l'examen</span>
+      </div>
+      <div class="grid-2" style="align-items:center;">
+        <div class="inline-figure" style="margin:0;">
+          <svg viewBox="0 0 460 280" width="460" role="img" aria-label="Cycle de vie Activity Android">
+            <defs><marker id="la" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a"/></marker></defs>
+            <g font-size="11" font-weight="700" text-anchor="middle">
+              <rect x="150" y="10" width="140" height="30" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="220" y="29" fill="#1e3a8a">onCreate()</text>
+              <rect x="150" y="54" width="140" height="30" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="220" y="73" fill="#1e3a8a">onStart()</text>
+              <rect x="150" y="98" width="140" height="30" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="220" y="117" fill="#14532d">onResume() · Active</text>
+              <rect x="150" y="150" width="140" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="220" y="169" fill="#92400e">onPause()</text>
+              <rect x="150" y="194" width="140" height="30" rx="6" fill="#ffedd5" stroke="#ea580c"/><text x="220" y="213" fill="#9a3412">onStop()</text>
+              <rect x="150" y="238" width="140" height="30" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="220" y="257" fill="#991b1b">onDestroy()</text>
+              <rect x="330" y="124" width="115" height="30" rx="6" fill="#e0e7ff" stroke="#4f46e5"/><text x="387" y="143" fill="#312e81">onRestart()</text>
+            </g>
+            <g stroke="#0f172a" stroke-width="1.5" marker-end="url(#la)">
+              <line x1="220" y1="40" x2="220" y2="52"/>
+              <line x1="220" y1="84" x2="220" y2="96"/>
+              <line x1="220" y1="128" x2="220" y2="148"/>
+              <line x1="220" y1="180" x2="220" y2="192"/>
+              <line x1="220" y1="224" x2="220" y2="236"/>
+            </g>
+            <path d="M 150 165 L 95 165 L 95 113 L 148 113" fill="none" stroke="#16a34a" stroke-width="1.4" marker-end="url(#la)"/>
+            <text x="88" y="142" font-size="9" text-anchor="end" fill="#15803d">Retour au 1er plan</text>
+            <path d="M 290 209 L 387 209 L 387 156" fill="none" stroke="#4f46e5" stroke-width="1.4" marker-end="url(#la)"/>
+            <path d="M 387 124 L 387 69 L 292 69" fill="none" stroke="#4f46e5" stroke-width="1.4" marker-end="url(#la)"/>
+            <text x="20" y="257" font-size="8.5" fill="var(--muted)">NB : onDestroy() peut ne pas</text>
+            <text x="20" y="268" font-size="8.5" fill="var(--muted)">être appelée si kill mémoire !</text>
+          </svg>
+          <figcaption>Cycle de vie Android — <code>Vie dune application.pdf</code> &amp; <code>correction TD4.pdf</code>.</figcaption>
+        </div>
+        <div class="grid-2" style="gap:0.65rem;">
+          <figure class="inline-figure" style="margin:0;" data-lightbox data-caption="Slide : Vie dune application.pdf">
+            <img src="assets/img/android/slide_lifecycle.png" alt="Slide Lifecycle">
+            <figcaption><code>Vie dune application.pdf</code></figcaption>
+          </figure>
+          <figure class="inline-figure" style="margin:0;" data-lightbox data-caption="Slide : ch3-presentiel.pdf (Fragments)">
+            <img src="assets/img/android/slide_fragment.png" alt="Slide Fragment">
+            <figcaption><code>ch3-presentiel.pdf</code></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galerie photos -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>📷 Photos des sujets d'examen originaux (cliquez pour zoomer)</span>
+        <span class="badge badge-gray">11 pages</span>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card" data-lightbox data-caption="Android 2026 Principale — p. 1/3"><img src="assets/img/android/exam_and_2026_p1.jpg" alt="Android 2026 p1"><figcaption>2026 · p. 1/3 (QCM)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Android 2026 Principale — p. 2/3"><img src="assets/img/android/exam_and_2026_p2.jpg" alt="Android 2026 p2"><figcaption>2026 · p. 2/3 (Fragment)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Android 2026 Principale — p. 3/3"><img src="assets/img/android/exam_and_2026_p3.jpg" alt="Android 2026 p3"><figcaption>2026 · p. 3/3 (ListView)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Android 2024 Principale — p. 1/5"><img src="assets/img/android/exam_and_2024_p1.jpg" alt="Android 2024 p1"><figcaption>2024 · p. 1/5</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Android 2024 Principale — p. 2/5"><img src="assets/img/android/exam_and_2024_p2.jpg" alt="Android 2024 p2"><figcaption>2024 · p. 2/5</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Android 2024 Principale — p. 3/5"><img src="assets/img/android/exam_and_2024_p3.jpg" alt="Android 2024 p3"><figcaption>2024 · p. 3/5</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Android 2024 Principale — p. 4/5"><img src="assets/img/android/exam_and_2024_p4.jpg" alt="Android 2024 p4"><figcaption>2024 · p. 4/5</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Android 2024 Principale — p. 5/5"><img src="assets/img/android/exam_and_2024_p5.jpg" alt="Android 2024 p5"><figcaption>2024 · p. 5/5</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Android 2023 Principale — p. 1/3"><img src="assets/img/android/exam_and_2023_p1.jpg" alt="Android 2023 p1"><figcaption>2023 · p. 1/3</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Android 2023 Principale — p. 2/3"><img src="assets/img/android/exam_and_2023_p2.jpg" alt="Android 2023 p2"><figcaption>2023 · p. 2/3</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Android 2023 Principale — p. 3/3"><img src="assets/img/android/exam_and_2023_p3.jpg" alt="Android 2023 p3"><figcaption>2023 · p. 3/3</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Filtres -->
+    <div class="filter-bar" role="region" aria-label="Filtres Android">
+      <div class="filter-row">
+        <input type="search" class="search-input" id="searchInput" placeholder="🔎 Rechercher (ex : Fragment, ListView, ArrayAdapter, Intent, Toast, onPause, onDestroy, Menu, SharedPreferences, DVM...)">
+        <button class="btn btn-sm" id="hideAllBtn" type="button">🙈 Masquer réponses</button>
+        <button class="btn btn-sm btn-primary" id="showAllBtn" type="button">👁 Tout afficher</button>
+        <button class="btn btn-sm" id="resetFiltersBtn" type="button">↺ Réinitialiser</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Source :</strong>
+        <button class="chip active" data-filter-year="all" type="button">Toutes</button>
+        <button class="chip" data-filter-year="2026" type="button">2026</button>
+        <button class="chip" data-filter-year="2024" type="button">2024</button>
+        <button class="chip" data-filter-year="2023" type="button">2023</button>
+        <button class="chip" data-filter-year="TD" type="button">Bonus TD1–TD4</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Thème :</strong>
+        <button class="chip active" data-filter-theme="all" type="button">Tous</button>
+        <button class="chip" data-filter-theme="qcm" type="button">QCM / Fondamentaux</button>
+        <button class="chip" data-filter-theme="fragment" type="button">Fragments</button>
+        <button class="chip" data-filter-theme="liste" type="button">ListView / Adapter</button>
+        <button class="chip" data-filter-theme="ui" type="button">XML / Maquettes UI</button>
+        <button class="chip" data-filter-theme="intent" type="button">Activity / Intent / Cycle</button>
+        <button class="chip" data-filter-theme="td" type="button">Menus / Permissions / Stockage</button>
+      </div>
+      <div class="filter-row" style="justify-content:space-between;">
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+          <strong style="font-size:0.8rem; color:var(--muted);">Statut :</strong>
+          <button class="chip active" data-filter-status="all" type="button">Toutes</button>
+          <button class="chip" data-filter-status="todo" type="button">À faire</button>
+          <button class="chip" data-filter-status="review" type="button">À revoir</button>
+          <button class="chip" data-filter-status="ok" type="button">Maîtrisées</button>
+        </div>
+        <span style="font-size:0.8rem; font-weight:700; color:var(--primary);" id="filterCount">15 / 15 fiche(s) affichée(s)</span>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState">Aucune question ne correspond à vos filtres.</div>
+
+    <!-- ==================== EXAMEN 2026 ==================== -->
+    <section class="exam-group" id="exam-2026">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 14 janvier 2026</h2>
+          <div class="sub">Source : <code>Exams M2/exams m2 25-26.pdf</code> (p. 20–22) · Ex1 QCM (4) + Ex2 Fragments (7) + Ex3 ListView (9) = 20 pts</div>
+        </div>
+        <span class="badge badge-blue">2026 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2026-ex1" data-year="2026" data-theme="qcm,intent,fragment,liste">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 1 · 4 pts</span><span class="badge badge-teal">QCM (8 questions)</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          Pour chaque question, donner la ou les bonne(s) réponse(s) :
+          <ol class="sub-list">
+            <li>Un Fragment : (a) sans activité (b) propre cycle de vie (c) app indépendante</li>
+            <li><code>onPause()</code> est appelée : (a) lancement (b) partiellement invisible (c) après <code>onDestroy()</code></li>
+            <li>Un <code>ListView</code> nécessite obligatoirement : (a) Fragment (b) BD (c) Adapter</li>
+            <li>Un <code>ArrayAdapter</code> sert à : (a) lancer une activité (b) lier une liste de données à une vue (c) permissions</li>
+            <li>Récupérer des données envoyées par un Intent : (a) <code>getResources()</code> (b) <code>getIntent()</code> (c) <code>getAssets()</code></li>
+            <li>Une activité peut être détruite par le système : (a) Oui, manque mémoire (b) Non jamais (c) Seulement si l'utilisateur quitte</li>
+            <li><code>SharedPreferences</code> permet de : (a) images volumineuses (b) sauvegarder paramètres simples (c) cycle de vie</li>
+            <li>La méthode <code>onDestroy()</code> : (a) toujours appelée (b) peut ne pas être appelée (c) avant <code>onPause()</code></li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Corrigé Q1 → Q8</strong>
+            1. <strong>b)</strong> Possède son propre cycle de vie (lié à l'activité hôte) ·
+            2. <strong>b)</strong> Partiellement invisible (perd le focus) ·
+            3. <strong>c)</strong> Un <strong>Adapter</strong> ·
+            4. <strong>b)</strong> Lier une liste de données à une vue ·
+            5. <strong>b)</strong> <code>getIntent()</code> (puis <code>getStringExtra(...)</code>, etc.) ·
+            6. <strong>a)</strong> Oui, en cas de manque de mémoire ·
+            7. <strong>b)</strong> Sauvegarder des paramètres simples (clé/valeur) ·
+            8. <strong>b)</strong> Peut ne pas être appelée (si le processus est tué brutalement par le système).
+          </div>
+          <div class="source-line">📚 Sources : <code>Vie dune application.pdf</code>, <code>Application Liste.pdf</code>, <code>ch3-presentiel.pdf</code>, <code>correction TD4.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex2" data-year="2026" data-theme="fragment">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 2 · 7 pts</span><span class="badge badge-teal">Fragments</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><code>MainActivity</code> + <code>InfoFragment</code> :
+          <ol class="sub-list">
+            <li>Qu'est-ce qu'un Fragment ?</li>
+            <li>Deux différences entre une activité et un fragment.</li>
+            <li>Méthode d'un fragment définissant son interface graphique ?</li>
+            <li>Ligne XML pour intégrer statiquement un fragment dans une activité.</li>
+            <li>Dans quelle méthode de l'activité ajoute-t-on dynamiquement un fragment ? Pourquoi ?</li>
+            <li>Code Java permettant d'ajouter <code>InfoFragment</code> à <code>MainActivity</code>.</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li>Un <strong>Fragment</strong> est un sous-module réutilisable d'interface graphique et de comportement qui vit <em>à l'intérieur</em> d'une activité (possède son propre cycle de vie, dépendant de l'activité hôte).</li>
+              <li>① Une activité peut être lancée de façon autonome et doit être déclarée dans <code>AndroidManifest.xml</code> (contrairement au Fragment) ; ② Une activité représente généralement tout un écran, alors que plusieurs fragments peuvent coexister dans un même écran (tablette/smartphone) et être remplacés dynamiquement.</li>
+              <li><strong><code>onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)</code></strong> (retourne la <code>View</code> inflatée).</li>
+              <li><code>&lt;fragment android:id="@+id/info_fragment" android:name="com.example.InfoFragment" android:layout_width="match_parent" android:layout_height="wrap_content"/&gt;</code></li>
+              <li>Dans <strong><code>onCreate()</code></strong> (en vérifiant <code>if (savedInstanceState == null)</code>) pour initialiser le fragment une seule fois à la création de l'activité et éviter de le dupliquer lors d'une rotation d'écran.</li>
+              <li><pre><code>if (savedInstanceState == null) {
+    getSupportFragmentManager()
+        .beginTransaction()
+        .add(R.id.fragment_container, new InfoFragment())
+        .commit();
+}</code></pre></li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>ch3-presentiel.pdf</code> (Fragments).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex3-xml" data-year="2026" data-theme="liste,ui">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 3 · Q1–Q4</span><span class="badge badge-teal">ListView XML + Dessin</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Afficher la liste des modules : <em>Android, Réseaux, Intelligence Artificielle, Sécurité</em>.<br>1. Composant graphique ? 2. Compléter <code>activity_modules.xml</code>. 3. Donner un <code>id</code>. 4. Dessiner l'interface graphique.</div>
+        <div class="q-answer-wrap">
+          <div class="grid-2" style="align-items:center;">
+            <div class="answer-box" style="margin:0;"><strong class="lbl">Réponse (Q1–Q3)</strong>
+              <p style="margin:0 0 0.3rem;"><strong>1.</strong> <strong><code>ListView</code></strong> (ou <code>RecyclerView</code>).</p>
+              <p style="margin:0 0 0.25rem;"><strong>2–3. Balise à ajouter dans le <code>LinearLayout</code> :</strong></p>
+              <pre><code>&lt;ListView
+    android:id="@+id/listViewModules"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" /&gt;</code></pre>
+            </div>
+            <div class="inline-figure" style="margin:0;">
+              <svg viewBox="0 0 210 245" width="185" role="img" aria-label="Maquette Android Liste des modules">
+                <rect x="20" y="6" width="170" height="232" rx="18" fill="#1e293b"/>
+                <rect x="28" y="24" width="154" height="194" rx="4" fill="#fff"/>
+                <rect x="28" y="24" width="154" height="24" fill="#2563eb"/>
+                <text x="36" y="40" font-size="9.5" fill="#fff" font-weight="700">ModulesApp</text>
+                <text x="38" y="66" font-size="11.5" font-weight="700" fill="#0f172a">Liste des modules</text>
+                <g font-size="10.5" fill="#334155">
+                  <rect x="34" y="76" width="142" height="26" fill="#f8fafc" stroke="#cbd5e1"/><text x="42" y="93">Android</text>
+                  <rect x="34" y="102" width="142" height="26" fill="#fff" stroke="#cbd5e1"/><text x="42" y="119">Réseaux</text>
+                  <rect x="34" y="128" width="142" height="26" fill="#f8fafc" stroke="#cbd5e1"/><text x="42" y="145">Intelligence Artificielle</text>
+                  <rect x="34" y="154" width="142" height="26" fill="#fff" stroke="#cbd5e1"/><text x="42" y="171">Sécurité</text>
+                </g>
+              </svg>
+              <figcaption>Q4 : Maquette <code>activity_modules.xml</code></figcaption>
+            </div>
+          </div>
+          <div class="source-line">📚 Sources : <code>Application Liste.pdf</code> &amp; <code>TD2_correction.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex3-java" data-year="2026" data-theme="liste">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 3 · Q5–Q6</span><span class="badge badge-teal">ArrayAdapter Java</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><strong>5.</strong> Compléter les parties manquantes <code>a, b, c, d, e</code> de <code>ModulesActivity.java</code>. <strong>6.</strong> Préciser le rôle de l'<code>ArrayAdapter</code>.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <pre><code>// a. Associer l'interface graphique à l'activité
+setContentView(R.layout.activity_modules);
+
+// b. Récupérer le ListView à partir de son id
+listView = findViewById(R.id.listViewModules);
+
+// c. Initialiser la liste des modules
+modules = new ArrayList&lt;&gt;();
+modules.add("Android");
+modules.add("Réseaux");
+modules.add("Intelligence Artificielle");
+modules.add("Sécurité");
+
+// d. Créer l'ArrayAdapter
+ArrayAdapter&lt;String&gt; adapter = new ArrayAdapter&lt;&gt;(
+    this,
+    android.R.layout.simple_list_item_1,
+    modules
+);
+
+// e. Associer l'adapter au ListView
+listView.setAdapter(adapter);</code></pre>
+            <p style="margin:0.35rem 0 0;"><strong>6. Rôle de <code>ArrayAdapter</code> :</strong> sert de <strong>pont</strong> entre la source de données (<code>ArrayList&lt;String&gt;</code> / tableau) et le composant graphique (<code>ListView</code>) en convertissant chaque donnée en une <code>View</code> affichable (ex. <code>simple_list_item_1</code>).</p>
+          </div>
+          <div class="source-line">📚 Sources : <code>Application Liste.pdf</code> &amp; <code>TD2_correction.pdf</code> (p. 1).</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2024 ==================== -->
+    <section class="exam-group" id="exam-2024">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 10 janvier 2024</h2>
+          <div class="sub">Source : <code>COURS M2/.../examen_MP2L_2024_correction.pdf</code> (5 p. — reclassé depuis <code>COURS M2</code>)</div>
+        </div>
+        <span class="badge badge-blue">2024 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2024-ex1-q1-5" data-year="2024" data-theme="qcm">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 1 · Q1–Q5</span><span class="badge badge-teal">Fondamentaux Android</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Trois composants du Framework Android. 2. Qu'est-ce que le SDK ? 3. Qu'est-ce que la DVM ? 4. Rôle de <code>AndroidManifest.xml</code>. 5. Acronyme APK.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            1. <strong>Activities, Services, Broadcast Receivers, Content Providers</strong> (et Fragments). ·
+            2. <strong>SDK (<em>Software Development Kit</em>)</strong> : ensemble d'outils, bibliothèques, API et émulateur pour développer, compiler et tester des apps Android. ·
+            3. <strong>DVM (<em>Dalvik Virtual Machine</em>)</strong> : machine virtuelle basée sur des registres utilisée sur Android (ancêtre d'ART) pour exécuter les fichiers <code>.dex</code>. ·
+            4. <strong><code>AndroidManifest.xml</code></strong> : décrit l'identité du package, les composants (activités, services…), l'activité de lancement, les permissions et exigences système. ·
+            5. <strong>APK (<em>Android Package Kit</em>)</strong> : archive compressée contenant le code compilé (<code>.dex</code>), les ressources, les assets et le manifeste pour installer l'app sur Android.
+          </div>
+          <div class="source-line">📚 Sources : <code>Cours_Android_Master_Intro1.pdf</code> &amp; <code>examen_MP2L_2024_correction.pdf</code> (p. 1).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex1-q6-9" data-year="2024" data-theme="intent,ui">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 1 · Q6–Q9</span><span class="badge badge-teal">ID, Intent &amp; Toast</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">6. Signification du <code>+</code> dans <code>android:id="@+id/un_id"</code>. 7. Différence activité vs service. 8. Objet pour démarrer une activité + exemple. 9. Compléter le code du <code>Toast</code> sur clic de <code>btn_Afficher</code> affichant <code>etxt1</code>.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue (laissées vides dans le PDF 2024 !)</strong>
+            <ul>
+              <li><strong>6. Le <code>+</code></strong> demande au compilateur de <strong>créer un nouvel identifiant</strong> nommé <code>un_id</code> dans la classe générée <code>R.id</code> (s'il n'existe pas déjà).</li>
+              <li><strong>7. Activité vs Service :</strong> une <strong>Activity</strong> possède une interface graphique (interagit directement avec l'utilisateur) ; un <strong>Service</strong> s'exécute en arrière-plan <em>sans UI</em> (ex. musique, téléchargement, synchro).</li>
+              <li><strong>8. Objet <code>Intent</code> :</strong>
+                <code>Intent i = new Intent(this, SecondActivity.class); startActivity(i);</code></li>
+              <li><strong>9. Code complet du clic + Toast :</strong>
+                <pre><code>btn_Afficher.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Toast.makeText(MonActivity.this,
+            etxt1.getText().toString(),
+            Toast.LENGTH_SHORT).show();
+    }
+});</code></pre>
+              </li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Sources : <code>TD1_correction (1).pdf</code> &amp; <code>Chapitre 1.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex2-ui" data-year="2024" data-theme="ui">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 2 · Q1–Q6</span><span class="badge badge-teal">XML Calculatrice</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><code>choixOperation.xml</code> (<code>LinearLayout</code> vertical : <code>TextView</code> « Application de calcul », 2 <code>EditText</code> numériques, <code>RadioGroup</code> Somme/Différence, <code>Button</code> centré « Calculer », <code>TextView</code> « Resultat »).<br>Dessiner l'interface, rôle de <code>RadioGroup</code>, de <code>layout_gravity="center"</code>, qu'est-ce qu'une <code>Activity</code> (hérite de quoi ?) et différence avec application.</div>
+        <div class="q-answer-wrap">
+          <div class="grid-2" style="align-items:center;">
+            <div class="answer-box" style="margin:0;"><strong class="lbl">Réponse (Q3–Q6)</strong>
+              <ul style="margin:0.2rem 0 0;">
+                <li><strong><code>RadioGroup</code> :</strong> regroupe des <code>RadioButton</code> pour assurer un <strong>choix exclusif</strong> (un seul coché à la fois).</li>
+                <li><strong><code>layout_gravity="center"</code> :</strong> centre la vue horizontalement/verticalement dans son conteneur parent.</li>
+                <li><strong>Activity :</strong> écran / composant principal gérant l'UI et la logique d'interaction ; hérite de <code>Activity</code> (ou <code>AppCompatActivity</code>).</li>
+                <li><strong>Différence :</strong> une application regroupe généralement <em>plusieurs</em> activités.</li>
+              </ul>
+            </div>
+            <div class="inline-figure" style="margin:0;">
+              <svg viewBox="0 0 210 250" width="185" role="img" aria-label="Maquette Calculatrice 2024">
+                <rect x="20" y="6" width="170" height="236" rx="18" fill="#1e293b"/>
+                <rect x="28" y="24" width="154" height="198" rx="4" fill="#fff"/>
+                <text x="36" y="42" font-size="11" font-weight="700" fill="#0f172a">Application de calcul</text>
+                <rect x="36" y="52" width="138" height="22" fill="#f8fafc" stroke="#94a3b8" rx="3"/><text x="42" y="67" font-size="8.5" fill="#94a3b8">val1 (number)</text>
+                <rect x="36" y="80" width="138" height="22" fill="#f8fafc" stroke="#94a3b8" rx="3"/><text x="42" y="95" font-size="8.5" fill="#94a3b8">val2 (number)</text>
+                <circle cx="44" cy="118" r="5" fill="#2563eb" stroke="#1e3a8a"/><text x="55" y="122" font-size="10" fill="#0f172a">Somme</text>
+                <circle cx="44" cy="138" r="5" fill="#fff" stroke="#64748b"/><text x="55" y="142" font-size="10" fill="#0f172a">Différence</text>
+                <rect x="65" y="156" width="80" height="24" rx="5" fill="#2563eb"/><text x="105" y="172" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">Calculer</text>
+                <text x="105" y="202" text-anchor="middle" font-size="11" fill="#334155">Resultat</text>
+              </svg>
+              <figcaption>Q2 : Maquette <code>choixOperation.xml</code></figcaption>
+            </div>
+          </div>
+          <div class="source-line">📚 Source : <code>examen_MP2L_2024_correction.pdf</code>, p. 2–3.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex2-java" data-year="2024" data-theme="intent">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 2 · Q7–Q12 + Intent</span><span class="badge badge-teal">CalculActivity &amp; Intent</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Associer le layout, signature de <code>calculer</code>, initialiser <code>b1</code>/<code>b2</code> dans <code>onCreate()</code>, étapes pour créer <code>ResultActivity</code>, et passage de <code>resultat</code> via <code>Intent</code> (<code>"mess"</code>).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <pre><code>// Q7 : associer layout (NB: en projet Android réel, tout en minuscules : choix_operation)
+setContentView(R.layout.choixOperation);
+
+// Q8 : signature imposée par android:onClick="calculer"
+public void calculer(View v) { ... }
+
+// Q9–Q10 : dans onCreate() car la hiérarchie de vues existe après setContentView()
+b1 = findViewById(R.id.somme);
+b2 = findViewById(R.id.diff);
+
+// Q11 : 4 étapes pour créer ResultActivity :
+// 1. Classe Java héritant de Activity/AppCompatActivity (avec onCreate)
+// 2. Fichier layout XML dans res/layout/
+// 3. Associer via setContentView(...)
+// 4. Déclarer &lt;activity android:name=".ResultActivity"/&gt; dans AndroidManifest.xml
+
+// Intent explicite + envoi de donnée (Q12 + 1–3)
+Intent i = new Intent(CalculActivity.this, ResultActivity.class);
+i.putExtra("mess", resultat);
+startActivity(i);</code></pre>
+          </div>
+          <div class="source-line">📚 Source : <code>examen_MP2L_2024_correction.pdf</code>, p. 4–5.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2023 ==================== -->
+    <section class="exam-group" id="exam-2023">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 11 janvier 2023</h2>
+          <div class="sub">Source : <code>Exams M2/Dev Mobile ✅/Dev-Mobile-Principale-2023.pdf</code> (3 p.) · Ex1 QCM (5) + Ex2 Questions &amp; XML (15)</div>
+        </div>
+        <span class="badge badge-blue">2023 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2023-ex1" data-year="2023" data-theme="qcm,intent">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 1 · 5 pts</span><span class="badge badge-teal">QCM (5 questions)</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          <ol class="sub-list">
+            <li>A lance B, on clique sur « retour » : B est détruite et dépilée. (Vrai / Faux)</li>
+            <li>Chaque activité doit être enregistrée dans <code>AndroidManifest.xml</code>. (Vrai / Faux)</li>
+            <li>Méthode obligatoirement implémentée : (a) <code>onPause()</code> (b) <code>onResume()</code> (c) <code>onCreate()</code> (d) <code>onDestroy()</code></li>
+            <li>À quoi correspond Dalvik ? (a) JDK (b) machine virtuelle Android (c) JRE</li>
+            <li>Ligne associant le XML <code>ListeItem</code> à <code>ListeActivity</code> : (a) <code>findViewById</code> (b) <code>setContentView(R.layout.ListeItem)</code> (c) <code>layout()</code> (d) <code>layout=</code></li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Corrigé Q1 → Q5</strong>
+            1. <strong>a) Vrai</strong> (dépilée de la <em>back stack</em> et détruite) ·
+            2. <strong>a) Vrai</strong> ·
+            3. <strong>c) <code>onCreate()</code></strong> ·
+            4. <strong>b) Machine virtuelle Android</strong> ·
+            5. <strong>b) <code>setContentView(R.layout.ListeItem)</code></strong>. <em>(NB : en Android Studio, noms de fichiers XML en minuscules.)</em>
+          </div>
+          <div class="source-line">📚 Source : <code>Cours_Android_Master_Intro1.pdf</code> &amp; <code>Vie dune application.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2023-ex2-q1-9" data-year="2023" data-theme="qcm,intent">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 2 · Q1–Q9 (12 pts)</span><span class="badge badge-teal">Cours + Toast</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Questions 1 à 9 (Framework, SDK, DVM, Manifest, APK, signe <code>+</code>, Activité vs Service, Intent, Toast sur clic de <code>btn_Afficher</code>).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong><strong>Identique mot pour mot à 2024 Exercice 1 (Q1–Q9) !</strong> Voir les fiches <code>2024-ex1-q1-5</code> et <code>2024-ex1-q6-9</code> ci-dessus.</div>
+          <div class="source-line">📚 Source : <code>Dev-Mobile-Principale-2023.pdf</code> p. 2.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2023-ex2-q10" data-year="2023" data-theme="ui">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2023</span><span class="badge badge-gray">Ex 2 · Q10 (3 pts)</span><span class="badge badge-teal">Dessin RelativeLayout</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Dessiner l'interface graphique correspondant au <code>RelativeLayout</code> (<code>label</code> « Courriel », <code>inputEmail</code> dessous, <code>btnLogin</code> « Envoyer » aligné à gauche dessous, « Annuler » à droite de « Envoyer » aligné en haut, « Retour » centré en bas du parent).</div>
+        <div class="q-answer-wrap">
+          <div class="inline-figure">
+            <svg viewBox="0 0 240 270" width="215" role="img" aria-label="Maquette RelativeLayout Courriel Envoyer Annuler Retour">
+              <rect x="20" y="6" width="200" height="256" rx="20" fill="#1e293b"/>
+              <rect x="30" y="26" width="180" height="214" rx="4" fill="#fff"/>
+              <text x="38" y="46" font-size="11" font-weight="700" fill="#0f172a">Courriel</text>
+              <rect x="38" y="54" width="164" height="26" fill="#f8fafc" stroke="#94a3b8" rx="3"/>
+              <text x="44" y="71" font-size="8.5" fill="#94a3b8">textEmailAddress</text>
+              <!-- Envoyer (left, below inputEmail) -->
+              <rect x="38" y="90" width="74" height="28" rx="5" fill="#2563eb"/>
+              <text x="75" y="108" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">Envoyer</text>
+              <!-- Annuler (toRightOf btnLogin, alignTop) -->
+              <rect x="122" y="90" width="74" height="28" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+              <text x="159" y="108" text-anchor="middle" font-size="10" fill="#0f172a" font-weight="700">Annuler</text>
+              <!-- Retour (alignParentBottom, centerHorizontal) -->
+              <rect x="82" y="204" width="76" height="28" rx="5" fill="#475569"/>
+              <text x="120" y="222" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">Retour</text>
+            </svg>
+            <figcaption>Maquette exacte du <code>RelativeLayout</code> (2023 Ex 2 Q10). Note : <code>android:layout_height="wrap_content"</code> du parent placerait théoriquement « Retour » plus haut si le conteneur ne remplissait pas l'écran (signalez-le en bonus !).</figcaption>
+          </div>
+          <div class="source-line">📚 Source : <code>Dev-Mobile-Principale-2023.pdf</code> p. 2–3.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== BONUS TD1 → TD4 ==================== -->
+    <section class="exam-group" id="bonus-td">
+      <div class="exam-header">
+        <div>
+          <h2>⭐ Pack Bonus Révision — TD1 à TD4 corrigés</h2>
+          <div class="sub">Ajouté à votre demande (seulement 3 examens disponibles) · Sources : <code>TD1_correction</code> → <code>correction TD4.pdf</code></div>
+        </div>
+        <span class="badge badge-teal">Bonus · Cours &amp; TD</span>
+      </div>
+
+      <article class="q-card" data-qid="td1-intent" data-year="TD" data-theme="intent,td">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-teal">TD1</span><span class="badge badge-teal">Intent Explicite / Implicite</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Quelle est la différence entre un <strong>Intent explicite</strong> et un <strong>Intent implicite</strong> ? Donner un exemple de chacun.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse clé</strong>
+            <ul>
+              <li><strong>Intent explicite :</strong> désigne précisément la classe cible (navigation interne) : <code>new Intent(this, SecondActivity.class)</code>.</li>
+              <li><strong>Intent implicite :</strong> décrit une <em>action</em> générale sans nommer l'app (Android choisit l'application capable de la traiter) : <code>new Intent(Intent.ACTION_VIEW, Uri.parse("https://isi.rnu.tn"))</code>.</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>TD1_correction (1).pdf</code>, p. 1.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="td2-adapters" data-year="TD" data-theme="liste,td">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-teal">TD2</span><span class="badge badge-teal">ListView vs RecyclerView</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Différence <code>ListView</code> vs <code>RecyclerView</code>. 2. Comment afficher plusieurs textes + image dans une liste ? 3. Rôle de <code>LayoutInflater</code> et du recyclage de vue dans <code>getView()</code>. 4. Écouteur de clic sur un item.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponses clés</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong><code>RecyclerView</code></strong> est recommandé pour les longues listes dynamiques (impose le pattern <em>ViewHolder</em>, meilleures performances et animations) ; <code>ListView</code> convient aux petites listes simples/fixes.</li>
+              <li><code>ArrayAdapter</code> seul n'affiche qu'un <code>TextView</code> → créer un <strong>adaptateur personnalisé</strong> (étendre <code>BaseAdapter</code> / <code>ArrayAdapter</code>) et surcharger <code>getView(position, convertView, parent)</code>.</li>
+              <li><code>LayoutInflater</code> transforme un fichier XML en objet <code>View</code> Java. Réutiliser <code>convertView</code> évite de ré-instancier des vues à chaque scroll (économie RAM/CPU).</li>
+              <li>Dans <code>ListActivity</code> : surcharger <code>onListItemClick</code>. Dans <code>Activity</code> : implémenter <strong><code>AdapterView.OnItemClickListener</code></strong> et surcharger <code>onItemClick</code>.</li>
+            </ol>
+          </div>
+          <div class="warn-box"><strong class="lbl">ℹ️ Coquille corrigée dans <code>TD2_correction.pdf</code></strong>
+            Le TD écrit <code>AdapterView.onClickListener</code> ; le vrai nom dans le SDK Android est <strong><code>AdapterView.OnItemClickListener</code></strong>.</div>
+          <div class="source-line">📚 Source : <code>TD2_correction.pdf</code>, p. 1–3.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="td3-menus" data-year="TD" data-theme="td">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-teal">TD3</span><span class="badge badge-teal">Menus Android</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Quels sont les deux principaux types de menus Android et comment associer un menu contextuel à une vue ?</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse clé</strong>
+            <ul>
+              <li><strong>Menu d'options (Options Menu) :</strong> actions globales de l'activité (barre d'outils / bouton Menu) — méthodes <code>onCreateOptionsMenu</code> / <code>onOptionsItemSelected</code>.</li>
+              <li><strong>Menu contextuel (Context Menu) :</strong> déclenché par un <strong>appui long</strong> sur une vue précise — l'associer via <strong><code>registerForContextMenu(view)</code></strong>, puis <code>onCreateContextMenu</code> / <code>onContextItemSelected</code>.</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>TD3_Correction.pdf</code>, p. 1–2.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="td4-etat-perm" data-year="TD" data-theme="intent,td">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-teal">TD4</span><span class="badge badge-teal">Cycle, Bundle &amp; Permissions</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Différence <code>onStart()</code> vs <code>onResume()</code>. 2. Sauvegarder/restaurer l'état d'une activité. 3. Autoriser Internet dans le manifeste. 4. Clic long sur un bouton <code>b1</code>.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponses clés</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong><code>onStart()</code></strong> : l'activité devient <em>visible</em>. <strong><code>onResume()</code></strong> : l'activité passe au <em>premier plan</em> et l'utilisateur peut interagir avec elle.</li>
+              <li>Via <strong><code>onSaveInstanceState(Bundle outState)</code></strong> et <strong><code>onRestoreInstanceState(Bundle savedInstanceState)</code></strong> (paires clé/valeur typées).</li>
+              <li>Dans <code>AndroidManifest.xml</code> : <code>&lt;uses-permission android:name="android.permission.INTERNET" /&gt;</code></li>
+              <li><pre><code>b1.setOnLongClickListener(new View.OnLongClickListener() {
+    @Override
+    public boolean onLongClick(View v) {
+        Toast.makeText(MonActivity.this, "long clic!", Toast.LENGTH_SHORT).show();
+        return true; // obligatoire : indique que l'événement est consommé !
+    }
+});</code></pre></li>
+            </ol>
+          </div>
+          <div class="warn-box"><strong class="lbl">ℹ️ Corrections sur <code>correction TD4.pdf</code></strong>
+            Le TD omet <code>State</code> dans <code>onSaveInstanceState</code> / <code>onRestoreInstanceState</code>, et oublie <code>return true;</code> dans <code>onLongClick</code> (obligatoire en Java car la méthode retourne un <code>boolean</code>).</div>
+          <div class="source-line">📚 Source : <code>correction TD4.pdf</code>, p. 1–4.</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Révision Master MP2L · Matière 5/8 : <strong>Dév. App. Mobiles avec Android</strong> · <a href="modelisation.html">← 4. Modélisation</a> · <a href="index.html">Accueil</a>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

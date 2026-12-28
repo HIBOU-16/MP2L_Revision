@@ -1,0 +1,25 @@
+GUIDE DE RÉVISION MASTER MP2L (M2) — EXAMENS CORRIGÉS
+=====================================================
+
+Comment utiliser ce guide ?
+1. Décompressez TOUTE l'archive dans un même dossier (ne pas ouvrir index.html directement depuis le ZIP).
+2. Double-cliquez sur « index.html » pour l'ouvrir dans votre navigateur (Chrome, Edge, Firefox, Safari).
+3. Aucune connexion Internet n'est nécessaire : tout fonctionne 100 % hors-ligne !
+
+Contenu inclus (8/8 matières — 33 examens distincts + 10 TD) :
+- index.html        : Tableau de bord, calendrier Janvier 2027, priorités et suivi
+- qa.html           : 1. Assurance Qualité des Logiciels (6 examens)
+- cloud.html        : 2. Cloud Computing et virtualisation (5 examens + 39 QCM 2026)
+- dos.html          : 3. Développement Orienté Services (6 examens)
+- modelisation.html : 4. Modélisation et Architecture logicielles (5 examens + UML SVG)
+- android.html      : 5. Dév. App. Mobiles avec Android (3 examens + TD1–TD4)
+- mldl.html         : 6. Machine Deep Learning (2 examens + 6 TD + graphe 3D K-Means)
+- secu-app.html     : 7. Sécurité applicative (3 examens)
+- secu-bd.html      : 8. Sécurité des BD et des applications Web (3 examens, 100 questions)
+
+Astuces :
+- Utilisez le bouton « Masquer réponses » pour vous auto-évaluer.
+- Cochez « Maîtrisé » ou « À revoir » : votre progression est sauvegardée localement sur votre appareil.
+- Cliquez sur n'importe quelle photo ou diapositive pour l'agrandir en plein écran.
+- Compatible ordinateur, tablette et téléphone (mode clair / sombre).
+- Pour imprimer / exporter en PDF : Ctrl + P (les réponses masquées s'afficheront automatiquement).

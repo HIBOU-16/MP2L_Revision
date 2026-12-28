@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Révision Master MP2L (M2) — Portail des examens corrigés</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">MP2L · M2</span>
+        <span>Révision Examens Janvier 2027</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation des matières">
+        <a class="nav-link active" href="index.html">Accueil</a>
+        <a class="nav-link" href="qa.html">1. QA</a>
+        <a class="nav-link" href="cloud.html">2. Cloud</a>
+        <a class="nav-link" href="dos.html">3. DOS</a>
+        <a class="nav-link" href="modelisation.html">4. Modélisation</a>
+        <a class="nav-link" href="android.html">5. Android</a>
+        <a class="nav-link" href="mldl.html">6. ML/DL</a>
+        <a class="nav-link" href="secu-app.html">7. Sécu App</a>
+        <a class="nav-link" href="secu-bd.html">8. Sécu BD</a>
+      </nav>
+      <button class="btn btn-sm" id="themeToggle" type="button">🌙 Sombre</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Institut Supérieur d'Informatique · Semestre 3</span>
+      <h1>Tableau de bord de révision — Master MP2L</h1>
+      <p>Corrections structurées des anciens examens (appuyées en priorité sur vos cours et TD officiels, avec photos originales, schémas 2D/3D, filtres interactifs et auto-évaluation).</p>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>8 matières</strong><span>14 / 20 coeff en examen écrit</span></div>
+        <div class="stat-box"><strong>33 examens</strong><span>Distincts (<code>2020.jpg</code> = doublon 2021)</span></div>
+        <div class="stat-box"><strong>8 / 8 terminées</strong><span>🎉 Toutes corrigées !</span></div>
+        <div class="stat-box"><strong id="globalMasteryStat">0 q.</strong><span>Questions maîtrisées</span></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title">
+        <span>📊 Avancement global de la génération & des révisions</span>
+        <span class="badge badge-green" id="globalPctBadge">100 % des matières corrigées ✅</span>
+      </div>
+      <div class="progress-wrap" aria-label="Avancement des matières corrigées">
+        <div class="progress-bar" style="width: 100%"></div>
+      </div>
+      <p style="margin:0.6rem 0 0; font-size:0.88rem; color:var(--muted);">
+        Progression dans vos révisions personnelles (sauvegardée localement dans votre navigateur) :
+        <strong id="personalProgressText">0 question maîtrisée</strong>.
+      </p>
+    </section>
+
+    <!-- Planning réel janvier 2027 -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>📅 Calendrier des examens — Janvier 2027 (2 matières / jour)</span>
+        <span class="badge badge-gray">Ordre issu de votre image annotée</span>
+      </div>
+      <div class="grid-4">
+        <div class="day-card d1">
+          <h4><span class="badge badge-day1">Jour 1</span> · Coeff total : 2</h4>
+          <ul>
+            <li><strong>Sécurité applicative (c.1)</strong> ✅</li>
+            <li><strong>Sécurité des BD &amp; Web (c.1)</strong> ✅</li>
+          </ul>
+        </div>
+        <div class="day-card d2">
+          <h4><span class="badge badge-day2">Jour 2</span> · Coeff total : 4</h4>
+          <ul>
+            <li><strong>Dév. App. Mobiles Android (c.2)</strong> ✅</li>
+            <li><strong>Modélisation &amp; Archi. (c.2)</strong> ✅</li>
+          </ul>
+        </div>
+        <div class="day-card d3">
+          <h4><span class="badge badge-day3">Jour 3</span> · Coeff total : 4</h4>
+          <ul>
+            <li><strong>Machine Deep Learning (c.2)</strong> ✅</li>
+            <li><strong>Assurance Qualité (QA) (c.2)</strong> ✅</li>
+          </ul>
+        </div>
+        <div class="day-card d4">
+          <h4><span class="badge badge-day4">Jour 4</span> · Coeff total : 4</h4>
+          <ul>
+            <li><strong>Développement Orienté Services (c.2)</strong> ✅</li>
+            <li><strong>Cloud Computing &amp; Virt. (c.2)</strong> ✅</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="inline-figure" style="margin-top:1rem;" data-lightbox data-caption="Tableau officiel des UE, ECUE, crédits, coefficients et ordre des dates d'examen (1→4)">
+        <img src="assets/img/common/coefficients_planning.png" alt="Coefficients et ordre des examens MP2L">
+        <figcaption>Cliquez pour agrandir : <code>mp2l matière et coeficients.png</code> — L'UE 14 (Mini-projets, coeff 6) est en contrôle continu uniquement.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Visualisation comparative SVG -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>📈 Volume d'annales &amp; poids (Coefficient) par matière</span>
+        <span class="badge badge-teal">Graphe 2D</span>
+      </div>
+      <div class="inline-figure" style="background:transparent; border:0; padding:0;">
+        <svg viewBox="0 0 820 270" width="820" role="img" aria-label="Comparaison du nombre d'examens et du coefficient par matière">
+          <rect x="0" y="0" width="820" height="270" rx="12" fill="var(--surface-2)"/>
+          <!-- Axes -->
+          <line x1="210" y1="25" x2="210" y2="230" stroke="var(--border)" stroke-width="2"/>
+          <line x1="210" y1="230" x2="780" y2="230" stroke="var(--border)" stroke-width="2"/>
+          <!-- Grid -->
+          <g stroke="var(--border)" stroke-dasharray="4 4" stroke-width="1">
+            <line x1="295" y1="25" x2="295" y2="230"/><line x1="380" y1="25" x2="380" y2="230"/>
+            <line x1="465" y1="25" x2="465" y2="230"/><line x1="550" y1="25" x2="550" y2="230"/>
+            <line x1="635" y1="25" x2="635" y2="230"/><line x1="720" y1="25" x2="720" y2="230"/>
+          </g>
+          <g font-size="11" fill="var(--muted)" text-anchor="middle">
+            <text x="210" y="248">0</text><text x="295" y="248">1</text><text x="380" y="248">2</text>
+            <text x="465" y="248">3</text><text x="550" y="248">4</text><text x="635" y="248">5</text>
+            <text x="720" y="248">6 examens</text>
+          </g>
+          <!-- Bars: 85px per exam -->
+          <g font-size="12" fill="var(--text)" font-weight="600">
+            <text x="200" y="47" text-anchor="end">1. QA (c.2 · J3)</text>
+            <rect x="210" y="33" width="510" height="19" rx="5" fill="#10b981"/>
+            <text x="728" y="47" fill="var(--ok)">6 ✓</text>
+
+            <text x="200" y="72" text-anchor="end">2. Cloud (c.2 · J4)</text>
+            <rect x="210" y="58" width="425" height="19" rx="5" fill="#10b981"/>
+            <text x="643" y="72" fill="var(--ok)">5 ✓</text>
+
+            <text x="200" y="97" text-anchor="end">3. DOS (c.2 · J4)</text>
+            <rect x="210" y="83" width="510" height="19" rx="5" fill="#10b981"/>
+            <text x="728" y="97" fill="var(--ok)">6 ✓</text>
+
+            <text x="200" y="122" text-anchor="end">4. Modélisation (c.2 · J2)</text>
+            <rect x="210" y="108" width="425" height="19" rx="5" fill="#10b981"/>
+            <text x="643" y="122" fill="var(--ok)">5 ✓</text>
+
+            <text x="200" y="147" text-anchor="end">5. Android (c.2 · J2)</text>
+            <rect x="210" y="133" width="255" height="19" rx="5" fill="#10b981"/>
+            <text x="473" y="147" fill="var(--ok)">3 (+TD) ✓</text>
+
+            <text x="200" y="172" text-anchor="end">6. ML / DL (c.2 · J3)</text>
+            <rect x="210" y="158" width="170" height="19" rx="5" fill="#10b981"/>
+            <text x="388" y="172" fill="var(--ok)">2 (+TD) ✓</text>
+
+            <text x="200" y="197" text-anchor="end">7. Sécu App (c.1 · J1)</text>
+            <rect x="210" y="183" width="255" height="19" rx="5" fill="#10b981"/>
+            <text x="473" y="197" fill="var(--ok)">3 ✓</text>
+
+            <text x="200" y="222" text-anchor="end">8. Sécu BD &amp; Web (c.1 · J1)</text>
+            <rect x="210" y="208" width="255" height="19" rx="5" fill="#10b981"/>
+            <text x="473" y="222" fill="var(--ok)">3 ✓</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Les 8 matières dans l'ordre 1 -> 8 -->
+    <section id="matieres">
+      <div class="section-title">
+        <span>📚 Les 8 matières — Ordre de révision validé (1 → 8)</span>
+        <span class="badge badge-green">Vert = corrigé</span>
+      </div>
+
+      <div class="subject-grid">
+        <article class="subject-card is-ready">
+          <div class="subject-head">
+            <div style="display:flex; gap:0.65rem; align-items:flex-start;">
+              <div class="subject-rank">1</div>
+              <div>
+                <h3>Assurance Qualité des Logiciels (QA)</h3>
+                <div class="subject-meta" style="margin-top:0.35rem;">
+                  <span class="badge badge-blue">Coeff 2</span>
+                  <span class="badge badge-day3">Jour 3</span>
+                  <span class="badge badge-green">6 examens corrigés</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="subject-themes"><strong>Thèmes clés :</strong> Triplets de Hoare (6/6), Terminologie &amp; types de tests (6/6), Cas de test &amp; concrétisations (3/6), CMMI, V&amp;V, Boîte noire/blanche.</p>
+          <div class="progress-wrap"><div class="progress-bar" id="bar-qa" style="width:0%"></div></div>
+          <div class="subject-foot">
+            <span style="font-size:0.8rem; color:var(--muted);" id="stat-qa">0 / 28 questions maîtrisées</span>
+            <a class="btn btn-primary btn-sm" href="qa.html">Ouvrir →</a>
+          </div>
+        </article>
+
+        <article class="subject-card is-ready">
+          <div class="subject-head">
+            <div style="display:flex; gap:0.65rem; align-items:flex-start;">
+              <div class="subject-rank">2</div>
+              <div>
+                <h3>Cloud Computing et virtualisation</h3>
+                <div class="subject-meta" style="margin-top:0.35rem;">
+                  <span class="badge badge-blue">Coeff 2</span>
+                  <span class="badge badge-day4">Jour 4</span>
+                  <span class="badge badge-green">5 examens corrigés</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="subject-themes"><strong>Thèmes clés :</strong> Virtualisation &amp; hyperviseurs T1/T2, Docker &amp; Compose, Kubernetes (Pods, Deployments, CLI), NIST, SPoF, IaC + 39 QCM 2026.</p>
+          <div class="progress-wrap"><div class="progress-bar" id="bar-cloud" style="width:0%"></div></div>
+          <div class="subject-foot">
+            <span style="font-size:0.8rem; color:var(--muted);" id="stat-cloud">0 / 38 fiches maîtrisées</span>
+            <a class="btn btn-primary btn-sm" href="cloud.html">Ouvrir →</a>
+          </div>
+        </article>
+
+        <article class="subject-card is-ready">
+          <div class="subject-head">
+            <div style="display:flex; gap:0.65rem; align-items:flex-start;">
+              <div class="subject-rank">3</div>
+              <div>
+                <h3>Développement Orienté Services (DOS)</h3>
+                <div class="subject-meta" style="margin-top:0.35rem;">
+                  <span class="badge badge-blue">Coeff 2</span>
+                  <span class="badge badge-day4">Jour 4</span>
+                  <span class="badge badge-green">6 examens corrigés</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="subject-themes"><strong>Thèmes clés :</strong> REST, URI, verbes &amp; codes HTTP, SOAP / WSDL / Faults, JAX-RS, Microservices, DDD, BPEL.</p>
+          <div class="progress-wrap"><div class="progress-bar" id="bar-dos" style="width:0%"></div></div>
+          <div class="subject-foot">
+            <span style="font-size:0.8rem; color:var(--muted);" id="stat-dos">0 / 24 fiches maîtrisées</span>
+            <a class="btn btn-primary btn-sm" href="dos.html">Ouvrir →</a>
+          </div>
+        </article>
+
+        <article class="subject-card is-ready">
+          <div class="subject-head">
+            <div style="display:flex; gap:0.65rem; align-items:flex-start;">
+              <div class="subject-rank">4</div>
+              <div>
+                <h3>Modélisation et Architecture logicielles</h3>
+                <div class="subject-meta" style="margin-top:0.35rem;">
+                  <span class="badge badge-blue">Coeff 2</span>
+                  <span class="badge badge-day2">Jour 2</span>
+                  <span class="badge badge-green">5 examens corrigés</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="subject-themes"><strong>Thèmes clés :</strong> Patrons GoF (Factory, Abstract Factory, Observer, Composite), SOLID (SRP), UML SVG (classes, packages, séquence), MVC &amp; agile.</p>
+          <div class="progress-wrap"><div class="progress-bar" id="bar-mod" style="width:0%"></div></div>
+          <div class="subject-foot">
+            <span style="font-size:0.8rem; color:var(--muted);" id="stat-mod">0 / 19 fiches maîtrisées</span>
+            <a class="btn btn-primary btn-sm" href="modelisation.html">Ouvrir →</a>
+          </div>
+        </article>
+
+        <article class="subject-card is-ready">
+          <div class="subject-head">
+            <div style="display:flex; gap:0.65rem; align-items:flex-start;">
+              <div class="subject-rank">5</div>
+              <div>
+                <h3>Dév. App. Mobiles avec Android</h3>
+                <div class="subject-meta" style="margin-top:0.35rem;">
+                  <span class="badge badge-blue">Coeff 2</span>
+                  <span class="badge badge-day2">Jour 2</span>
+                  <span class="badge badge-green">3 examens + TD1–4</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="subject-themes"><strong>Thèmes clés :</strong> Cycle de vie SVG, SDK/DVM/APK, Manifest, Intent, Fragment, ListView &amp; ArrayAdapter, 3 maquettes UI + bonus TD1–TD4.</p>
+          <div class="progress-wrap"><div class="progress-bar" id="bar-android" style="width:0%"></div></div>
+          <div class="subject-foot">
+            <span style="font-size:0.8rem; color:var(--muted);" id="stat-android">0 / 15 fiches maîtrisées</span>
+            <a class="btn btn-primary btn-sm" href="android.html">Ouvrir →</a>
+          </div>
+        </article>
+
+        <article class="subject-card is-ready">
+          <div class="subject-head">
+            <div style="display:flex; gap:0.65rem; align-items:flex-start;">
+              <div class="subject-rank">6</div>
+              <div>
+                <h3>Machine Deep Learning</h3>
+                <div class="subject-meta" style="margin-top:0.35rem;">
+                  <span class="badge badge-blue">Coeff 2</span>
+                  <span class="badge badge-day3">Jour 3</span>
+                  <span class="badge badge-green">2 examens + 6 TD · 3D</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="subject-themes"><strong>Thèmes clés :</strong> Arbres de décision, KNN + Min-Max, K-Means <strong>3D interactif</strong> vs CAH, Matrice de confusion, MLP + 6 TD vérifiés en Python.</p>
+          <div class="progress-wrap"><div class="progress-bar" id="bar-mldl" style="width:0%"></div></div>
+          <div class="subject-foot">
+            <span style="font-size:0.8rem; color:var(--muted);" id="stat-mldl">0 / 12 fiches maîtrisées</span>
+            <a class="btn btn-primary btn-sm" href="mldl.html">Ouvrir →</a>
+          </div>
+        </article>
+
+        <article class="subject-card is-ready">
+          <div class="subject-head">
+            <div style="display:flex; gap:0.65rem; align-items:flex-start;">
+              <div class="subject-rank">7</div>
+              <div>
+                <h3>Sécurité applicative</h3>
+                <div class="subject-meta" style="margin-top:0.35rem;">
+                  <span class="badge badge-red">Coeff 1</span>
+                  <span class="badge badge-day1">Jour 1</span>
+                  <span class="badge badge-green">3 examens corrigés</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="subject-themes"><strong>Thèmes clés :</strong> SSDLC, OWASP (Top 10, SCP, SCR, OTG, ASVS, WebGoat), Threat Modeling (DFD/STRIDE), SQLi, XSS, CSRF, Session/Cookie, Wireshark, RGPD.</p>
+          <div class="progress-wrap"><div class="progress-bar" id="bar-secuapp" style="width:0%"></div></div>
+          <div class="subject-foot">
+            <span style="font-size:0.8rem; color:var(--muted);" id="stat-secuapp">0 / 13 fiches maîtrisées</span>
+            <a class="btn btn-primary btn-sm" href="secu-app.html">Ouvrir →</a>
+          </div>
+        </article>
+
+        <article class="subject-card is-ready">
+          <div class="subject-head">
+            <div style="display:flex; gap:0.65rem; align-items:flex-start;">
+              <div class="subject-rank">8</div>
+              <div>
+                <h3>Sécurité des BD et des applications Web</h3>
+                <div class="subject-meta" style="margin-top:0.35rem;">
+                  <span class="badge badge-red">Coeff 1</span>
+                  <span class="badge badge-day1">Jour 1</span>
+                  <span class="badge badge-green">3 examens · 100 q.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="subject-themes"><strong>Thèmes clés :</strong> SSL/TLS (Handshake, Record Protocol, 6 clés, certificats X.509), VPN (L2TP, L2F, PPTP, IPSec, GRE), QCM sécurité (2021, 2022, 2024).</p>
+          <div class="progress-wrap"><div class="progress-bar" id="bar-secubd" style="width:0%"></div></div>
+          <div class="subject-foot">
+            <span style="font-size:0.8rem; color:var(--muted);" id="stat-secubd">0 / 10 fiches maîtrisées</span>
+            <a class="btn btn-primary btn-sm" href="secu-bd.html">Ouvrir →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card" style="margin-top:1.4rem;">
+      <div class="section-title"><span>⚠️ Rappel des anomalies d'inventaire suivies</span></div>
+      <ul style="margin:0; padding-left:1.25rem; font-size:0.9rem; color:var(--muted);">
+        <li>Doublon exact ignoré : <code>Evaluation des connaissances--Partie 2 (1).pdf</code> (Modélisation).</li>
+        <li>Doublon visuel détecté : <code>Exams M2/Cloud ✅/2020.jpg</code> est une photo du même sujet que <code>Cloud-Controle-2021.pdf</code> (Rattrapage 2020-2021).</li>
+        <li>Page dupliquée ignorée : page 3 de <code>exams m2 25-26.pdf</code> (identique à la page 2, Sécurité applicative 2026).</li>
+        <li>Fichier reclassé logiquement : <code>examen_MP2L_2024_correction.pdf</code> (rangé dans <code>COURS M2/.../Android</code>) sera inclus dans la page Android.</li>
+        <li>Tous les corrigés existants (<code>.docx</code>, <code>*-NOTION.pdf</code>) sont systématiquement vérifiés contre vos cours officiels.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Révision Master MP2L (ISI) · Généré à partir de vos supports <code>COURS M2</code> et <code>Exams M2</code> · Progression stockée en local dans le navigateur.
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!window.MP2L) return;
+      const subs = [['qa', 28], ['cloud', 38], ['dos', 24], ['mod', 19], ['android', 15], ['mldl', 12], ['secuapp', 13], ['secubd', 10]];
+      let totalOk = 0, totalRev = 0;
+      subs.forEach(([key, total]) => {
+        const s = window.MP2L.getSubjectStats(key, total);
+        totalOk += s.mastered; totalRev += s.review;
+        const pct = s.total ? Math.round((s.mastered / s.total) * 100) : 0;
+        const bar = document.getElementById('bar-' + key);
+        const st = document.getElementById('stat-' + key);
+        if (bar) bar.style.width = pct + '%';
+        if (st) st.textContent = `${s.mastered} / ${s.total} fiches maîtrisées (${pct} %)`;
+      });
+      const gm = document.getElementById('globalMasteryStat');
+      const pp = document.getElementById('personalProgressText');
+      if (gm) gm.textContent = `${totalOk} q.`;
+      if (pp) pp.textContent = `${totalOk} question(s) maîtrisée(s) · ${totalRev} à revoir`;
+    });
+  </script>
+</body>
+</html>

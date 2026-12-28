@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7. Sécurité applicative — Examens corrigés MP2L</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-subject="secuapp">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">MP2L · M2</span>
+        <span>Sécurité applicative</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a class="nav-link" href="index.html">← Accueil</a>
+        <a class="nav-link" href="qa.html">1. QA</a>
+        <a class="nav-link" href="cloud.html">2. Cloud</a>
+        <a class="nav-link" href="dos.html">3. DOS</a>
+        <a class="nav-link" href="modelisation.html">4. Modélisation</a>
+        <a class="nav-link" href="android.html">5. Android</a>
+        <a class="nav-link" href="mldl.html">6. ML/DL</a>
+        <a class="nav-link active" href="secu-app.html">7. Sécu App</a>
+        <a class="nav-link" href="secu-bd.html">8. Sécu BD</a>
+      </nav>
+      <button class="btn btn-sm" id="themeToggle" type="button">🌙 Sombre</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Priorité #7 · Jour 1 (Janvier 2027) · UE 15 · Coeff 1 · Dr. Nihel Ben Youssef</span>
+      <h1>Sécurité applicative</h1>
+      <p>Correction intégrale des <strong>3 examens (2024 → 2026)</strong>, appuyée sur <code>chap1ssdlc.pdf</code>, <code>chap2owasp.pdf</code> et <code>chap1 fr.pdf</code> : SSDLC, OWASP (Top 10, SCP, SCR, OTG, ASVS, WebGoat, Orizon), Threat Modeling (DFD, STRIDE, TRIKE, PASTA), SQLi, XSS, CSRF, Session/Cookie et RGPD.</p>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>3 examens</strong><span>Principales 2024, 2025, 2026</span></div>
+        <div class="stat-box"><strong>13 fiches</strong><span>100 % des exercices corrigés</span></div>
+        <div class="stat-box"><strong>2 schémas 2D</strong><span>SSDLC &amp; attaque CSRF</span></div>
+        <div class="stat-box"><strong>9 photos</strong><span>Page 3 dupliquée ignorée*</span></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title">
+        <span>🎯 Votre progression sur cette matière</span>
+        <span class="badge badge-blue" id="subjectProgressText">0 / 13 maîtrisées (0 %)</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="subjectProgressBar"></div></div>
+      <div class="warn-box" style="margin:0.75rem 0 0;">
+        <strong class="lbl">🔎 Page dupliquée ignorée dans <code>Exams M2/exams m2 25-26.pdf</code></strong>
+        La <strong>page 3</strong> de la compilation <code>25-26.pdf</code> est une copie exacte de la <strong>page 2</strong> (Sécurité applicative 2026, Ex 3 &amp; Ex 4). Elle est traitée une seule fois.
+      </div>
+    </section>
+
+    <!-- Synthèse SSDLC + OWASP -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>🧠 Synthèse SSDLC &amp; Référentiels OWASP (tombés dans 3/3 examens)</span>
+        <span class="badge badge-teal">Indispensables à l'examen</span>
+      </div>
+      <div class="inline-figure" style="margin:0 0 0.9rem;">
+        <svg viewBox="0 0 740 120" width="740" role="img" aria-label="Cycle SSDLC et outils OWASP par phase">
+          <g font-size="10.5" font-weight="700" text-anchor="middle">
+            <rect x="10" y="20" width="132" height="72" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="76" y="42" fill="#1e3a8a">1. Exigences</text><text x="76" y="59" font-size="9" fill="#1e40af">RGPD / GDPR</text><text x="76" y="74" font-size="9" fill="#1e40af">OWASP ASVS</text>
+            <rect x="157" y="20" width="132" height="72" rx="8" fill="#e0e7ff" stroke="#4f46e5"/><text x="223" y="42" fill="#312e81">2. Conception</text><text x="223" y="59" font-size="9" fill="#3730a3">Threat Modeling</text><text x="223" y="74" font-size="9" fill="#3730a3">DFD · STRIDE/PASTA</text>
+            <rect x="304" y="20" width="132" height="72" rx="8" fill="#ccfbf1" stroke="#0f766e"/><text x="370" y="42" fill="#134e4a">3. Implémentation</text><text x="370" y="59" font-size="9" fill="#115e59">OWASP SCP</text><text x="370" y="74" font-size="9" fill="#115e59">Requêtes préparées</text>
+            <rect x="451" y="20" width="132" height="72" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="517" y="42" fill="#92400e">4. Tests / Vérif.</text><text x="517" y="59" font-size="9" fill="#78350f">SAST (SCR, Sonar)</text><text x="517" y="74" font-size="9" fill="#78350f">DAST (OTG, ZAP)</text>
+            <rect x="598" y="20" width="132" height="72" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="664" y="42" fill="#14532d">5. Déploiement</text><text x="664" y="59" font-size="9" fill="#166534">Pentest · WAF</text><text x="664" y="74" font-size="9" fill="#166534">Monitoring / TLS</text>
+          </g>
+          <g stroke="#475569" stroke-width="2">
+            <line x1="142" y1="56" x2="157" y2="56"/><line x1="289" y1="56" x2="304" y2="56"/>
+            <line x1="436" y1="56" x2="451" y2="56"/><line x1="583" y1="56" x2="598" y2="56"/>
+          </g>
+          <text x="370" y="110" text-anchor="middle" font-size="9.5" fill="var(--muted)">Sources : chap1ssdlc.pdf (p. 11–31) — Sécurité intégrée dès la conception (Shift-Left Security).</text>
+        </svg>
+      </div>
+      <div class="table-wrap" style="margin:0;">
+        <table>
+          <thead><tr><th>Référentiel / Outil</th><th>Catégorie / Type</th><th>Phase SSDLC</th></tr></thead>
+          <tbody>
+            <tr><td><strong>OWASP ASVS</strong></td><td>Standard de vérification d'exigences de sécurité</td><td>Exigences / Vérification</td></tr>
+            <tr><td><strong>STRIDE / TRIKE / PASTA / VAST</strong></td><td>Méthodologies de <em>Threat Modeling</em> (avec DFD)</td><td>Conception (Design)</td></tr>
+            <tr><td><strong>OWASP SCP</strong></td><td>Guide de bonnes pratiques de codage sécurisé</td><td>Implémentation / Code Review</td></tr>
+            <tr><td><strong>OWASP SCR · SonarQube · Orizon · Flawfinder</strong></td><td><strong>SAST</strong> (analyse statique du code source, boîte blanche)</td><td>Implémentation / Test statique</td></tr>
+            <tr><td><strong>OWASP OTG · OWASP ZAP · Burp Suite</strong></td><td><strong>DAST / Pentest</strong> (analyse dynamique, boîte noire)</td><td>Tests / Validation / Déploiement</td></tr>
+            <tr><td><strong>OWASP WebGoat / DVWA</strong></td><td>Applications volontairement vulnérables (formation/lab)</td><td>Formation développeurs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Galerie photos -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>📷 Photos des sujets d'examen originaux (cliquez pour zoomer)</span>
+        <span class="badge badge-gray">9 pages</span>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card" data-lightbox data-caption="Sécurité app 2026 — Page 1/3"><img src="assets/img/secuapp/exam_sa_2026_p1.jpg" alt="SA 2026 p1"><figcaption>2026 · p. 1/3</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécurité app 2026 — Page 2/3 (DFD &amp; WebGoat)"><img src="assets/img/secuapp/exam_sa_2026_p2.jpg" alt="SA 2026 p2"><figcaption>2026 · p. 2/3 (Fig1)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécurité app 2026 — Page 3/3 (Wireshark)"><img src="assets/img/secuapp/exam_sa_2026_p3.jpg" alt="SA 2026 p3"><figcaption>2026 · p. 3/3</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécurité app 2025 — Page 1/3"><img src="assets/img/secuapp/exam_sa_2025_p1.jpg" alt="SA 2025 p1"><figcaption>2025 · p. 1/3</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécurité app 2025 — Page 2/3 (PHP &amp; Wireshark)"><img src="assets/img/secuapp/exam_sa_2025_p2.jpg" alt="SA 2025 p2"><figcaption>2025 · p. 2/3</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécurité app 2025 — Page 3/3 (CSRF)"><img src="assets/img/secuapp/exam_sa_2025_p3.jpg" alt="SA 2025 p3"><figcaption>2025 · p. 3/3</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécurité app 2024 — Page 1/3"><img src="assets/img/secuapp/exam_sa_2024_p1.jpg" alt="SA 2024 p1"><figcaption>2024 · p. 1/3</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécurité app 2024 — Page 2/3 (CSRF &amp; Flawfinder)"><img src="assets/img/secuapp/exam_sa_2024_p2.jpg" alt="SA 2024 p2"><figcaption>2024 · p. 2/3</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Sécurité app 2024 — Page 3/3 (SQLi UNION)"><img src="assets/img/secuapp/exam_sa_2024_p3.jpg" alt="SA 2024 p3"><figcaption>2024 · p. 3/3</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Filtres -->
+    <div class="filter-bar" role="region" aria-label="Filtres Sécurité applicative">
+      <div class="filter-row">
+        <input type="search" class="search-input" id="searchInput" placeholder="🔎 Rechercher (ex : SSDLC, OWASP, SCP, SCR, OTG, SQLi, XSS, CSRF, Session, Cookie, DFD, RGPD, Flawfinder, WebGoat...)">
+        <button class="btn btn-sm" id="hideAllBtn" type="button">🙈 Masquer réponses</button>
+        <button class="btn btn-sm btn-primary" id="showAllBtn" type="button">👁 Tout afficher</button>
+        <button class="btn btn-sm" id="resetFiltersBtn" type="button">↺ Réinitialiser</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Année :</strong>
+        <button class="chip active" data-filter-year="all" type="button">Toutes</button>
+        <button class="chip" data-filter-year="2026" type="button">2026</button>
+        <button class="chip" data-filter-year="2025" type="button">2025</button>
+        <button class="chip" data-filter-year="2024" type="button">2024</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Thème :</strong>
+        <button class="chip active" data-filter-theme="all" type="button">Tous</button>
+        <button class="chip" data-filter-theme="ssdlc" type="button">SSDLC / RGPD / Threat</button>
+        <button class="chip" data-filter-theme="owasp" type="button">OWASP / Outils</button>
+        <button class="chip" data-filter-theme="web" type="button">SQLi / XSS / CSRF</button>
+        <button class="chip" data-filter-theme="session" type="button">Session / Cookie / Wireshark</button>
+      </div>
+      <div class="filter-row" style="justify-content:space-between;">
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+          <strong style="font-size:0.8rem; color:var(--muted);">Statut :</strong>
+          <button class="chip active" data-filter-status="all" type="button">Toutes</button>
+          <button class="chip" data-filter-status="todo" type="button">À faire</button>
+          <button class="chip" data-filter-status="review" type="button">À revoir</button>
+          <button class="chip" data-filter-status="ok" type="button">Maîtrisées</button>
+        </div>
+        <span style="font-size:0.8rem; font-weight:700; color:var(--primary);" id="filterCount">13 / 13 fiche(s) affichée(s)</span>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState">Aucune question ne correspond à vos filtres.</div>
+
+    <!-- ==================== EXAMEN 2026 ==================== -->
+    <section class="exam-group" id="exam-2026">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 17 janvier 2026</h2>
+          <div class="sub">Source : <code>Exams M2/exams m2 25-26.pdf</code> (p. 1, 2, 4 — p. 3 dupliquée ignorée) · Ex1 (5) + Ex2 (6) + Ex3 (3) + Ex4 (3) + Ex5 (3) = 20 pts</div>
+        </div>
+        <span class="badge badge-blue">2026 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2026-ex1" data-year="2026" data-theme="ssdlc,session,web">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 1 · 5 pts</span><span class="badge badge-teal">SSDLC · RGPD · SQLi · XSS</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          <ol class="sub-list">
+            <li>Définir <strong>SSDLC</strong>.</li>
+            <li>Définir <strong>GDPR</strong> et expliquer pourquoi c'est primordial depuis 2018 et dans quels cas précisément.</li>
+            <li>Différence entre <strong>Session</strong> et <strong>Cookie</strong>.</li>
+            <li>Login : <code>nihel'order by 3#</code> → (a) vulnérabilité exploitée ; (b) nom et but de ce test ; (c) techniques pour sécuriser le code source.</li>
+            <li>Utiliser <strong>HTTPS</strong> protège-t-il contre une attaque <strong>XSS</strong> ? Argumenter.</li>
+          </ol>
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>SSDLC (<em>Secure Software Development Life Cycle</em>)</strong> : démarche intégrant la sécurité à <em>chaque</em> phase du cycle de vie logiciel (exigences, conception, implémentation, tests, déploiement/maintenance).</li>
+              <li><strong>GDPR / RGPD (<em>General Data Protection Regulation</em>)</strong> : règlement européen entré en vigueur en <strong>mai 2018</strong> protégeant les données personnelles. Primordial dès qu'un logiciel <strong>collecte, traite ou stocke des données personnelles de résidents européens</strong> (sous peine de lourdes sanctions financières — ex. amende Meta).</li>
+              <li><strong>Session :</strong> stockée côté <strong>serveur</strong> (plus sûre, expire par timeout/déconnexion), identifiée par un ID de session. <strong>Cookie :</strong> petit fichier texte stocké côté <strong>client (navigateur)</strong> (peut être persistant, exposé au vol/modification s'il est mal configuré).</li>
+              <li><strong>(a) Injection SQL (SQLi).</strong> <strong>(b) Test d'énumération du nombre de colonnes</strong> (<em>ORDER BY probing / reconnaissance</em>) pour préparer une attaque <code>UNION SELECT</code> (on incrémente 1, 2, 3… jusqu'à l'erreur SQL). <strong>(c) Sécurisation :</strong> requêtes préparées / paramétrées (<code>PDO</code> / <code>PreparedStatement</code>), validation stricte en liste blanche (whitelist), principe du moindre privilège sur la BD.</li>
+              <li><strong>NON.</strong> HTTPS (TLS) chiffre uniquement le <em>canal de transport</em> entre client et serveur (protège contre l'écoute / MITM). Le XSS injecte un script malveillant dans la page web exécuté côté navigateur — ce script est simplement livré de façon chiffrée via HTTPS ! Pour contrer XSS : encodage/échappement en sortie, validation/assainissement des entrées, <strong>CSP</strong> (<em>Content Security Policy</em>) et flag <code>HttpOnly</code>.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Sources : <code>chap1ssdlc.pdf</code> (p. 2, 11–12), <code>chap2owasp.pdf</code> (p. 5–13, 20).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex2" data-year="2026" data-theme="owasp,ssdlc">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 2 · 6 pts</span><span class="badge badge-teal">OWASP SCP</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Extrait <code>[29] All administrative and account management functions... [30] ...cryptographically strong one-way salted hashes... [31] Password hashing must be implemented on a trusted system</code> :<br>
+          a. De quelle référence OWASP est extraite cette figure ? b. Dans quelle(s) phase(s) du SSDLC est-elle utilisée ? c. Que signifie « sanitize » et contre quelle(s) vulnérabilité(s) ?
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ul>
+              <li><strong>a.</strong> <strong>OWASP SCP</strong> (<em>Secure Coding Practices Quick Reference Guide</em> — checklist citée mot pour mot dans le cours).</li>
+              <li><strong>b.</strong> Phase d'<strong>implémentation / développement</strong> (codage sécurisé) et aussi en <strong>revue de code / SAST</strong> (vérification).</li>
+              <li><strong>c. « Sanitize » (assainir / nettoyer) :</strong> filtrer, supprimer ou échapper les caractères/balises dangereux provenant de données non fiables (entrées utilisateur) avant leur utilisation ou affichage. Protège principalement contre <strong>XSS</strong>, <strong>Injection SQL</strong>, <strong>Injection de commandes OS / LDAP / XPath</strong>.</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Sources : <code>chap1ssdlc.pdf</code> (p. 22 — extrait exact `[30]`) &amp; <code>chap2owasp.pdf</code> (p. 13, 16).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex3" data-year="2026" data-theme="ssdlc">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 3 · 3 pts</span><span class="badge badge-teal">Threat Modeling / DFD</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Figure : <code>Mobile Client</code> (Internet) ↔ <code>Public API v2</code> ↔ <code>Accounting PostgreSQL</code> &amp; <code>Azure File Storage</code> (Public Cloud) avec frontières de confiance en pointillés.<br>
+          1. De quel outil s'agit-il ? 2. Quel modèle est utilisé (+ 3 autres modèles possibles) ? 3. Dans quelle phase du SSDLC ?
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>DFD (<em>Data Flow Diagram</em> / Diagramme de flux de données)</strong> — réalisé avec un outil de <em>Threat Modeling</em> (ex. Microsoft Threat Modeling Tool ou OWASP Threat Dragon).</li>
+              <li>Modèle / méthodologie : <strong>STRIDE</strong> (de Microsoft, basé sur les DFD). <strong>3 autres modèles possibles :</strong> <strong>PASTA</strong>, <strong>TRIKE</strong>, <strong>VAST</strong> (ou OCTAVE / LINDDUN).</li>
+              <li>Phase de <strong>Conception / Architecture sécurisée</strong> (<em>Secure Architecture &amp; Design</em>) du SSDLC.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>chap1ssdlc.pdf</code>, p. 15–16.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex4" data-year="2026" data-theme="owasp">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 4 · 3 pts</span><span class="badge badge-teal">SCR vs OTG · WebGoat</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Fig 1 (<em>Goat Hills Financial — Stage 2: Block SQL Injection using a Parameterized Query</em>) :<br>
+          1. Différence entre <strong>OWASP SCR</strong> et <strong>OWASP OTG</strong> (+ type de test pour chacun).<br>
+          2. Catégorie de test de l'outil <strong>Flawfinder</strong>.<br>
+          3. Selon Fig 1, de quelle plateforme s'agit-il ?
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>OWASP SCR (<em>Code Review Guide</em>)</strong> : guide de <strong>revue de code statique / SAST</strong> (analyse boîte blanche du code source sans l'exécuter).<br>
+                <strong>OWASP OTG (<em>Testing Guide</em>)</strong> : guide de <strong>tests dynamiques / DAST / Pentesting</strong> (analyse boîte noire d'une application en cours d'exécution).</li>
+              <li><strong>Flawfinder</strong> appartient à la catégorie <strong>SAST</strong> (<em>Static Application Security Testing</em> — scanner statique pour code C/C++).</li>
+              <li><strong>OWASP WebGoat</strong> (application Java volontairement vulnérable maintenue par OWASP — <em>Goat Hills Financial</em> est l'entreprise fictive de ses exercices).</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>chap1ssdlc.pdf</code>, p. 26–27, 29–30.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex5" data-year="2026" data-theme="session">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 5 · 3 pts</span><span class="badge badge-teal">Wireshark / Cookie</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Capture Wireshark : <code>Cookie: pass=nihelp; MyID=trvatj0p1sktagfp67gamvb2g7\r\n</code><br>
+          a. Bonne pratique utilisée. b. Vulnérabilité. c. Mesure de sécurité pour pallier cette faille.
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ul>
+              <li><strong>a. Bonne pratique :</strong> <code>MyID</code> est un <strong>identifiant de session long, aléatoire et imprévisible</strong> (résistant à la devinette / brute-force de session).</li>
+              <li><strong>b. Vulnérabilité :</strong> le <strong>mot de passe (<code>pass=nihelp</code>) est stocké et transmis en clair</strong> dans un cookie HTTP (sniffing Wireshark / vol de session / exposition directe des identifiants).</li>
+              <li><strong>c. Mesures correctives :</strong> ① Ne <strong>jamais</strong> stocker le mot de passe dans un cookie (uniquement un ID de session côté serveur) ; ② Utiliser <strong>HTTPS/TLS</strong> et configurer les attributs de sécurité <strong><code>Secure</code></strong> (HTTPS uniquement), <strong><code>HttpOnly</code></strong> (inaccessible en JS / contre XSS) et <strong><code>SameSite</code></strong> (contre CSRF).</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>chap2owasp.pdf</code>, p. 20 &amp; p. 33.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2025 ==================== -->
+    <section class="exam-group" id="exam-2025">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 2025</h2>
+          <div class="sub">Source : <code>Exams M2/Sécurite App ✅/2025/*.png</code> (3 captures) · Ex1 (10 q.) + Ex2 (PHP SQLi) + Ex3 (Wireshark) + Ex4 (CSRF)</div>
+        </div>
+        <span class="badge badge-blue">2025</span>
+      </div>
+
+      <article class="q-card" data-qid="2025-ex1" data-year="2025" data-theme="ssdlc,owasp,session">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 1 · 10 questions</span><span class="badge badge-teal">OWASP / SSDLC / RGPD</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">
+          1. Différences Session vs Cookie. 2. Étape SSDLC pour OWASP OTG. 3. Rôle de TRIKE. 4. Année dernière version OWASP Top 10 &amp; rang de « Injection ». 5. Type du projet OWASP Orizon. 6. « Meta fined $1.3B… » : réglementation + vulnérabilité. 7. Rôle de <code>bcrypt</code> + alternative. 8. Deux alternatives à OWASP ZAP. 9. Cible de l'attaque DAO 2016. 10. Rôle d'OWASP WebGoat.
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponses Q1 → Q10</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Session :</strong> serveur (sûre, temporaire) · <strong>Cookie :</strong> client/navigateur (peut être persistant, moins sûr si mal protégé).</li>
+              <li>Phase de <strong>Test / Vérification / Pentesting</strong> (DAST) du SSDLC.</li>
+              <li>Méthodologie de <strong>Threat Modeling</strong> (modélisation des menaces et gestion des risques dès la conception).</li>
+              <li>Version du cours (en vigueur en janv. 2025) : <strong>2021</strong>, rang <strong>A03:2021 — Injection</strong>. <em>(Si une édition plus récente a été évoquée en cours, vérifiez sa numérotation.)</em></li>
+              <li>Outil <strong>SAST</strong> (scanner statique de sécurité du code source pour applications J2EE).</li>
+              <li>Réglementation : <strong>RGPD / GDPR</strong>. Vulnérabilité : violation de la protection des données personnelles / vie privée (transfert illicite de données hors UE).</li>
+              <li><strong><code>bcrypt</code> :</strong> fonction de <strong>hachage sécurisé et salé</strong> (lente, résistante au brute-force) pour stocker les mots de passe. <strong>Alternatives :</strong> <strong>Argon2</strong>, <code>scrypt</code>, <code>PBKDF2</code>.</li>
+              <li><strong>Burp Suite</strong>, <strong>Nessus</strong>, <strong>Nikto</strong>, <strong>Acunetix</strong>, <strong>w3af</strong>.</li>
+              <li><strong>Smart Contract Ethereum</strong> (vulnérabilité de <em>reentrancy</em> / réentrance).</li>
+              <li>Application web Java <strong>volontairement vulnérable</strong> créée par OWASP pour apprendre et pratiquer la sécurité web légalement.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Sources : <code>chap1ssdlc.pdf</code> (p. 12, 15, 26, 29–30) &amp; <code>chap2owasp.pdf</code> (p. 2–5, 28, 36).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex2" data-year="2025" data-theme="web,owasp">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 2 · PHP auth.php</span><span class="badge badge-teal">SQLi &amp; OWASP SCP</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Code <code>auth.php</code> : <code>$log=$_GET["login"]; $pass=$_GET["password"]; $sql="SELECT * FROM tab WHERE login='$log' and password='$pass'";</code> → (1) un élément conforme et un non conforme à OWASP SCP ; (2) vulnérabilité et impact ; (3) code sécurisé.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Non conformes :</strong> utilisation de <strong><code>$_GET</code></strong> pour un mot de passe (visible dans URL/logs/historique), <strong>concaténation directe</strong> des entrées dans la requête SQL, mot de passe <strong>non haché</strong>. <strong>Conforme :</strong> message d'erreur <strong>générique</strong> (<em>« Your name or password are incorrect »</em> — ne révèle pas si c'est le login ou le mot de passe qui est faux, bonne pratique anti-énumération !).</li>
+              <li><strong>Injection SQL (SQLi).</strong> Impacts : contournement d'authentification (ex. <code>' OR '1'='1</code>), extraction/vol de toute la BD, modification/suppression de données.</li>
+              <li><strong>Code PHP sécurisé (POST + requête préparée + <code>password_verify</code>) :</strong>
+                <pre><code>&lt;?php
+$log  = trim($_POST['login'] ?? '');
+$pass = $_POST['password'] ?? '';
+
+$stmt = $connect-&gt;prepare("SELECT id, password_hash FROM tab WHERE login = ?");
+$stmt-&gt;bind_param("s", $log);
+$stmt-&gt;execute();
+$row = $stmt-&gt;get_result()-&gt;fetch_assoc();
+
+if ($row &amp;&amp; password_verify($pass, $row['password_hash'])) {
+    session_regenerate_id(true);
+    $_SESSION['user_id'] = $row['id'];
+    echo "You are logged in";
+} else {
+    echo "Your name or password are incorrect";
+}
+?&gt;</code></pre>
+              </li>
+            </ol>
+          </div>
+          <div class="warn-box"><strong class="lbl">⚠️ Remarque sur <code>correc 2025.pdf</code></strong>Le corrigé étudiant citait <code>mysqli_query()</code> comme « conforme » : c'est discutable car l'élément réellement conforme à OWASP SCP dans ce snippet est le <strong>message d'erreur générique</strong> !</div>
+          <div class="source-line">📚 Sources : <code>chap1ssdlc.pdf</code> (p. 22) &amp; <code>chap2owasp.pdf</code> (p. 5–13, 28).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex3" data-year="2025" data-theme="session">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 3 · Wireshark</span><span class="badge badge-teal">Session / Cookie</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><code>Cookie: pass=nihelp; MyID=trvatj0p1sktagfp67gamvb2g7</code> — (1) Que représente <code>MyID</code> et quelle bonne pratique ? (2) Solution côté configuration des cookies pour éviter le mot de passe en clair.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>Même capture que <strong>2026 Ex 5</strong> : <code>MyID</code> est un identifiant de session long et aléatoire ; ne jamais stocker le mot de passe en cookie, utiliser <strong>HTTPS/TLS</strong> + flags <strong><code>Secure</code></strong>, <strong><code>HttpOnly</code></strong> et <strong><code>SameSite</code></strong>.</div>
+          <div class="source-line">📚 Source : <code>chap2owasp.pdf</code>, p. 20 &amp; p. 33.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex4" data-year="2025" data-theme="web">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 4 · CSRF</span><span class="badge badge-teal">CSRF &amp; Phishing</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Formulaire caché auto-soumis (<code>document.forms[0].submit()</code>) vers <code>http://www.banque.com/transfert.php</code> (<code>dest=pirate</code>, <code>amount=1000</code>).<br>
+          1. Cyberattaque ayant dupé l'utilisateur ? 2. Vulnérabilité ciblée et but ? 3. Solution développeur ?
+        </div>
+        <div class="q-answer-wrap">
+          <div class="inline-figure">
+            <svg viewBox="0 0 620 120" width="600" role="img" aria-label="Mécanisme attaque CSRF">
+              <defs><marker id="csa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/></marker></defs>
+              <g font-size="10.5" font-weight="700" text-anchor="middle">
+                <rect x="16" y="34" width="130" height="52" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="81" y="56" fill="#92400e">Site piégé</text><text x="81" y="72" font-size="9" fill="#78350f">Formulaire auto-submit</text>
+                <rect x="245" y="34" width="130" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="310" y="56" fill="#1e3a8a">Victime</text><text x="310" y="72" font-size="9" fill="#1e40af">Session banque active</text>
+                <rect x="474" y="34" width="130" height="52" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="539" y="56" fill="#991b1b">banque.com</text><text x="539" y="72" font-size="9" fill="#7f1d1d">transfert.php</text>
+              </g>
+              <line x1="146" y1="60" x2="243" y2="60" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#csa)"/>
+              <text x="195" y="52" font-size="9" text-anchor="middle" fill="#b91c1c">1. Phishing (lien)</text>
+              <line x1="375" y1="60" x2="472" y2="60" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#csa)"/>
+              <text x="424" y="52" font-size="9" text-anchor="middle" fill="#b91c1c">2. POST + cookie auto</text>
+              <text x="310" y="108" font-size="9.5" text-anchor="middle" fill="var(--muted)">Parade : Jeton anti-CSRF aléatoire unique par session/formulaire + SameSite=Strict/Lax</text>
+            </svg>
+          </div>
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            1. <strong>Phishing (hameçonnage)</strong> / ingénierie sociale (ou lien malveillant).<br>
+            2. <strong>CSRF (<em>Cross-Site Request Forgery</em>)</strong>. But : forcer le navigateur de la victime authentifiée à exécuter un <strong>virement bancaire de 1 000 vers « pirate »</strong> à son insu.<br>
+            3. <strong>Contre-mesures :</strong> ajouter un <strong>jeton anti-CSRF (CSRF Token)</strong> unique et imprévisible vérifié côté serveur, configurer les cookies en <strong><code>SameSite=Strict</code> / <code>Lax</code></strong>, vérifier les en-têtes <code>Origin</code>/<code>Referer</code> et demander une ré-authentification pour les opérations sensibles.
+          </div>
+          <div class="source-line">📚 Source : <code>chap2owasp.pdf</code> (CSRF &amp; cookies sécurisés).</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2024 ==================== -->
+    <section class="exam-group" id="exam-2024">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 11 janvier 2024</h2>
+          <div class="sub">Source : <code>Sécurité applicative-Principale-2024.pdf</code> (3 p.) · Ex1 (5) + Ex2 (5) + Ex3 (6) + Ex4 (4) = 20 pts</div>
+        </div>
+        <span class="badge badge-blue">2024 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2024-ex1" data-year="2024" data-theme="ssdlc,owasp">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 1 · 5 pts (10 q.)</span><span class="badge badge-teal">SSDLC / OWASP</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">1. Cyberattaque sur Smart Contracts. 2. Paramètre <code>Set-Cookie</code> contre XSS. 3. Rôle, éditeur et langage de WebGoat. 4. Signification de DFD. 5. Rôle d'OWASP ZAP + phase SSDLC. 6. Guide de Code Review. 7. Catégorie de SonarQube. 8. Catégorie de PASTA. 9. Deux méthodologies basées sur SSDLC. 10. Définir GDPR + exemple de ligne ASVS.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponses Q1 → Q10</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Reentrancy attack</strong> (ex. attaque <em>The DAO</em>, Ethereum 2016) ou integer overflow / underflow.</li>
+              <li><strong><code>HttpOnly</code></strong> (empêche JavaScript d'accéder au cookie via <code>document.cookie</code>).</li>
+              <li>App volontairement vulnérable pour apprendre la sécurité web · Éditeur : <strong>OWASP</strong> · Langage : <strong>Java</strong>.</li>
+              <li><strong>Data Flow Diagram</strong> (diagramme de flux de données).</li>
+              <li>Scanner <strong>DAST</strong> / proxy d'interception pour tester les vulnérabilités web en exécution · Phase : <strong>Tests / Vérification</strong>.</li>
+              <li><strong>OWASP SCR</strong> (<em>Secure Code Review Guide</em>).</li>
+              <li><strong>SAST</strong> (analyse statique de code source).</li>
+              <li>Méthodologie de <strong>Threat Modeling</strong> (<em>Process for Attack Simulation and Threat Analysis</em>).</li>
+              <li><strong>DevSecOps</strong>, <strong>Secure Agile SDLC</strong> (aussi Microsoft SDL, OWASP SAMM, CLASP).</li>
+              <li><strong>RGPD / GDPR :</strong> règlement européen de protection des données personnelles (2018). Ex. ASVS : vérifier le consentement / la minimisation / le chiffrement des données personnelles stockées.</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>chap1ssdlc.pdf</code> (p. 12–13, 15, 26, 28, 30–31).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex2" data-year="2024" data-theme="web,owasp">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 2 · 5 pts</span><span class="badge badge-teal">OWASP OTG · CSRF</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Extrait <em>« In case of POST, create an HTML page… document.CSRF.submit() »</em> :<br>
+          1. Référence OWASP. 2. But de l'attaque. 3. Solution. 4. Champs HTTP aidant à détecter l'attaque. 5. Cyberattaque utilisée pour amener la victime à cliquer.
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            1. <strong>OWASP OTG</strong> (<em>Testing Guide</em> — fiche de test CSRF). ·
+            2. <strong>CSRF</strong> : forcer le navigateur de la victime authentifiée à envoyer une requête POST malveillante (ex. modification d'identifiants/mot de passe sur <code>Authenticate.jsp</code>). ·
+            3. <strong>Jeton anti-CSRF</strong> + attribut <strong><code>SameSite</code></strong> sur le cookie. ·
+            4. En-têtes HTTP <strong><code>Referer</code></strong> et <strong><code>Origin</code></strong> (montrent que la requête provient d'un domaine tiers malveillant). ·
+            5. <strong>Phishing</strong> (hameçonnage) / ingénierie sociale.
+          </div>
+          <div class="source-line">📚 Source : <code>chap1ssdlc.pdf</code> (p. 29) &amp; <code>chap2owasp.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex3" data-year="2024" data-theme="owasp">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 3 · 6 pts</span><span class="badge badge-teal">Flawfinder · CWE / CVE</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Sortie : <code>code.c:12: [2] (misc) fopen: ... race condition ... (CWE-362)</code> :<br>
+          1. De quel outil s'agit-il ? 2. Catégorie de test (+ justification). 3. Signification de <strong>CWE</strong> et différence avec <strong>CVE</strong>.
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Flawfinder</strong> (analyseur statique pour C/C++).</li>
+              <li><strong>SAST</strong> (<em>Static Application Security Testing</em>) : il analyse directement le code source <code>code.c</code> (ligne 12, fonction <code>fopen</code>) <em>sans exécuter le programme</em>.</li>
+              <li><strong>CWE (<em>Common Weakness Enumeration</em>)</strong> : catalogue de <strong>types/familles génériques de faiblesses</strong> logicielles (ex. <code>CWE-362</code> = race condition, <code>CWE-89</code> = SQLi).<br>
+                <strong>CVE (<em>Common Vulnerabilities and Exposures</em>)</strong> : identifiant unique d'une <strong>vulnérabilité précise et publiquement connue</strong> dans un logiciel/version réel donné (ex. <code>CVE-2021-44228</code> Log4Shell).</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>chap1ssdlc.pdf</code>, p. 26–27 (CWE/CVE : <em>complément standard</em>).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2024-ex4" data-year="2024" data-theme="web">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2024</span><span class="badge badge-gray">Ex 4 · 4 pts</span><span class="badge badge-teal">SQLi UNION</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Capture HTTP : <code>Form item: "login" = "nihel' union select null,@@version#"</code><br>
+          1. Type et sous-type de vulnérabilité. 2. Pourquoi ajouter <code>null</code> après <code>select</code> ? 3. But de l'attaque. 4. Deux solutions pour sécuriser le code.
+        </div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Injection SQL</strong> — sous-type : <strong>UNION-based SQL Injection</strong> (in-band).</li>
+              <li>En SQL, l'opérateur <code>UNION</code> exige que les deux requêtes <code>SELECT</code> retournent le <strong>même nombre de colonnes</strong> (et types compatibles). <code>null</code> sert de colonne de remplissage compatible avec tout type pour aligner le nombre de colonnes.</li>
+              <li><strong>Extraire la version du SGBD</strong> (<code>@@version</code> — phase de reconnaissance/empreinte) et préparer l'exfiltration de données de la base.</li>
+              <li>① <strong>Requêtes préparées / paramétrées</strong> (<code>PreparedStatement</code> / <code>PDO</code>) ; ② <strong>Validation stricte en liste blanche</strong> des entrées (et principe du moindre privilège sur le compte BD).</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>chap2owasp.pdf</code>, p. 5–13.</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Révision Master MP2L · Matière 7/8 : <strong>Sécurité applicative</strong> · <a href="mldl.html">← 6. ML/DL</a> · <a href="index.html">Accueil</a>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6. Machine Deep Learning — Examens &amp; TD corrigés MP2L</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-subject="mldl">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">MP2L · M2</span>
+        <span>Machine Deep Learning</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a class="nav-link" href="index.html">← Accueil</a>
+        <a class="nav-link" href="qa.html">1. QA</a>
+        <a class="nav-link" href="cloud.html">2. Cloud</a>
+        <a class="nav-link" href="dos.html">3. DOS</a>
+        <a class="nav-link" href="modelisation.html">4. Modélisation</a>
+        <a class="nav-link" href="android.html">5. Android</a>
+        <a class="nav-link active" href="mldl.html">6. ML/DL</a>
+        <a class="nav-link" href="secu-app.html">7. Sécu App</a>
+        <a class="nav-link" href="secu-bd.html">8. Sécu BD</a>
+      </nav>
+      <button class="btn btn-sm" id="themeToggle" type="button">🌙 Sombre</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Priorité #6 · Jour 3 (Janvier 2027) · UE 12 · Coeff 2 · Mme Mayssa Frikha</span>
+      <h1>Machine Deep Learning</h1>
+      <p>Correction intégrale des <strong>2 examens (2025 &amp; 2026)</strong> enrichie des <strong>6 exercices de TD corrigés</strong>, avec <strong>tous les calculs vérifiés en Python</strong>, un <strong>graphe 3D interactif hors-ligne</strong> pour K-Means (Taille × Poids × Âge) et des arbres de décision / MLP en SVG.</p>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>2 examens</strong><span>Principales 2025 &amp; 2026</span></div>
+        <div class="stat-box"><strong>+ 6 TD bonus</strong><span>Préproc, KNN, CAH, MLP…</span></div>
+        <div class="stat-box"><strong>12 fiches</strong><span>100 % vérifiées en Python</span></div>
+        <div class="stat-box"><strong>Graphe 3D</strong><span>K-Means interactif (drag)</span></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title">
+        <span>🎯 Votre progression sur cette matière</span>
+        <span class="badge badge-blue" id="subjectProgressText">0 / 12 maîtrisées (0 %)</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="subjectProgressBar"></div></div>
+      <div class="warn-box" style="margin:0.75rem 0 0;">
+        <strong class="lbl">🚨 Erreurs majeures détectées et corrigées dans <code>correction 2025.docx</code> !</strong>
+        <ul style="margin:0.25rem 0 0;">
+          <li><strong>Ex 3 (Matrice de confusion Spam)</strong> : le <code>.docx</code> indiquait <code>VP=7, FN=3, FP=2, VN=8</code> (Accuracy 75 %, F1 73,7 %). En recomptant ligne par ligne sur la photo <code>2025-2.jpg</code>, les vraies valeurs sont <strong><code>VP=6, FN=4, FP=3, VN=7</code></strong> → Accuracy <strong>65 %</strong>, Rappel <strong>60 %</strong>, Précision <strong>66,67 %</strong>, F1 <strong>63,16 %</strong> !</li>
+          <li><strong>Ex 2 (K-Means, Itération 2)</strong> : <code>d(A, C1)</code> vaut exactement <strong><code>√16,00 = 4,00</code></strong> (le <code>.docx</code> donnait <code>√15,03 = 3,88</code> par erreur d'arrondi intermédiaire).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Formulaire express + Graphe 3D K-Means -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>🧠 Aide-mémoire des formules &amp; Explorateur 3D K-Means (2025)</span>
+        <span class="badge badge-teal">3D Interactive (glisser pour tourner)</span>
+      </div>
+      <div class="grid-2" style="align-items:start;">
+        <div>
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead><tr><th>Notion</th><th>Formule exacte</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Min-Max</strong></td><td><code>x' = (x − x<sub>min</sub>) / (x<sub>max</sub> − x<sub>min</sub>)</code></td></tr>
+                <tr><td><strong>Distance euclidienne</strong></td><td><code>d(x, y) = √[ Σ (x<sub>i</sub> − y<sub>i</sub>)² ]</code></td></tr>
+                <tr><td><strong>Accuracy</strong> (taux correct)</td><td><code>(VP + VN) / (VP + VN + FP + FN)</code></td></tr>
+                <tr><td><strong>Précision</strong></td><td><code>VP / (VP + FP)</code></td></tr>
+                <tr><td><strong>Rappel</strong> (Sensibilité)</td><td><code>VP / (VP + FN)</code></td></tr>
+                <tr><td><strong>F1-mesure</strong></td><td><code>2 × (Précision × Rappel) / (Précision + Rappel)</code></td></tr>
+                <tr><td><strong>MLP image H×W gris</strong></td><td>Entrée = <code>H × W</code> · Sortie = <code>C</code> classes (<code>Softmax</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex; gap:0.5rem; margin-top:0.75rem; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-primary" id="kmInitBtn" type="button">Centroïdes initiaux (Itér. 1)</button>
+            <button class="btn btn-sm" id="kmFinalBtn" type="button">Centroïdes finaux (Convergence)</button>
+            <button class="btn btn-sm" id="kmResetBtn" type="button">↺ Vue par défaut</button>
+          </div>
+          <p style="font-size:0.8rem; color:var(--muted); margin:0.4rem 0 0;">La 3D est ici réellement utile car les 10 individus de l'examen 2025 vivent dans un espace <strong>(Taille, Poids, Âge)</strong>. Glissez la souris ou le doigt sur le graphe pour observer la séparation nette des deux clusters.</p>
+        </div>
+        <div class="inline-figure" style="margin:0; padding:0.5rem;">
+          <canvas id="kmeans3d" width="460" height="330" style="width:100%; height:auto; border-radius:8px; cursor:grab; background:#0f172a; touch-action:none;"></canvas>
+          <figcaption id="kmCaption">Espace 3D : <strong>Cluster 1</strong> (bleu : A,B,C,F,H,J) · <strong>Cluster 2</strong> (orange : D,E,G,I) · <strong>★ Centroïdes</strong></figcaption>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galerie photos -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>📷 Photos des sujets d'examen originaux + diapositives clés (cliquez pour zoomer)</span>
+        <span class="badge badge-gray">8 visuels</span>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card" data-lightbox data-caption="ML/DL 2026 Principale — Page 1/3 (Arbre Grippe)"><img src="assets/img/mldl/exam_ml_2026_p1.jpg" alt="ML 2026 p1"><figcaption>2026 · p. 1/3 (Arbre)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="ML/DL 2026 Principale — Page 2/3 (KNN &amp; MLP)"><img src="assets/img/mldl/exam_ml_2026_p2.jpg" alt="ML 2026 p2"><figcaption>2026 · p. 2/3 (KNN/MLP)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="ML/DL 2026 Principale — Page 3/3 (Matrice 3×3)"><img src="assets/img/mldl/exam_ml_2026_p3.jpg" alt="ML 2026 p3"><figcaption>2026 · p. 3/3 (Eval)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="ML/DL 2025 Principale — Page 1/3 (Arbre Prêt)"><img src="assets/img/mldl/exam_ml_2025_p1.jpg" alt="ML 2025 p1"><figcaption>2025 · p. 1/3 (Arbre)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="ML/DL 2025 Principale — Page 2/3 (K-Means &amp; Tableau Spam)"><img src="assets/img/mldl/exam_ml_2025_p2.jpg" alt="ML 2025 p2"><figcaption>2025 · p. 2/3 (K-Means)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="ML/DL 2025 Principale — Page 3/3 (Matrice 2×2)"><img src="assets/img/mldl/exam_ml_2025_p3.jpg" alt="ML 2025 p3"><figcaption>2025 · p. 3/3 (Eval)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Cours ML Chapitre 1 — Types d'apprentissage"><img src="assets/img/mldl/slide_ml_types.png" alt="Slide ML types"><figcaption>Cours Ch. 1 (types ML)</figcaption></figure>
+        <figure class="photo-card" data-lightbox data-caption="Cours ML Chapitre 5 — Lien ML &amp; Deep Learning"><img src="assets/img/mldl/slide_ml_dl.png" alt="Slide ML vs DL"><figcaption>Cours Ch. 5 (ML vs DL)</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Filtres -->
+    <div class="filter-bar" role="region" aria-label="Filtres ML/DL">
+      <div class="filter-row">
+        <input type="search" class="search-input" id="searchInput" placeholder="🔎 Rechercher (ex : arbre, grippe, prêt, KNN, Min-Max, K-Means, CAH, confusion, F1, MLP, Softmax...)">
+        <button class="btn btn-sm" id="hideAllBtn" type="button">🙈 Masquer réponses</button>
+        <button class="btn btn-sm btn-primary" id="showAllBtn" type="button">👁 Tout afficher</button>
+        <button class="btn btn-sm" id="resetFiltersBtn" type="button">↺ Réinitialiser</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Source :</strong>
+        <button class="chip active" data-filter-year="all" type="button">Toutes</button>
+        <button class="chip" data-filter-year="2026" type="button">2026</button>
+        <button class="chip" data-filter-year="2025" type="button">2025</button>
+        <button class="chip" data-filter-year="TD" type="button">Bonus TD</button>
+      </div>
+      <div class="filter-row">
+        <strong style="font-size:0.8rem; color:var(--muted);">Thème :</strong>
+        <button class="chip active" data-filter-theme="all" type="button">Tous</button>
+        <button class="chip" data-filter-theme="arbre" type="button">Arbres de décision</button>
+        <button class="chip" data-filter-theme="knn" type="button">KNN / Prétraitement</button>
+        <button class="chip" data-filter-theme="clustering" type="button">K-Means / CAH</button>
+        <button class="chip" data-filter-theme="eval" type="button">Matrice de confusion</button>
+        <button class="chip" data-filter-theme="mlp" type="button">MLP / Deep Learning</button>
+      </div>
+      <div class="filter-row" style="justify-content:space-between;">
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+          <strong style="font-size:0.8rem; color:var(--muted);">Statut :</strong>
+          <button class="chip active" data-filter-status="all" type="button">Toutes</button>
+          <button class="chip" data-filter-status="todo" type="button">À faire</button>
+          <button class="chip" data-filter-status="review" type="button">À revoir</button>
+          <button class="chip" data-filter-status="ok" type="button">Maîtrisées</button>
+        </div>
+        <span style="font-size:0.8rem; font-weight:700; color:var(--primary);" id="filterCount">12 / 12 fiche(s) affichée(s)</span>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState">Aucune question ne correspond à vos filtres.</div>
+
+    <!-- ==================== EXAMEN 2026 ==================== -->
+    <section class="exam-group" id="exam-2026">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — Janvier 2026</h2>
+          <div class="sub">Source : <code>Exams M2/exams m2 25-26.pdf</code> (p. 23–25) · Durée 1h30 · Calculatrice autorisée</div>
+        </div>
+        <span class="badge badge-blue">2026 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2026-ex1" data-year="2026" data-theme="arbre">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 1</span><span class="badge badge-teal">Arbre de décision</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Arbre de décision Grippe (<code>Fièvre → Toux → Douleurs musculaires → Fatigue</code>) :<br>
+          1) Rôle du modèle et classe à prédire. 2) Principe de l'arbre de décision. 3) Classification binaire ou multiple (+ différence). 4) Attributs et valeurs possibles. 5) Nombre de règles + écriture des règles. 6) Prédire : (a) Fièvre=non, Fatigue=oui, Douleurs=oui, Toux=non ; (b) Fièvre=oui, Fatigue=oui, Douleurs=oui, Toux=oui.
+        </div>
+        <div class="q-answer-wrap">
+          <div class="inline-figure">
+            <svg viewBox="0 0 540 220" width="520" role="img" aria-label="Arbre de décision Grippe 2026">
+              <g font-size="10.5" font-weight="700" text-anchor="middle">
+                <rect x="195" y="10" width="110" height="28" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="250" y="28" fill="#1e3a8a">Fièvre ?</text>
+                <line x1="215" y1="38" x2="130" y2="62" stroke="#475569"/><text x="160" y="48" font-size="9" fill="#b91c1c">non</text>
+                <rect x="80" y="62" width="95" height="24" rx="12" fill="#fee2e2" stroke="#dc2626"/><text x="127" y="78" fill="#991b1b" font-size="9.5">Grippe = non</text>
+
+                <line x1="280" y1="38" x2="320" y2="62" stroke="#475569"/><text x="312" y="48" font-size="9" fill="#15803d">oui</text>
+                <rect x="275" y="62" width="95" height="28" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="322" y="80" fill="#1e3a8a">Toux ?</text>
+
+                <line x1="295" y1="90" x2="210" y2="112" stroke="#475569"/><text x="242" y="99" font-size="9" fill="#b91c1c">non</text>
+                <rect x="155" y="112" width="95" height="24" rx="12" fill="#fee2e2" stroke="#dc2626"/><text x="202" y="128" fill="#991b1b" font-size="9.5">Grippe = non</text>
+
+                <line x1="345" y1="90" x2="395" y2="112" stroke="#475569"/><text x="382" y="99" font-size="9" fill="#15803d">oui</text>
+                <rect x="330" y="112" width="145" height="26" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="402" y="129" fill="#1e3a8a" font-size="9.5">Douleurs musculaires ?</text>
+
+                <line x1="365" y1="138" x2="285" y2="158" stroke="#475569"/><text x="315" y="146" font-size="9" fill="#b91c1c">non</text>
+                <rect x="235" y="158" width="95" height="24" rx="12" fill="#fee2e2" stroke="#dc2626"/><text x="282" y="174" fill="#991b1b" font-size="9.5">Grippe = non</text>
+
+                <line x1="425" y1="138" x2="455" y2="158" stroke="#475569"/><text x="452" y="146" font-size="9" fill="#15803d">oui</text>
+                <rect x="405" y="158" width="95" height="26" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="452" y="175" fill="#1e3a8a">Fatigue ?</text>
+
+                <line x1="428" y1="184" x2="385" y2="196" stroke="#475569"/><text x="396" y="191" font-size="8.5" fill="#b91c1c">non</text>
+                <rect x="315" y="194" width="92" height="22" rx="11" fill="#fee2e2" stroke="#dc2626"/><text x="361" y="208" fill="#991b1b" font-size="9">Grippe = non</text>
+
+                <line x1="474" y1="184" x2="495" y2="196" stroke="#475569"/><text x="498" y="191" font-size="8.5" fill="#15803d">oui</text>
+                <rect x="435" y="194" width="95" height="22" rx="11" fill="#dcfce7" stroke="#16a34a"/><text x="482" y="208" fill="#14532d" font-size="9">Grippe = oui</text>
+              </g>
+            </svg>
+            <figcaption>Arbre de décision 2026 — 5 feuilles = <strong>5 règles</strong>.</figcaption>
+          </div>
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Rôle :</strong> diagnostiquer si un patient a la grippe à partir de ses symptômes (classification supervisée). <strong>Classe à prédire :</strong> <code>Grippe</code> ∈ {<code>oui</code>, <code>non</code>}.</li>
+              <li><strong>Principe :</strong> modèle hiérarchique divisant récursivement les données selon l'attribut le plus discriminant (gain d'information / entropie ou Gini) : chaque nœud interne = test, chaque branche = valeur, chaque feuille = classe prédite.</li>
+              <li><strong>Classification binaire</strong> (exactement 2 classes : oui/non). La classification <em>multiple (multiclasse)</em> comporte <strong>3 classes ou plus</strong>.</li>
+              <li><strong>Attributs (4) :</strong> <code>Fièvre</code> ∈ {oui, non}, <code>Toux</code> ∈ {oui, non}, <code>Douleurs musculaires</code> ∈ {oui, non}, <code>Fatigue</code> ∈ {oui, non}.</li>
+              <li><strong>5 règles de décision :</strong><br>
+                R1 : SI Fièvre = non ALORS Grippe = non.<br>
+                R2 : SI Fièvre = oui ET Toux = non ALORS Grippe = non.<br>
+                R3 : SI Fièvre = oui ET Toux = oui ET Douleurs = non ALORS Grippe = non.<br>
+                R4 : SI Fièvre = oui ET Toux = oui ET Douleurs = oui ET Fatigue = non ALORS Grippe = non.<br>
+                R5 : SI Fièvre = oui ET Toux = oui ET Douleurs = oui ET Fatigue = oui ALORS Grippe = <strong>oui</strong>.
+              </li>
+              <li><strong>Prédictions :</strong> (a) Fièvre=non → <strong>Grippe = non</strong> (R1) · (b) tous=oui → <strong>Grippe = oui</strong> (R5).</li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Cours ML Chapitre 3.pdf</code> &amp; <code>Exercice arbre de decision.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex2" data-year="2026" data-theme="knn">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 2</span><span class="badge badge-teal">KNN + Min-Max (K=3)</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Prédire Fidèle (<code>F</code>) ou Non fidèle (<code>NF</code>) avec KNN (<code>K=3</code>, distance euclidienne) après normalisation Min-Max sur <code>C1–C6</code> pour <code>X1(32, 3.8, 4, 3)</code> et <code>X2(45, 5.5, 2, 7)</code>.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue (calculs vérifiés en Python)</strong>
+            <p style="margin:0 0 0.3rem;"><strong>1) Étapes KNN :</strong> ① Choisir K (et normaliser les attributs) ; ② Calculer la distance entre le point test et tous les points d'apprentissage ; ③ Sélectionner les K plus proches voisins ; ④ Attribuer la classe majoritaire parmi ces K voisins.</p>
+            <p style="margin:0 0 0.25rem;"><strong>2) Bornes Min-Max :</strong> Âge <code>[25, 50]</code> (ét. 25), Revenu <code>[2.0, 6.0]</code> (ét. 4.0), Achats <code>[1, 6]</code> (ét. 5), Ancienneté <code>[1, 8]</code> (ét. 7).</p>
+            <div class="table-wrap"><table><thead><tr><th>Point</th><th>Âge'</th><th>Revenu'</th><th>Achats'</th><th>Ancienneté'</th><th>Classe</th><th>d(X1)</th><th>d(X2)</th></tr></thead><tbody>
+              <tr><td>C1</td><td>0,0000</td><td>0,0000</td><td>0,0000</td><td>0,0000</td><td>NF</td><td>0,8500</td><td>1,4766</td></tr>
+              <tr><td>C2</td><td>0,2000</td><td>0,3750</td><td>0,4000</td><td>0,1429</td><td>NF</td><td><strong>0,2691 (#2)</strong></td><td>1,0771</td></tr>
+              <tr><td>C3</td><td>0,4000</td><td>0,5000</td><td>0,8000</td><td>0,4286</td><td>F</td><td><strong>0,2780 (#3)</strong></td><td><strong>0,9189 (#3)</strong></td></tr>
+              <tr><td>C4</td><td>0,6000</td><td>0,7500</td><td>1,0000</td><td>0,7143</td><td>F</td><td>0,7322</td><td><strong>0,8462 (#2)</strong></td></tr>
+              <tr><td>C5</td><td>0,1200</td><td>0,2500</td><td>0,6000</td><td>0,2857</td><td>F</td><td><strong>0,2561 (#1)</strong></td><td>1,1574</td></tr>
+              <tr><td>C6</td><td>1,0000</td><td>1,0000</td><td>0,2000</td><td>1,0000</td><td>NF</td><td>1,2211</td><td><strong>0,2757 (#1)</strong></td></tr>
+              <tr style="background:var(--primary-soft);"><td><strong>X1</strong></td><td><strong>0,2800</strong></td><td><strong>0,4500</strong></td><td><strong>0,6000</strong></td><td><strong>0,2857</strong></td><td><strong>→ F</strong></td><td colspan="2">Top-3 : C5(F), C2(NF), C3(F) → <strong>2 F / 1 NF</strong></td></tr>
+              <tr style="background:var(--primary-soft);"><td><strong>X2</strong></td><td><strong>0,8000</strong></td><td><strong>0,8750</strong></td><td><strong>0,2000</strong></td><td><strong>0,8571</strong></td><td><strong>→ F</strong></td><td colspan="2">Top-3 : C6(NF), C4(F), C3(F) → <strong>2 F / 1 NF</strong></td></tr>
+            </tbody></table></div>
+            <p style="font-size:0.84rem; margin:0.35rem 0 0;"><em>Remarque pédagogique :</em> pour <strong>X2</strong>, le voisin le plus proche est nettement <strong>C6 (NF, d=0,2757)</strong>, mais le vote majoritaire non pondéré avec K=3 donne <strong>F (2 contre 1)</strong>.</p>
+          </div>
+          <div class="source-line">📚 Sources : <code>Cours ML Chapitre 2.pdf</code> (Min-Max) &amp; <code>Cours ML Chapitre 3.pdf</code> (KNN).</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2026-ex3" data-year="2026" data-theme="mlp,eval">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2026</span><span class="badge badge-gray">Ex 3</span><span class="badge badge-teal">MLP + Matrice 3×3</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Images en niveaux de gris <strong>25×25 pixels</strong>, 3 classes (<code>A: sauter, B: marcher, C: courir</code>), MLP à 1 couche cachée de 25 neurones.<br>
+          1) Lien entre ML et DL. 2) Nb neurones en entrée. 3) Nb neurones en sortie + activation. 4) Matrice de confusion sur 15 images (I1–I15). 5) Taux de classification correct (+ définition).
+        </div>
+        <div class="q-answer-wrap">
+          <div class="inline-figure">
+            <svg viewBox="0 0 540 135" width="520" role="img" aria-label="Architecture MLP 625 vers 25 vers 3 Softmax">
+              <g font-size="11" font-weight="700" text-anchor="middle">
+                <rect x="20" y="18" width="130" height="84" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="85" y="48" fill="#1e3a8a">Couche d'entrée</text><text x="85" y="68" font-size="15" fill="#1d4ed8">625</text><text x="85" y="86" font-size="9.5" fill="#1e40af">25 × 25 pixels</text>
+                <rect x="205" y="18" width="130" height="84" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="270" y="48" fill="#92400e">Couche cachée</text><text x="270" y="68" font-size="15" fill="#b45309">25</text><text x="270" y="86" font-size="9.5" fill="#78350f">neurones (ReLU/σ)</text>
+                <rect x="390" y="18" width="130" height="84" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="455" y="48" fill="#14532d">Couche de sortie</text><text x="455" y="68" font-size="15" fill="#15803d">3</text><text x="455" y="86" font-size="9.5" fill="#166534">A, B, C · Softmax</text>
+              </g>
+              <g stroke="#64748b" stroke-width="1.5">
+                <line x1="150" y1="35" x2="205" y2="35"/><line x1="150" y1="60" x2="205" y2="60"/><line x1="150" y1="85" x2="205" y2="85"/>
+                <line x1="335" y1="35" x2="390" y2="35"/><line x1="335" y1="60" x2="390" y2="60"/><line x1="335" y1="85" x2="390" y2="85"/>
+              </g>
+              <text x="270" y="124" text-anchor="middle" font-size="9.5" fill="var(--muted)">NB paramètres = (625×25 + 25) + (25×3 + 3) = 15 650 + 78 = 15 728 (calcul bonus)</text>
+            </svg>
+          </div>
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>Lien ML / DL :</strong> le <strong>Deep Learning</strong> est une <em>sous-catégorie</em> du <strong>Machine Learning</strong> basée sur des réseaux de neurones profonds (plusieurs couches cachées) capables d'extraire automatiquement les caractéristiques depuis les données brutes.</li>
+              <li><strong>Couche d'entrée :</strong> <code>25 × 25 × 1</code> = <strong>625 neurones</strong> (1 canal car niveaux de gris).</li>
+              <li><strong>Couche de sortie :</strong> <strong>3 neurones</strong> (une par classe A, B, C) avec la fonction d'activation <strong><code>Softmax</code></strong> (distribution de probabilités sommant à 1).</li>
+              <li><strong>Matrice de confusion 3×3</strong> (lignes = classe réelle, colonnes = classe prédite) :
+                <div class="table-wrap" style="margin:0.35rem 0;"><table><thead><tr><th>Réel \ Prédit</th><th>A</th><th>B</th><th>C</th><th>Total</th></tr></thead><tbody>
+                  <tr><td><strong>A</strong></td><td style="background:var(--ok-soft);"><strong>3</strong></td><td>1</td><td>1</td><td>5</td></tr>
+                  <tr><td><strong>B</strong></td><td>1</td><td style="background:var(--ok-soft);"><strong>4</strong></td><td>0</td><td>5</td></tr>
+                  <tr><td><strong>C</strong></td><td>0</td><td>1</td><td style="background:var(--ok-soft);"><strong>4</strong></td><td>5</td></tr>
+                </tbody></table></div>
+              </li>
+              <li><strong>Taux de classification correct (Accuracy) :</strong> proportion d'observations correctement classées parmi toutes les observations.<br>
+                <strong>Accuracy = (3 + 4 + 4) / 15 = 11 / 15 ≈ 73,33 %</strong></li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Sources : <code>Cours ML Chapitre 5.pdf</code> &amp; <code>exercice reseaux de neurones.pdf</code>.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== EXAMEN 2025 ==================== -->
+    <section class="exam-group" id="exam-2025">
+      <div class="exam-header">
+        <div>
+          <h2>Examen Principal — 15 janvier 2025</h2>
+          <div class="sub">Source : <code>Exams M2/Deep Learning ✅/2025-1/2/3.jpg</code> · Ex1 (6,5) + Ex2 (7,5) + Ex3 (6) = 20 pts</div>
+        </div>
+        <span class="badge badge-blue">2025 · Principale</span>
+      </div>
+
+      <article class="q-card" data-qid="2025-ex1" data-year="2025" data-theme="arbre">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 1 · 6,5 pts</span><span class="badge badge-teal">Arbre de décision</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Arbre d'approbation de prêt (<code>Historique crédit → Âge → Revenu mensuel</code> et <code>Montant demandé → Propriétaire</code>) : nb classes, binaire/multiple, attributs &amp; valeurs, nb règles, prédictions des 3 exemples.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue</strong>
+            <ol style="margin:0.2rem 0 0; padding-left:1.3rem;">
+              <li><strong>2 classes :</strong> <code>Prêt approuvé = oui</code> et <code>Prêt approuvé = non</code>.</li>
+              <li><strong>Classification binaire</strong> (2 classes vs 3+ pour la classification multiple).</li>
+              <li><strong>Attributs présents dans l'arbre (5) :</strong> <code>Historique crédit</code> {mauvais, bon}, <code>Âge</code> {Senior, Moyen, Jeune}, <code>Revenu mensuel</code> {moyen, faible} <em>(remarque : « élevé » apparaît dans l'énoncé Q5 mais pas dans la branche de l'arbre)</em>, <code>Montant demandé</code> {Élevé, moyen, faible}, <code>Propriétaire</code> {non, Oui}.</li>
+              <li><strong>8 règles de décision</strong> (= 8 feuilles : 4 sous <em>mauvais</em> + 4 sous <em>bon</em>).</li>
+              <li><strong>Prédictions :</strong><br>
+                • Jeune, Faible, Non, Historique=<strong>Bon</strong>, Montant=<strong>Moyen</strong>, Propriétaire=<strong>Non</strong> → <strong>Prêt approuvé = non</strong>.<br>
+                • Senior, Élevé, Oui, Historique=<strong>Mauvais</strong>, Âge=<strong>Senior</strong> → <strong>Prêt approuvé = non</strong>.<br>
+                • Moyen, Moyen, Oui, Historique=<strong>Bon</strong>, Montant=<strong>Faible</strong> → <strong>Prêt approuvé = oui</strong>.
+              </li>
+            </ol>
+          </div>
+          <div class="source-line">📚 Source : <code>Cours ML Chapitre 3.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex2" data-year="2025" data-theme="clustering">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 2 · 7,5 pts</span><span class="badge badge-teal">K-Means 3D vs CAH</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">10 échantillons <code>A–J</code> en 3D (Taille, Poids, Âge). (1) Étapes K-Means. (2) Appliquer K-Means (<code>K=2</code>, <code>C1=(160,55,25)</code>, <code>C2=(180,75,40)</code>). (3) 3 différences entre <strong>CAH</strong> et <strong>K-Means</strong>.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse attendue (vérifiée en Python — visualisez-la en 3D ci-dessus !)</strong>
+            <p style="margin:0 0 0.3rem;"><strong>1) Étapes :</strong> ① Initialiser K centroïdes ; ② Assigner chaque point au centroïde le plus proche ; ③ Recalculer chaque centroïde (moyenne) ; ④ Répéter ②–③ jusqu'à convergence.</p>
+            <div class="table-wrap"><table><thead><tr><th>Point (T, P, A)</th><th>Itér.1 d(C1)</th><th>Itér.1 d(C2)</th><th>Itér.2 d(C1')</th><th>Itér.2 d(C2')</th><th>Cluster</th></tr></thead><tbody>
+              <tr><td>A (160,55,25)</td><td>0,00</td><td>32,02</td><td><strong>4,00</strong> (√16)</td><td>29,55</td><td><strong>C1</strong></td></tr>
+              <tr><td>B (165,60,30)</td><td>8,66</td><td>23,45</td><td>4,93</td><td>21,05</td><td><strong>C1</strong></td></tr>
+              <tr><td>C (170,65,28)</td><td>14,46</td><td>18,55</td><td>10,50</td><td>15,95</td><td><strong>C1</strong></td></tr>
+              <tr><td>D (175,70,35)</td><td>23,45</td><td>8,66</td><td>19,48</td><td>6,18</td><td><strong>C2</strong></td></tr>
+              <tr><td>E (180,75,40)</td><td>32,02</td><td>0,00</td><td>28,07</td><td>2,87</td><td><strong>C2</strong></td></tr>
+              <tr><td>F (155,50,22)</td><td>7,68</td><td>39,67</td><td>11,68</td><td>37,22</td><td><strong>C1</strong></td></tr>
+              <tr><td>G (185,85,45)</td><td>43,87</td><td>12,25</td><td>39,93</td><td>14,43</td><td><strong>C2</strong></td></tr>
+              <tr><td>H (158,53,24)</td><td>3,00</td><td>34,99</td><td>7,00</td><td>32,53</td><td><strong>C1</strong></td></tr>
+              <tr><td>I (172,68,32)</td><td>19,03</td><td>13,30</td><td>15,03</td><td>10,69</td><td><strong>C2</strong></td></tr>
+              <tr><td>J (168,63,29)</td><td>12,00</td><td>20,22</td><td>8,00</td><td>17,70</td><td><strong>C1</strong></td></tr>
+            </tbody></table></div>
+            <p style="margin:0.35rem 0;"><strong>Centroïdes recalculés :</strong> <code>C1' = (976/6, 346/6, 158/6) = (162,67 ; 57,67 ; 26,33)</code> · <code>C2' = (712/4, 298/4, 152/4) = (178,00 ; 74,50 ; 38,00)</code>. <strong>Convergence dès l'itération 2 !</strong></p>
+            <p style="margin:0;"><strong>3) 3 différences CAH vs K-Means :</strong> ① <strong>Nombre de clusters :</strong> fixé à l'avance (<code>K</code>) pour K-Means, pas pour CAH (choisi après coupe du dendrogramme) ; ② <strong>Approche / déterminisme :</strong> K-Means dépend de l'initialisation aléatoire (non déterministe), CAH est hiérarchique ascendante et déterministe ; ③ <strong>Complexité :</strong> K-Means passe bien à l'échelle (O(n·K·t)), CAH est plus coûteuse (O(n²)/O(n³)) mais fournit la hiérarchie complète.</p>
+          </div>
+          <div class="source-line">📚 Source : <code>Cours ML Chapitre 4.pdf</code> &amp; <code>Exercice Kmeans+correction.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="2025-ex3" data-year="2025" data-theme="eval">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-blue">2025</span><span class="badge badge-gray">Ex 3 · 6 pts</span><span class="badge badge-red">CORRIGÉ vs .docx !</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Matrice de confusion <strong>Spam / Non spam</strong> (observations <code>O1–O20</code>) : (1) Placer VP, FP, VN, FN. (2) Déterminer la matrice de MODELE 1. (3) Définir et calculer Accuracy, Rappel, Précision, F1-mesure.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Réponse exacte (recomptée sur <code>2025-2.jpg</code> et vérifiée en Python)</strong>
+            <div class="table-wrap" style="margin:0.25rem 0;"><table><thead><tr><th>Réel \ Prédit</th><th>Spam</th><th>Non spam</th><th>Total</th></tr></thead><tbody>
+              <tr><td><strong>Spam</strong></td><td style="background:var(--ok-soft);"><strong>VP = 6</strong> (O1,O2,O5,O8,O9,O10)</td><td style="background:var(--bad-soft);"><strong>FN = 4</strong> (O3,O4,O6,O7)</td><td>10</td></tr>
+              <tr><td><strong>Non spam</strong></td><td style="background:var(--warn-soft);"><strong>FP = 3</strong> (O13,O14,O18)</td><td style="background:var(--ok-soft);"><strong>VN = 7</strong> (O11,O12,O15,O16,O17,O19,O20)</td><td>10</td></tr>
+            </tbody></table></div>
+            <ul style="margin:0.35rem 0 0;">
+              <li><strong>Taux de classification correct (Accuracy)</strong> = (6 + 7) / 20 = <strong>13 / 20 = 65,00 %</strong></li>
+              <li><strong>Rappel (Recall)</strong> = 6 / (6 + 4) = <strong>6 / 10 = 60,00 %</strong> (part des vrais spams détectés)</li>
+              <li><strong>Précision</strong> = 6 / (6 + 3) = <strong>6 / 9 = 66,67 %</strong> (part des spams prédits qui le sont réellement)</li>
+              <li><strong>F1-mesure</strong> = 2 × (0,6667 × 0,60) / (0,6667 + 0,60) = <strong>63,16 %</strong> (moyenne harmonique précision/rappel)</li>
+            </ul>
+          </div>
+          <div class="source-line">📚 Source : <code>Cours ML Chapitre 3.pdf</code> &amp; <code>Exercice matrice de confusion.pdf</code>.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== BONUS TD (6 exercices) ==================== -->
+    <section class="exam-group" id="bonus-td">
+      <div class="exam-header">
+        <div>
+          <h2>⭐ Pack Bonus Révision — Les 6 exercices de TD corrigés</h2>
+          <div class="sub">Ajouté à votre demande (seulement 2 examens fournis) · Sources : <code>COURS M2/MACHINE DEEP LEARNING/</code></div>
+        </div>
+        <span class="badge badge-teal">Bonus · 6 TD</span>
+      </div>
+
+      <article class="q-card" data-qid="td-preproc" data-year="TD" data-theme="knn">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-teal">TD 1</span><span class="badge badge-teal">Data Preprocessing</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Rappel des étapes clés de prétraitement (d'après <code>exercice data preprocessing.pdf</code> : valeurs manquantes <code>NaN</code>, doublons, types, normalisation).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Méthode d'examen</strong>
+            ① <strong>Valeurs manquantes</strong> : suppression ou imputation (moyenne/médiane pour numérique, mode/valeur fréquente pour catégoriel ex. <code>Type_Paiement</code>) ; ② <strong>Doublons &amp; bruit</strong> : déduplication &amp; valeurs aberrantes ; ③ <strong>Encodage</strong> : One-Hot / Label Encoding ; ④ <strong>Mise à l'échelle</strong> : Min-Max <code>[0, 1]</code> ou Standardisation (Z-score), indispensable pour KNN et K-Means.
+          </div>
+          <div class="source-line">📚 Source : <code>exercice data preprocessing.pdf</code> &amp; <code>Cours ML Chapitre 2.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="td-knn" data-year="TD" data-theme="knn">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-teal">TD 2</span><span class="badge badge-teal">KNN (Iris)</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Pourquoi normaliser avant KNN ? Comment choisir <code>K</code> ? (Référence : <code>Chap 3 Exercice KNN.pdf</code> — fleurs Iris).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Points clés</strong>
+            Sans normalisation, un attribut à grande échelle (ex. Revenu en DT) domine la distance euclidienne face à un attribut petit (ex. Achats/mois). Pour une classification binaire, choisir un <strong><code>K</code> impair</strong> évite les égalités de vote (<code>K</code> trop petit ⇒ sensible au bruit / surapprentissage ; <code>K</code> trop grand ⇒ sous-apprentissage).
+          </div>
+          <div class="source-line">📚 Source : <code>Chap 3 Exercice KNN.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="td-arbre" data-year="TD" data-theme="arbre">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-teal">TD 3</span><span class="badge badge-teal">Arbre (Play?)</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Comment un arbre choisit-il son attribut racine dans <code>Exercice arbre de decision.pdf</code> (jeu météo <em>Play?</em>) ?</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Critères de sélection</strong>
+            On choisit l'attribut qui sépare le plus purement les classes : <strong>Gain d'information (ID3/C4.5)</strong> basé sur l'entropie <code>H(S) = −Σ p<sub>i</sub> · log<sub>2</sub>(p<sub>i</sub>)</code>, ou <strong>indice de Gini (CART)</strong> <code>1 − Σ p<sub>i</sub>²</code>.
+          </div>
+          <div class="source-line">📚 Source : <code>Exercice arbre de decision.pdf</code> &amp; <code>Cours ML Chapitre 3.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="td-confusion" data-year="TD" data-theme="eval">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-teal">TD 4</span><span class="badge badge-teal">Comparaison A vs B</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement">Comparer <strong>Système A</strong> (<code>VP=50, FN=10, FP=5, VN=35</code>) et <strong>Système B</strong> (<code>VP=45, FN=15, FP=3, VN=37</code>).</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Calculs vérifiés en Python</strong>
+            <div class="table-wrap" style="margin:0.2rem 0 0;"><table><thead><tr><th>Métrique</th><th>Système A</th><th>Système B</th></tr></thead><tbody>
+              <tr><td>Accuracy</td><td><strong>85,00 %</strong></td><td>82,00 %</td></tr>
+              <tr><td>Précision</td><td>90,91 %</td><td><strong>93,75 %</strong></td></tr>
+              <tr><td>Rappel</td><td><strong>83,33 %</strong></td><td>75,00 %</td></tr>
+              <tr><td>F1-mesure</td><td><strong>86,96 %</strong></td><td>83,33 %</td></tr>
+            </tbody></table></div>
+            <p style="margin:0.3rem 0 0;"><strong>Choix :</strong> <strong>Système A</strong> est globalement meilleur (Accuracy &amp; F1 supérieurs, moins de faux négatifs) ; <strong>Système B</strong> est préférable si l'on veut minimiser les fausses alarmes (Précision max).</p>
+          </div>
+          <div class="source-line">📚 Source : <code>Exercice matrice de confusion.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="td-kmeans2d" data-year="TD" data-theme="clustering">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-teal">TD 5</span><span class="badge badge-teal">K-Means 2D</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><code>P1(2,3), P2(3,3), P3(6,6), P4(8,8), P5(1,1), P6(9,11)</code> avec <code>C1(2,3)</code> et <code>C2(8,8)</code> — Affectation à l'itération 1.</div>
+        <div class="q-answer-wrap">
+          <div class="answer-box"><strong class="lbl">Résultat vérifié</strong>
+            <strong>C1 :</strong> <code>P1(0,00), P2(1,00), P5(2,24)</code> → nouveau centroïde <strong><code>(2,00 ; 2,33)</code></strong>.<br>
+            <strong>C2 :</strong> <code>P3(2,83), P4(0,00), P6(3,16)</code> → nouveau centroïde <strong><code>(7,67 ; 8,33)</code></strong>.
+          </div>
+          <div class="source-line">📚 Source : <code>Exercice Kmeans+correction.pdf</code>.</div>
+        </div>
+      </article>
+
+      <article class="q-card" data-qid="td-cah" data-year="TD" data-theme="clustering">
+        <div class="q-top"><div class="q-badges"><span class="badge badge-teal">TD 6</span><span class="badge badge-teal">CAH (Dendrogramme)</span></div><div class="q-actions"><button class="btn btn-sm btn-toggle-ans" type="button">🙈 Masquer</button><button class="btn btn-sm btn-ok btn-mark-ok" type="button">✅ Maîtrisé</button><button class="btn btn-sm btn-warn btn-mark-rev" type="button">🔁 À revoir</button></div></div>
+        <div class="q-statement"><code>A(1,2), B(2,3), C(6,6), D(7,7)</code> — Classification Ascendante Hiérarchique (distance euclidienne, liaison simple) + dendrogramme.</div>
+        <div class="q-answer-wrap">
+          <div class="grid-2" style="align-items:center;">
+            <div class="answer-box" style="margin:0;"><strong class="lbl">Fusions successives</strong>
+              1. Plus petite distance : <code>d(A,B) = 1,41</code> et <code>d(C,D) = 1,41</code> → fusion <strong>{A,B}</strong> puis <strong>{C,D}</strong> à hauteur <strong>1,41</strong>.<br>
+              2. Liaison simple entre <code>{A,B}</code> et <code>{C,D}</code> : <code>min(6,40 ; 7,81 ; 5,00 ; 6,40) = d(B,C) = 5,00</code> → fusion finale <strong>{A,B,C,D}</strong> à hauteur <strong>5,00</strong>.
+            </div>
+            <div class="inline-figure" style="margin:0;">
+              <svg viewBox="0 0 280 150" width="260" role="img" aria-label="Dendrogramme CAH A B C D">
+                <g stroke="#0f172a" stroke-width="2" fill="none">
+                  <line x1="50" y1="125" x2="50" y2="95"/><line x1="100" y1="125" x2="100" y2="95"/><line x1="50" y1="95" x2="100" y2="95"/>
+                  <line x1="180" y1="125" x2="180" y2="95"/><line x1="230" y1="125" x2="230" y2="95"/><line x1="180" y1="95" x2="230" y2="95"/>
+                  <line x1="75" y1="95" x2="75" y2="28"/><line x1="205" y1="95" x2="205" y2="28"/><line x1="75" y1="28" x2="205" y2="28"/>
+                </g>
+                <g font-size="11" font-weight="700" text-anchor="middle" fill="var(--text)">
+                  <text x="50" y="140">A</text><text x="100" y="140">B</text><text x="180" y="140">C</text><text x="230" y="140">D</text>
+                  <text x="25" y="98" font-size="9" fill="var(--primary)">1,41</text>
+                  <text x="25" y="32" font-size="9" fill="var(--primary)">5,00</text>
+                </g>
+              </svg>
+              <figcaption>Dendrogramme CAH (liaison simple)</figcaption>
+            </div>
+          </div>
+          <div class="source-line">📚 Source : <code>Exercice CAH.pdf</code>.</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Révision Master MP2L · Matière 6/8 : <strong>Machine Deep Learning</strong> · <a href="android.html">← 5. Android</a> · <a href="index.html">Accueil</a>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <!-- Interactive 3D K-Means Scatter Plot (zero CDN dependencies, works offline) -->
+  <script>
+    (function () {
+      const canvas = document.getElementById('kmeans3d');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const data = [
+        { id: 'A', t: 160, p: 55, a: 25, c: 1 },
+        { id: 'B', t: 165, p: 60, a: 30, c: 1 },
+        { id: 'C', t: 170, p: 65, a: 28, c: 1 },
+        { id: 'D', t: 175, p: 70, a: 35, c: 2 },
+        { id: 'E', t: 180, p: 75, a: 40, c: 2 },
+        { id: 'F', t: 155, p: 50, a: 22, c: 1 },
+        { id: 'G', t: 185, p: 85, a: 45, c: 2 },
+        { id: 'H', t: 158, p: 53, a: 24, c: 1 },
+        { id: 'I', t: 172, p: 68, a: 32, c: 2 },
+        { id: 'J', t: 168, p: 63, a: 29, c: 1 },
+      ];
+      const initC = [{ id: 'C1', t: 160, p: 55, a: 25, c: 1 }, { id: 'C2', t: 180, p: 75, a: 40, c: 2 }];
+      const finalC = [{ id: "C1'", t: 162.67, p: 57.67, a: 26.33, c: 1 }, { id: "C2'", t: 178, p: 74.5, a: 38, c: 2 }];
+      let mode = 'final', yaw = -0.65, pitch = 0.35, dragging = false, lx = 0, ly = 0;
+
+      function norm(t, p, a) {
+        return [(t - 170) / 17, (p - 67.5) / 18, (a - 33.5) / 12];
+      }
+      function project(x, y, z) {
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const x1 = x * cy - z * sy;
+        const z1 = x * sy + z * cy;
+        const y2 = y * cp - z1 * sp;
+        const z2 = y * sp + z1 * cp;
+        const scale = 290 / (z2 + 4.2);
+        return { sx: canvas.width / 2 + x1 * scale, sy: canvas.height / 2 - y2 * scale, depth: z2 };
+      }
+      function drawStar(x, y, r, color) {
+        ctx.save(); ctx.beginPath(); ctx.fillStyle = color; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4;
+        for (let i = 0; i < 10; i++) {
+          const ang = (Math.PI / 5) * i - Math.PI / 2;
+          const rad = i % 2 === 0 ? r : r * 0.45;
+          const px = x + Math.cos(ang) * rad, py = y + Math.sin(ang) * rad;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+      }
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        // Cube frame axes
+        const o = project(-1, -1, -1);
+        const axes = [
+          { to: project(1, -1, -1), lbl: 'Taille (cm)', col: '#60a5fa' },
+          { to: project(-1, 1, -1), lbl: 'Poids (kg)', col: '#34d399' },
+          { to: project(-1, -1, 1), lbl: 'Âge (ans)', col: '#fbbf24' },
+        ];
+        axes.forEach(ax => {
+          ctx.beginPath(); ctx.strokeStyle = ax.col; ctx.lineWidth = 1.6;
+          ctx.moveTo(o.sx, o.sy); ctx.lineTo(ax.to.sx, ax.to.sy); ctx.stroke();
+          ctx.fillStyle = ax.col; ctx.font = 'bold 11px system-ui'; ctx.fillText(ax.lbl, ax.to.sx + 4, ax.to.sy - 2);
+        });
+        const cents = mode === 'init' ? initC : finalC;
+        // Draw lines point -> centroid
+        data.forEach(d => {
+          const [x, y, z] = norm(d.t, d.p, d.a);
+          const cent = cents.find(cc => cc.c === d.c);
+          const [cx, cy, cz] = norm(cent.t, cent.p, cent.a);
+          const p1 = project(x, y, z), p2 = project(cx, cy, cz);
+          ctx.beginPath(); ctx.strokeStyle = d.c === 1 ? 'rgba(59,130,246,.42)' : 'rgba(249,115,22,.42)';
+          ctx.lineWidth = 1.3; ctx.setLineDash([4, 3]);
+          ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke(); ctx.setLineDash([]);
+        });
+        // Points sorted by depth
+        const items = data.map(d => {
+          const [x, y, z] = norm(d.t, d.p, d.a);
+          return { ...d, ...project(x, y, z), isC: false };
+        }).concat(cents.map(cc => {
+          const [x, y, z] = norm(cc.t, cc.p, cc.a);
+          return { ...cc, ...project(x, y, z), isC: true };
+        })).sort((a, b) => b.depth - a.depth);
+        items.forEach(it => {
+          const col = it.c === 1 ? '#3b82f6' : '#f97316';
+          if (it.isC) {
+            drawStar(it.sx, it.sy, 11, col);
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 11px system-ui';
+            ctx.fillText(it.id, it.sx + 12, it.sy + 4);
+          } else {
+            ctx.beginPath(); ctx.arc(it.sx, it.sy, 6.5, 0, Math.PI * 2);
+            ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
+            ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px system-ui';
+            ctx.fillText(it.id, it.sx + 8, it.sy + 4);
+          }
+        });
+        // Legend top-left
+        ctx.fillStyle = 'rgba(255,255,255,.78)'; ctx.font = '11px system-ui';
+        ctx.fillText(mode === 'init' ? 'Mode : Centroïdes initiaux' : 'Mode : Convergence (Itér. 2)', 12, 20);
+      }
+
+      canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; canvas.style.cursor = 'grabbing'; canvas.setPointerCapture(e.pointerId); });
+      canvas.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        yaw += (e.clientX - lx) * 0.01;
+        pitch = Math.max(-1.2, Math.min(1.2, pitch + (e.clientY - ly) * 0.01));
+        lx = e.clientX; ly = e.clientY; render();
+      });
+      canvas.addEventListener('pointerup', () => { dragging = false; canvas.style.cursor = 'grab'; });
+
+      const bInit = document.getElementById('kmInitBtn');
+      const bFin = document.getElementById('kmFinalBtn');
+      const bRst = document.getElementById('kmResetBtn');
+      if (bInit) bInit.addEventListener('click', () => { mode = 'init'; bInit.classList.add('btn-primary'); bFin.classList.remove('btn-primary'); render(); });
+      if (bFin) bFin.addEventListener('click', () => { mode = 'final'; bFin.classList.add('btn-primary'); bInit.classList.remove('btn-primary'); render(); });
+      if (bRst) bRst.addEventListener('click', () => { yaw = -0.65; pitch = 0.35; render(); });
+      bFin.classList.add('btn-primary'); bInit.classList.remove('btn-primary');
+      render();
+    })();
+  </script>
+</body>
+</html>
